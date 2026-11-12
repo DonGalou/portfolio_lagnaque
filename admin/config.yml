@@ -2,7 +2,7 @@ backend:
   name: github
   repo: Dongalou/portfolio_lagnaque
   branch: main
-  base_url: base_url: [https://decap-cms-oauth-provider-v2.netlify.app](https://decap-cms-oauth-provider-v2.netlify.app)
+  base_url: https://decap-cms-oauth-provider-v2.netlify.app
 
 media_folder: "images/projets"
 public_folder: "images/projets"
