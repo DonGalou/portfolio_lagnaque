@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Gnaque</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+    <script>
+    if (sessionStorage.getItem("cableX")) {
+      document.documentElement.classList.add("arrivee");
+      const s = document.createElement("style");
+      s.textContent = `
+        html.arrivee header a,
+        html.arrivee #nom,
+        html.arrivee #infos,
+        html.arrivee #tri,
+        html.arrivee .projet {
+          opacity: 0 !important;
+          transition: none !important;
+        }
+      `;
+      document.head.appendChild(s);
+
+      // filet de sécurité : si quelque chose plante, la page se rallume toute seule
+      setTimeout(() => document.documentElement.classList.remove("arrivee"), 6000);
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <a href="index.html"><img src="images/logo.png" alt="Logo La Gnaque" class="logo"></a>
+    <h1 id="nom"></h1>
+  </header>
+
+  <main class="fiche">
+  <aside id="infos"></aside>
+  <div class="contenu">
+    <div id="tri" class="tri">
+      <button data-mode="selection">Sélection</button>
+      <button data-mode="recent">Plus récents</button>
+      <button data-mode="ancien">Plus anciens</button>
+    </div>
+    <section id="projets" class="projets"></section>
+  </div>
+</main>
+
+  <svg id="cable">
+    <path id="cable-trait"></path>
+    <circle id="cable-point" r="6"></circle>
+  </svg>
+
+  <script src="membres.js"></script>
+  <script src="membre.js"></script>
+  <script src="arrivee.js"></script>
+
+</body>
+</html>
