@@ -50,6 +50,131 @@
         { "membre": "membre1", "role": "Cadrage/montage" },
         { "membre": "membre2", "role": "Cadrage/étalonnage" }
       ]
+    },
+    {
+      "titre": "Rose Marie",
+      "type": "video",
+      "date": "2025",
+      "dateTri": "2025-06",
+      "description": "Courte description du projet.",
+      "image": "images/projets/projet5.png",
+      "video": "https://www.youtube.com/embed/5qE-zwVjTIY",
+      "equipe": [
+        { "membre": "membre1", "role": "Réalisateur/Monteur" },
+        { "membre": "membre2", "role": "Réalisatrice/Etalonneuse" }
+      ]
+    },
+    {
+      "titre": "NIGHT FEVER",
+      "type": "video",
+      "date": "2026",
+      "dateTri": "2026-10",
+      "description": "Courte description du projet.",
+      "image": "images/projets/projet6.png",
+      "video": "https://www.youtube.com/embed/cL3gle0Tg54",
+      "equipe": [
+        { "membre": "membre1", "role": "Réalisateur/Monteur" },
+        { "membre": "membre2", "role": "Réalisatrice/Monteuse/Etalonneuse" }
+      ]
+    },
+    {
+      "titre": "AFTER DRAG RACE 4",
+      "type": "video",
+      "date": "2026",
+      "dateTri": "2026-10",
+      "description": "Courte description du projet.",
+      "image": "images/projets/projet7.png",
+      "video": "https://www.youtube.com/embed/rzOq_om6s8k",
+      "equipe": [
+        { "membre": "membre2", "role": "Réalisatrice/Cadreuse/Monteuse" }
+      ]
+    },
+    {
+      "titre": "RAVENSARE — CARNA",
+      "type": "video",
+      "date": "2026",
+      "dateTri": "2026-07",
+      "description": "Courte description du projet.",
+      "image": "images/projets/projet8.png",
+      "video": "https://www.youtube.com/embed/oqfMSzuLx4w",
+      "equipe": [
+        { "membre": "membre2", "role": "Réalisatrice/Cadreuse/Monteuse/Etalonneuse" }
+      ]
+    },
+    {
+      "titre": "Margot — CARNA",
+      "type": "video",
+      "date": "2026",
+      "dateTri": "2026-07",
+      "description": "Courte description du projet.",
+      "image": "images/projets/projet9.png",
+      "video": "https://www.youtube.com/embed/UcdBw7JUna4",
+      "equipe": [
+        { "membre": "membre2", "role": "Réalisatrice/Cadreuse/Monteuse/Etalonneuse" }
+      ]
+    },
+    {
+      "titre": "Lucile — CARNA",
+      "type": "video",
+      "date": "2026",
+      "dateTri": "2026-07",
+      "description": "Courte description du projet.",
+      "image": "images/projets/projet10.png",
+      "video": "https://www.youtube.com/embed/8od1_ioJT-I",
+      "equipe": [
+        { "membre": "membre2", "role": "Réalisatrice/Cadreuse/Monteuse/Etalonneuse" }
+      ]
+    },
+    {
+      "titre": "Anna — CARNA",
+      "type": "video",
+      "date": "2026",
+      "dateTri": "2026-07",
+      "description": "Courte description du projet.",
+      "image": "images/projets/projet11.png",
+      "video": "https://www.youtube.com/embed/Wj-S497ydg4",
+      "equipe": [
+        { "membre": "membre2", "role": "Réalisatrice/Cadreuse/Monteuse/Etalonneuse" }
+      ]
+    },
+    {
+      "titre": "GLORIA",
+      "type": "video",
+      "date": "2026",
+      "dateTri": "2025-02",
+      "description": "Courte description du projet.",
+      "image": "images/projets/projet12.png",
+      "video": "https://www.youtube.com/embed/-K93EI_FISo",
+      "equipe": [
+        { "membre": "membre1", "role": "Réalisateur/Monteur/Acteur" },
+        { "membre": "membre2", "role": "Réalisatrice/Cadreuse/Etalonneuse/Monteuse/Actrice" }
+      ]
+    },
+    {
+      "titre": "FUCK SILENCE",
+      "type": "video",
+      "date": "2026",
+      "dateTri": "2026-03",
+      "description": "Courte description du projet.",
+      "image": "images/projets/projet13.png",
+      "video": "https://www.youtube.com/embed/mdZsa8i9A3k",
+      "equipe": [
+        { "membre": "membre1", "role": "Réalisateur/Cadreur/Monteur" },
+        { "membre": "membre2", "role": "Etalonneuse" }
+      ]
+    },
+    {
+      "titre": "CrashClub",
+      "type": "video",
+      "date": "2026",
+      "dateTri": "2026-07",
+      "description": "Courte description du projet.",
+      "image": "images/projets/projet14.png",
+      "video": "https://www.youtube.com/embed/CDj9DHmaQKA",
+      "equipe": [
+        { "membre": "membre1", "role": "Réalisateur/Cadreur/Monteur" },
+        { "membre": "membre2", "role": "Réalisatrice/Cadreuse/Monteuse/Etalonneuse" }
+      ]
     }
   ]
 }
