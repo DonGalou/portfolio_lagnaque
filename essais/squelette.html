@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!--
+  SQUELETTE — La Gnaque
+  Page d'essai : la structure de l'accueil, sans style décoratif.
+  Chaque case pointillée = un visuel que tu fabriques (Photoshop / Blender).
+  Les dimensions indiquées sont celles à exporter (×2 pour rester net
+  sur les écrans haute définition).
+
+  Quand un visuel est prêt, on remplace la case par une simple balise :
+    <img src="../images/salles/garl.png" alt="Salle de Garl">
+-->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Squelette — La Gnaque</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #000;
+      color: #ccc;
+      font-family: Verdana, sans-serif; /* police provisoire */
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* ---------- Les cases pointillées (provisoires) ---------- */
+    .emplacement {
+      border: 2px dashed #555;
+      color: #888;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+    }
+    .emplacement b { color: #ddd; font-size: 13px; }
+
+    /* ---------- Mise en page : colonne à gauche + contenu ---------- */
+    .page {
+      display: grid;
+      grid-template-columns: 220px 1fr; /* largeur de la colonne, puis le reste */
+      min-height: 100vh;
+    }
+
+    /* La colonne : plus tard, ta texture en tuiles ira ici :
+       background: url("../images/textures/tuile.png") repeat; */
+    .colonne {
+      background: #161616;
+      border-right: 2px dashed #555;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .colonne .note { font-size: 11px; color: #777; }
+
+    .logo { width: 100%; }
+
+    .menu { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    /* chaque bouton du menu = une case de 180 × 40 à l'écran */
+    .menu .emplacement { width: 180px; height: 40px; padding: 2px; }
+    .menu a { text-decoration: none; display: block; }
+    .menu a:hover .emplacement { border-color: #ccc; }
+
+    .contenu { padding: 24px; display: flex; flex-direction: column; gap: 24px; }
+
+    /* bandeau titre : s'étire en largeur, garde ses proportions (5 pour 1) */
+    .titre { width: 100%; max-width: 600px; aspect-ratio: 5 / 1; margin: 0 auto; }
+
+    .intro { max-width: 60ch; margin: 0 auto; text-align: center; }
+
+    /* ---------- La grille des salles ----------
+       Elle se range toute seule : autant de colonnes que la largeur le permet.
+       Ajouter un membre = ajouter une case, rien d'autre. */
+    .salles {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .salle { text-decoration: none; color: inherit; display: block; }
+    .salle .emplacement { aspect-ratio: 4 / 3; }  /* format des pièces isométriques */
+    .salle p { margin-top: 6px; text-align: center; }
+    .salle:hover .emplacement { border-color: #ccc; color: #ccc; }
+    .salle.a-venir { opacity: .45; }
+
+    .pied { font-size: 12px; color: #666; text-align: center; padding-top: 24px; }
+
+    /* ---------- Téléphone : la colonne passe en haut ---------- */
+    @media (max-width: 700px) {
+      .page { grid-template-columns: 1fr; }
+      .colonne { border-right: 0; border-bottom: 2px dashed #555; }
+      .logo { max-width: 160px; margin: 0 auto; }
+      .menu { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+      .menu .emplacement { width: 140px; height: 32px; }
+      .colonne .note { text-align: center; }
+      .contenu { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ===== COLONNE DE GAUCHE ===== -->
+    <nav class="colonne">
+      <img src="../images/logo.png" alt="La Gnaque" class="logo">
+
+      <ul class="menu">
+        <li><a href="#"><div class="emplacement"><b>Le hall</b>bouton 360 × 80</div></a></li>
+        <li><a href="#"><div class="emplacement"><b>Le collectif</b>bouton 360 × 80</div></a></li>
+        <li><a href="#"><div class="emplacement"><b>Les artistes</b>bouton 360 × 80</div></a></li>
+        <li><a href="#"><div class="emplacement"><b>La collection</b>bouton 360 × 80</div></a></li>
+        <li><a href="#"><div class="emplacement"><b>Le journal</b>bouton 360 × 80</div></a></li>
+        <li><a href="#"><div class="emplacement"><b>Contact</b>bouton 360 × 80</div></a></li>
+      </ul>
+
+      <p class="note">Fond de cette colonne : une tuile de texture<br>128 × 128 px, répétée.</p>
+    </nav>
+
+    <!-- ===== CONTENU ===== -->
+    <main class="contenu">
+      <div class="emplacement titre">
+        <b>Bandeau titre</b>
+        1200 × 240 px — PNG transparent<br>(ex. ton titre chromé)
+      </div>
+
+      <p class="intro">Créé en 2025 à Toulouse, La Gnaque est un collectif de créatifs
+        ouvert à toutes les formes d'art.</p>
+
+      <section class="salles">
+        <a href="../membre.html?id=membre1" class="salle">
+          <div class="emplacement"><b>Salle de Garl</b>pièce isométrique<br>1200 × 900 px — PNG transparent</div>
+          <p>Garl</p>
+        </a>
+        <a href="../membre.html?id=membre2" class="salle">
+          <div class="emplacement"><b>Salle de Niemar</b>pièce isométrique<br>1200 × 900 px — PNG transparent</div>
+          <p>Niemar</p>
+        </a>
+        <a href="../membre.html?id=membre3" class="salle">
+          <div class="emplacement"><b>Salle de Vieille Branche</b>pièce isométrique<br>1200 × 900 px — PNG transparent</div>
+          <p>Vieille Branche</p>
+        </a>
+        <div class="salle a-venir">
+          <div class="emplacement"><b>Salle à venir</b>prochain membre</div>
+          <p>?</p>
+        </div>
+      </section>
+
+      <p class="pied">La Gnaque — Toulouse — Instagram — mail</p>
+    </main>
+
+  </div>
+</body>
+</html>

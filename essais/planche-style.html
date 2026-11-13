@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<!--
+  PLANCHE DE STYLE — La Gnaque
+  Page d'essai, séparée du vrai site. Elle ne sert qu'à comparer 3 pistes
+  (typos, couleurs, fenêtre, cartel, salles). Aucune image n'est générée :
+  on réutilise le logo et les photos déjà présents dans /images.
+-->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planche de style — La Gnaque</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Courier+Prime:wght@400;700&family=IBM+Plex+Mono:wght@400;700&family=Silkscreen&family=Special+Elite&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- Base commune ---------- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #111;
+      color: #eee;
+      font-family: "IBM Plex Mono", monospace;
+      line-height: 1.5;
+    }
+    img { display: block; max-width: 100%; }
+
+    .intro {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 16px 24px;
+    }
+    .intro h1 { font-family: "VT323", monospace; font-size: 40px; font-weight: normal; }
+    .intro p  { color: #aaa; font-size: 14px; max-width: 60ch; }
+
+    /* Chaque piste est une section complète, avec ses propres couleurs */
+    .piste { padding: 48px 16px 64px; }
+    .contenu { max-width: 1100px; margin: 0 auto; display: grid; gap: 40px; }
+    .etiquette {
+      font-family: "VT323", monospace;
+      font-size: 18px;
+      letter-spacing: 2px;
+      opacity: .7;
+    }
+    .logo { width: 180px; }
+
+    /* Navigation (même structure pour les 3 pistes) */
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+    .nav a { text-decoration: none; display: inline-block; }
+
+    /* Grille des salles : s'adapte toute seule à la largeur de l'écran.
+       Ajouter un membre = ajouter une case, rien d'autre à changer. */
+    .salles {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 16px;
+    }
+    .salle { text-decoration: none; color: inherit; display: block; }
+    .salle .cadre { aspect-ratio: 3 / 4; overflow: hidden; }
+    .salle .cadre img { width: 100%; height: 100%; object-fit: cover; }
+    .salle .vide {
+      height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; font-size: 13px; padding: 8px;
+    }
+    .salle p { margin-top: 6px; font-size: 14px; }
+
+    .deux-colonnes { display: grid; gap: 32px; grid-template-columns: 1fr; }
+    @media (min-width: 800px) {
+      .deux-colonnes { grid-template-columns: 1.3fr 1fr; align-items: start; }
+    }
+
+    /* =========================================================
+       PISTE A — « Musée CD-ROM »
+       Fenêtres grises en relief, palette pastel rose / vert.
+       ========================================================= */
+    .a { background: #0b0b0b; color: #e8e8e8; }
+    .a h2 {
+      font-family: "Silkscreen", monospace;
+      font-size: clamp(28px, 6vw, 56px);
+      font-weight: normal;
+      color: #ff7ac0;
+      text-shadow: 3px 3px 0 #2bd98a;
+    }
+    .a .nav a {
+      font-family: "VT323", monospace; font-size: 20px; color: #111;
+      background: #c0c0c0; padding: 2px 12px;
+      /* le relief façon années 90 : clair en haut/gauche, sombre en bas/droite */
+      border: 2px solid; border-color: #fff #555 #555 #fff;
+    }
+    .a .nav a:hover  { background: #ff7ac0; }
+    .a .nav a:active { border-color: #555 #fff #fff #555; }
+
+    .fenetre {
+      background: #c0c0c0; color: #111;
+      border: 2px solid; border-color: #fff #404040 #404040 #fff;
+      box-shadow: 2px 2px 0 #000;
+    }
+    .fenetre .barre {
+      display: flex; justify-content: space-between; align-items: center;
+      background: linear-gradient(90deg, #1b1b6e, #2a8a8a);
+      color: #fff; font-family: "VT323", monospace; font-size: 20px;
+      padding: 2px 4px 2px 8px;
+    }
+    .fenetre .boutons span {
+      display: inline-block; width: 18px; height: 16px; margin-left: 2px;
+      background: #c0c0c0; color: #111; font-size: 14px; line-height: 14px; text-align: center;
+      border: 2px solid; border-color: #fff #404040 #404040 #fff;
+    }
+    .fenetre .corps { padding: 16px; font-size: 14px; }
+    .fenetre .corps p + p { margin-top: 10px; }
+
+    .a .cartel {
+      background: #f4f1e8; color: #111;
+      font-family: "Special Elite", monospace;
+      padding: 16px 20px; max-width: 320px;
+      box-shadow: 4px 4px 0 #2bd98a;
+    }
+    .cartel strong { display: block; font-size: 20px; letter-spacing: 1px; }
+    .cartel span   { display: block; font-size: 14px; }
+    .cartel .medium { margin-top: 8px; opacity: .75; }
+
+    .a .salle .cadre { border: 3px solid; border-color: #fff #404040 #404040 #fff; background: #c0c0c0; }
+    .a .salle .vide { color: #444; font-family: "VT323", monospace; font-size: 18px; }
+    .a .salle p { font-family: "VT323", monospace; font-size: 20px; }
+    .a .salle:hover .cadre { border-color: #ff7ac0; }
+
+    /* =========================================================
+       PISTE B — « FMV nocturne »
+       Noir, rouge, lignes de balayage, affiche punk.
+       ========================================================= */
+    .b {
+      background: #050505; color: #ddd;
+      position: relative;
+    }
+    /* lignes de balayage (scanlines) : un simple dégradé répété */
+    .b::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(to bottom, rgba(255,255,255,.035) 0 1px, transparent 1px 3px);
+    }
+    .b h2 {
+      font-family: "Anton", sans-serif; font-weight: normal;
+      font-size: clamp(40px, 10vw, 110px); line-height: .9;
+      text-transform: uppercase; color: #fff;
+    }
+    .b h2 em { font-style: normal; color: #e3261b; }
+    .b .nav a {
+      font-family: "VT323", monospace; font-size: 22px; color: #ddd;
+      padding: 0 6px; text-transform: uppercase;
+    }
+    .b .nav a::before { content: "▶ "; color: transparent; }
+    .b .nav a:hover { color: #e3261b; }
+    .b .nav a:hover::before { color: #e3261b; }
+
+    .ecran {
+      border: 1px solid #e3261b; padding: 16px; position: relative;
+      font-size: 14px;
+    }
+    .ecran .rec {
+      font-family: "VT323", monospace; font-size: 22px; color: #e3261b;
+      display: flex; justify-content: space-between; margin-bottom: 12px;
+    }
+    .ecran .rec b { animation: clignote 1s steps(1) infinite; font-weight: normal; }
+    @keyframes clignote { 50% { opacity: 0; } }
+    .ecran p + p { margin-top: 10px; }
+
+    .b .cartel {
+      border-left: 4px solid #e3261b; padding: 4px 0 4px 16px; max-width: 320px;
+      font-family: "IBM Plex Mono", monospace;
+    }
+    .b .cartel strong { font-family: "Anton", sans-serif; font-weight: normal; font-size: 26px; text-transform: uppercase; }
+
+    .b .salle .cadre { background: #151515; border: 1px solid #333; }
+    .b .salle .cadre img { filter: grayscale(1) contrast(1.2); transition: filter .2s; }
+    .b .salle:hover .cadre img { filter: none; }
+    .b .salle:hover .cadre { border-color: #e3261b; }
+    .b .salle .vide { color: #666; font-family: "VT323", monospace; font-size: 18px; }
+    .b .salle p { font-family: "VT323", monospace; font-size: 20px; text-transform: uppercase; }
+
+    /* =========================================================
+       PISTE C — « Fanzine web 1.0 »
+       Papier clair, liens bleus soulignés, surligneur jaune.
+       ========================================================= */
+    .c { background: #f2efe6; color: #111; font-family: "Courier Prime", monospace; }
+    .c .logo { filter: invert(1); } /* le logo blanc devient noir sur papier */
+    .c h2 {
+      font-family: "Archivo Black", sans-serif; font-weight: normal;
+      font-size: clamp(32px, 7vw, 72px); line-height: 1;
+    }
+    .c h2 mark { background: #f5ff3b; padding: 0 6px; }
+    .c .nav a { color: #0000ee; text-decoration: underline; font-size: 16px; }
+    .c .nav a:visited { color: #551a8b; }
+    .c .nav li + li::before { content: "| "; color: #999; }
+    .c .etiquette { font-family: "Courier Prime", monospace; }
+
+    .billet { border: 1px solid #111; background: #fff; }
+    .billet .date {
+      border-bottom: 1px solid #111; padding: 4px 10px; font-size: 13px;
+      background: #111; color: #f2efe6;
+    }
+    .billet .corps { padding: 16px; font-size: 15px; }
+    .billet .corps p + p { margin-top: 10px; }
+    .billet .corps a { color: #0000ee; }
+
+    .c .cartel {
+      background: #fff; border: 1px dashed #111; padding: 14px 18px; max-width: 320px;
+      transform: rotate(-1.5deg);
+    }
+    .c .cartel strong { font-family: "Archivo Black", sans-serif; font-weight: normal; }
+
+    .c .salle .cadre { border: 1px solid #111; background: #fff; }
+    .c .salle .vide { color: #777; border: 1px dashed #999; margin: 8px; height: calc(100% - 16px); }
+    .c .salle p { color: #0000ee; text-decoration: underline; }
+    .c .salle:hover .cadre { outline: 4px solid #f5ff3b; }
+  </style>
+</head>
+<body>
+
+  <header class="intro">
+    <h1>Planche de style</h1>
+    <p>Trois pistes pour le « musée » La Gnaque. Chacune montre la même chose :
+       titre, menu, fenêtre de texte, cartel d'œuvre et salles des artistes.
+       Rien n'est définitif : on peut mélanger des éléments de plusieurs pistes.</p>
+  </header>
+
+  <!-- ===================== PISTE A ===================== -->
+  <section class="piste a">
+    <div class="contenu">
+      <p class="etiquette">PISTE A — MUSÉE CD-ROM</p>
+      <img src="../images/logo.png" alt="La Gnaque" class="logo">
+      <h2>Le musée de La Gnaque</h2>
+      <ul class="nav">
+        <li><a href="#">Hall</a></li>
+        <li><a href="#">Le collectif</a></li>
+        <li><a href="#">Les artistes</a></li>
+        <li><a href="#">La collection</a></li>
+        <li><a href="#">Le journal</a></li>
+      </ul>
+
+      <div class="deux-colonnes">
+        <div class="fenetre">
+          <div class="barre"><span>bienvenue.txt</span><span class="boutons"><span>_</span><span>×</span></span></div>
+          <div class="corps">
+            <p>Créé en 2025 à Toulouse, La Gnaque est un collectif de créatifs ouvert à toutes les formes d'art.</p>
+            <p>Texte d'exemple : c'est ici qu'apparaîtra votre manifeste.</p>
+          </div>
+        </div>
+        <div class="cartel">
+          <strong>LA GNAQUE</strong>
+          <span>Garl, Niemar — 2025</span>
+          <span class="medium">Vidéo</span>
+        </div>
+      </div>
+
+      <div class="salles">
+        <a href="#" class="salle"><div class="cadre"><img src="../images/membre1.png" alt=""></div><p>Salle 01 — Garl</p></a>
+        <a href="#" class="salle"><div class="cadre"><img src="../images/membre2.png" alt=""></div><p>Salle 02 — Niemar</p></a>
+        <a href="#" class="salle"><div class="cadre"><img src="../images/membre3.png" alt=""></div><p>Salle 03 — Vieille Branche</p></a>
+        <a href="#" class="salle"><div class="cadre"><div class="vide">emplacement<br>prochain membre</div></div><p>Salle 04 — ?</p></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PISTE B ===================== -->
+  <section class="piste b">
+    <div class="contenu">
+      <p class="etiquette">PISTE B — FMV NOCTURNE</p>
+      <img src="../images/logo.png" alt="La Gnaque" class="logo">
+      <h2>Le musée<br>de <em>La Gnaque</em></h2>
+      <ul class="nav">
+        <li><a href="#">Hall</a></li>
+        <li><a href="#">Le collectif</a></li>
+        <li><a href="#">Les artistes</a></li>
+        <li><a href="#">La collection</a></li>
+        <li><a href="#">Le journal</a></li>
+      </ul>
+
+      <div class="deux-colonnes">
+        <div class="ecran">
+          <div class="rec"><span><b>●</b> REC</span><span>00:13:24</span></div>
+          <p>Créé en 2025 à Toulouse, La Gnaque est un collectif de créatifs ouvert à toutes les formes d'art.</p>
+          <p>Texte d'exemple : c'est ici qu'apparaîtra votre manifeste.</p>
+        </div>
+        <div class="cartel">
+          <strong>La Gnaque</strong>
+          <span>Garl, Niemar — 2025</span>
+          <span class="medium">Vidéo</span>
+        </div>
+      </div>
+
+      <div class="salles">
+        <a href="#" class="salle"><div class="cadre"><img src="../images/membre1.png" alt=""></div><p>01 / Garl</p></a>
+        <a href="#" class="salle"><div class="cadre"><img src="../images/membre2.png" alt=""></div><p>02 / Niemar</p></a>
+        <a href="#" class="salle"><div class="cadre"><img src="../images/membre3.png" alt=""></div><p>03 / Vieille Branche</p></a>
+        <a href="#" class="salle"><div class="cadre"><div class="vide">emplacement<br>prochain membre</div></div><p>04 / ?</p></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PISTE C ===================== -->
+  <section class="piste c">
+    <div class="contenu">
+      <p class="etiquette">PISTE C — FANZINE WEB 1.0</p>
+      <img src="../images/logo.png" alt="La Gnaque" class="logo">
+      <h2>Le musée de <mark>La Gnaque</mark></h2>
+      <ul class="nav">
+        <li><a href="#">Hall</a></li>
+        <li><a href="#">Le collectif</a></li>
+        <li><a href="#">Les artistes</a></li>
+        <li><a href="#">La collection</a></li>
+        <li><a href="#">Le journal</a></li>
+      </ul>
+
+      <div class="deux-colonnes">
+        <div class="billet">
+          <div class="date">posté le 13/11/2026 — rubrique : le collectif</div>
+          <div class="corps">
+            <p>Créé en 2025 à Toulouse, La Gnaque est un collectif de créatifs ouvert à toutes les formes d'art.</p>
+            <p>Texte d'exemple : c'est ici qu'apparaîtra votre manifeste. <a href="#">Lire la suite &raquo;</a></p>
+          </div>
+        </div>
+        <div class="cartel">
+          <strong>LA GNAQUE</strong>
+          <span>Garl, Niemar — 2025</span>
+          <span class="medium">Vidéo</span>
+        </div>
+      </div>
+
+      <div class="salles">
+        <a href="#" class="salle"><div class="cadre"><img src="../images/membre1.png" alt=""></div><p>Salle 01 : Garl</p></a>
+        <a href="#" class="salle"><div class="cadre"><img src="../images/membre2.png" alt=""></div><p>Salle 02 : Niemar</p></a>
+        <a href="#" class="salle"><div class="cadre"><img src="../images/membre3.png" alt=""></div><p>Salle 03 : Vieille Branche</p></a>
+        <a href="#" class="salle"><div class="cadre"><div class="vide">emplacement<br>prochain membre</div></div><p>Salle 04 : ?</p></a>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
