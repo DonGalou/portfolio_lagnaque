@@ -1,0 +1,20 @@
+{
+  "image": {
+    "largeur": 1920,
+    "hauteur": 1080
+  },
+  "zones": {
+    "Ecran": {
+      "gauche": 41.86,
+      "haut": 38.25,
+      "largeur": 16.27,
+      "hauteur": 16.27
+    },
+    "Pupitre": {
+      "gauche": 44.18,
+      "haut": 61.33,
+      "largeur": 11.64,
+      "hauteur": 35.95
+    }
+  }
+}
