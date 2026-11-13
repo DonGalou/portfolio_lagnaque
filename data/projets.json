@@ -1,0 +1,55 @@
+{
+  "projets": [
+    {
+      "titre": "Life",
+      "type": "video",
+      "date": "2026",
+      "dateTri": "2026",
+      "description": "Courte description du projet.",
+      "image": "images/projets/projet1.png",
+      "video": "https://www.youtube.com/embed/Zu1YHeufs30",
+      "equipe": [
+        { "membre": "membre2", "role": "Réalisation/cadrage/montage" }
+      ]
+    },
+    {
+      "titre": "Projet 2",
+      "type": "photo",
+      "date": "2026",
+      "dateTri": "2026",
+      "description": "Courte description du projet.",
+      "image": "images/projets/projet2.png",
+      "video": "",
+      "equipe": [
+        { "membre": "membre1", "role": "Photographe" },
+        { "membre": "membre3", "role": "Photographe" }
+      ]
+    },
+    {
+      "titre": "LA GNAQUE",
+      "type": "video",
+      "date": "2025",
+      "dateTri": "2025",
+      "description": "Cette vidéo afin d'introduire le projet La Gnaque. Merci mamitianne et Nesty <3.",
+      "image": "images/projets/projet3.png",
+      "video": "https://www.youtube.com/embed/gzXr2zrnv50",
+      "equipe": [
+        { "membre": "membre1", "role": "Réalisateur, Montage et FX Son" },
+        { "membre": "membre2", "role": "Réalisatrice, Montage et Etalonnage" }
+      ]
+    },
+    {
+      "titre": "Aftermovie Ginesta",
+      "type": "video",
+      "date": "2026",
+      "dateTri": "2026",
+      "description": "Courte description du projet.",
+      "image": "images/projets/projet4.png",
+      "video": "https://www.youtube.com/embed/kaZNVLk64JU",
+      "equipe": [
+        { "membre": "membre1", "role": "Cadrage/montage" },
+        { "membre": "membre2", "role": "Cadrage/étalonnage" }
+      ]
+    }
+  ]
+}

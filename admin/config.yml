@@ -8,17 +8,28 @@ media_folder: "images/projets"
 public_folder: "images/projets"
 
 collections:
-  - name: "projets"
-    label: "Projets"
-    folder: "data/projets"
-    create: true
-    slug: "projet-{{slug}}"
-    extension: "json"
-    format: "json"
-    fields:
-      - {label: "Titre du projet", name: "titre", widget: "string"}
-      - {label: "Année", name: "date", widget: "string"}
-      - {label: "Date de tri (ex: 2026-05)", name: "dateTri", widget: "string"}
-      - {label: "Description", name: "description", widget: "text"}
-      - {label: "Image de couverture", name: "image", widget: "image"}
-      - {label: "Lien Vidéo (YouTube embed)", name: "video", widget: "string", required: false}
+  - name: "site"
+    label: "Site"
+    files:
+      - name: "projets"
+        label: "Projets"
+        file: "data/projets.json"
+        fields:
+          - label: "Projets"
+            name: "projets"
+            widget: "list"
+            summary: "{{fields.titre}} ({{fields.date}})"
+            fields:
+              - {label: "Titre", name: "titre", widget: "string"}
+              - {label: "Type", name: "type", widget: "select", options: ["video", "photo"]}
+              - {label: "Année", name: "date", widget: "string"}
+              - {label: "Date de tri (ex: 2026-05)", name: "dateTri", widget: "string"}
+              - {label: "Description", name: "description", widget: "text"}
+              - {label: "Image de couverture", name: "image", widget: "image"}
+              - {label: "Lien vidéo (YouTube embed)", name: "video", widget: "string", required: false}
+              - label: "Équipe"
+                name: "equipe"
+                widget: "list"
+                fields:
+                  - {label: "Membre", name: "membre", widget: "select", options: [{label: "Garl", value: "membre1"}, {label: "Niemar", value: "membre2"}, {label: "Vieille Branche", value: "membre3"}]}
+                  - {label: "Rôle", name: "role", widget: "string"}

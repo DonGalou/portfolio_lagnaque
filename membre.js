@@ -4,7 +4,7 @@ const membre = membres[idMembre];
 
 // date utilisée pour le tri (à défaut, l'année affichée)
 function dateDe(p) {
-  return p.dateTri || p.date;
+  return String(p.dateTri || p.date || "");
 }
 
 function trier(liste, mode) {
@@ -29,7 +29,17 @@ function trier(liste, mode) {
   return copie;
 }
 
-if (membre) {
+// lance l'animation d'arrivée une fois les projets affichés
+function lancerArrivee() {
+  const s = document.createElement("script");
+  s.src = "arrivee.js";
+  document.body.appendChild(s);
+}
+
+if (!membre) {
+  document.getElementById("nom").textContent = "Membre introuvable";
+  document.documentElement.classList.remove("arrivee");
+} else {
   document.getElementById("nom").textContent = membre.nom;
 
   document.getElementById("infos").innerHTML = `
@@ -40,33 +50,40 @@ if (membre) {
   </ul>
 `;
 
-  const sesProjets = Object.entries(projets)
-    .filter(([id, p]) => p.equipe[idMembre]);
+  chargerProjets()
+    .then(projets => {
+      const sesProjets = Object.entries(projets)
+        .filter(([id, p]) => p.equipe[idMembre]);
 
-  function afficherProjets(mode) {
-    document.getElementById("projets").innerHTML = trier(sesProjets, mode)
-      .map(([id, p]) => `
-        <a class="projet" href="projet.html?membre=${idMembre}&projet=${id}">
-          <img src="${p.image}" alt="${p.titre}">
-          <span>${p.titre}</span>
-        </a>`)
-      .join("");
+      function afficherProjets(mode) {
+        document.getElementById("projets").innerHTML = trier(sesProjets, mode)
+          .map(([id, p]) => `
+            <a class="projet" href="projet.html?membre=${idMembre}&projet=${id}">
+              <img src="${echapper(p.image)}" alt="${echapper(p.titre)}">
+              <span>${echapper(p.titre)}</span>
+            </a>`)
+          .join("");
 
-    document.querySelectorAll("#tri button").forEach(b =>
-      b.classList.toggle("actif", b.dataset.mode === mode)
-    );
-  }
+        document.querySelectorAll("#tri button").forEach(b =>
+          b.classList.toggle("actif", b.dataset.mode === mode)
+        );
+      }
 
-  // pas de favoris : pas de bouton « Sélection »
-  if (!membre.favoris) {
-    document.querySelector('#tri [data-mode="selection"]').remove();
-  }
+      // pas de favoris : pas de bouton « Sélection »
+      if (!membre.favoris) {
+        document.querySelector('#tri [data-mode="selection"]')?.remove();
+      }
 
-  document.querySelectorAll("#tri button").forEach(b =>
-    b.addEventListener("click", () => afficherProjets(b.dataset.mode))
-  );
+      document.querySelectorAll("#tri button").forEach(b =>
+        b.addEventListener("click", () => afficherProjets(b.dataset.mode))
+      );
 
-  afficherProjets(membre.favoris ? "selection" : "recent");
-} else {
-  document.getElementById("nom").textContent = "Membre introuvable";
+      afficherProjets(membre.favoris ? "selection" : "recent");
+      lancerArrivee();
+    })
+    .catch(() => {
+      document.getElementById("projets").innerHTML =
+        "<p>Les projets n'ont pas pu être chargés.</p>";
+      document.documentElement.classList.remove("arrivee");
+    });
 }
