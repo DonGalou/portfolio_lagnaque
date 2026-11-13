@@ -13,16 +13,22 @@
       ]
     },
     {
-      "titre": "Projet 2",
-      "type": "photo",
+      "titre": "Teaser Fuck Silence",
+      "type": "video",
       "date": "2026",
-      "dateTri": "2026",
+      "dateTri": "2026-04",
       "description": "Courte description du projet.",
       "image": "images/projets/projet2.png",
-      "video": "",
+      "video": "https://www.youtube.com/embed/1mkN8tyl9mM",
       "equipe": [
-        { "membre": "membre1", "role": "Photographe" },
-        { "membre": "membre3", "role": "Photographe" }
+        {
+          "membre": "membre1",
+          "role": "Réalisateur/Cadreur/Monteur"
+        },
+        {
+          "membre": "membre2",
+          "role": "Réalisatrice/Cadreuse/Etalonneuse"
+        }
       ]
     },
     {
@@ -140,7 +146,7 @@
     {
       "titre": "GLORIA",
       "type": "video",
-      "date": "2026",
+      "date": "2025",
       "dateTri": "2025-02",
       "description": "Courte description du projet.",
       "image": "images/projets/projet12.png",
