@@ -2,5 +2,7 @@
 *.blend1
 
 # Archives ambientCG téléchargées (seule la texture couleur utile est gardée dans 3D/textures/sources/)
-outils/blender/*.zip
-outils/blender/*_1K-JPG/
+3D/textures/sources/telechargements/
+
+# Réglages locaux de l'app Claude
+.claude/

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!--
+  LE MUSÉE — La Gnaque
+  Page à part du site classique. Le parcours complet :
+    L'ACCUEIL          (musee/)                     accueil / pupitre = choisir une salle
+    LA SALLE D'UN MEMBRE (musee/#garl)          pupitre = ses travaux
+    LA SALLE D'UNE ŒUVRE (musee/#garl/night-fever)  écran = la vidéo
+  Rendus : images/musee/salles/ — zones : data/musee/ (voir musee.js, en haut).
+-->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le musée — La Gnaque</title>
+  <link rel="stylesheet" href="musee.css">
+</head>
+<body>
+
+  <!-- le ciel, derrière la salle : 3 calques (images/musee/ciel/ciel-*.png).
+       Tant qu'un fichier n'existe pas, son calque reste simplement vide. -->
+  <div class="ciel" aria-hidden="true">
+    <div class="ciel-fond"></div>
+    <div class="ciel-etoiles"></div>
+    <div class="ciel-scintille"></div>
+  </div>
+
+  <!-- la scène : le rendu + les zones cliquables posées par-dessus, en % -->
+  <main class="scene" id="scene">
+    <img id="image-scene" class="scene-image" alt="">
+    <!-- les zones cliquables de ce lieu (créées par musee.js d'après zones-*.json) -->
+    <div class="zones" id="zones"></div>
+  </main>
+
+  <!-- la plaque du lieu (nom de la salle, ou cartel de l'œuvre) -->
+  <aside class="plaque" id="plaque" hidden></aside>
+
+  <!-- petite barre toujours visible -->
+  <nav class="barre">
+    <a href="#" class="barre-logo"><img src="../images/logo.png" alt="La Gnaque — retour au hall"></a>
+    <span class="barre-lieu" id="lieu"></span>
+    <a href="#" class="barre-lien" id="retour" hidden>◀ Retour</a>
+    <a href="../index.html" class="barre-lien" id="classique">Mode classique</a>
+  </nav>
+
+  <!-- la fenêtre du pupitre (façon page perso des années 90) -->
+  <div class="fenetre-fond" id="fenetre-liste" hidden>
+    <section class="fenetre" role="dialog" aria-modal="true" aria-labelledby="titre-liste">
+      <aside class="fenetre-colonne">
+        <ul>
+          <li><a href="#" data-fermer>Retour au musée</a></li>
+          <li><a href="#" id="liste-classique">Mode classique</a></li>
+        </ul>
+      </aside>
+      <div class="fenetre-contenu">
+        <button class="fermer" data-fermer aria-label="Fermer">×</button>
+        <h2 id="titre-liste"></h2>
+        <div class="grille" id="grille-liste"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- la fenêtre de l'œuvre en grand (vidéo avec le son, ou image) -->
+  <div class="fenetre-fond" id="fenetre-video" hidden>
+    <section class="fenetre fenetre-video" role="dialog" aria-modal="true" aria-labelledby="titre-video">
+      <div class="fenetre-contenu">
+        <button class="fermer" data-fermer aria-label="Fermer">×</button>
+        <h2 id="titre-video"></h2>
+        <div class="lecteur" id="lecteur"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- fondu au noir entre deux lieux -->
+  <div class="voile" id="voile" aria-hidden="true"></div>
+
+  <script src="../membres.js"></script>
+  <script src="../donnees.js"></script>
+  <script src="musee.js"></script>
+</body>
+</html>

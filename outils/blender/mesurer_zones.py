@@ -8,16 +8,26 @@ en POURCENTAGES. C'est ce dont le site a besoin pour poser la vidéo et les
 zones cliquables exactement au bon endroit, quelle que soit la taille de l'écran.
 
 COMMENT L'UTILISER
-  1. Ouvre ta salle (ex. salle-garl.blend) et enregistre-la
+  1. Ouvre ta salle (ex. 3D/salle-garl.blend) et enregistre-la
   2. Onglet "Scripting" > Ouvrir > ce fichier > ▶
-  3. Le résultat apparaît dans l'éditeur de texte sous le nom "zones.json",
-     et il est aussi enregistré à côté de ton fichier .blend.
-     Envoie-le-moi (copier-coller ou le fichier).
+  3. Le résultat est enregistré dans data/musee/ du site, sous le nom
+     "zones-<nom du fichier>.json" (ex. salle-hall.blend -> zones-salle-hall.json).
+     Le site le trouve tout seul : rien à copier.
+     (les fichiers .blend doivent être rangés dans le dossier 3D/ du site)
+
+LES NOMS DE ZONES QUE LE SITE RECONNAÎT (nom de l'objet dans la collection) :
+  Ecran        l'écran du mur (image de l'œuvre)
+  Pupitre      ouvre le choix (des salles dans l'accueil, des œuvres chez un membre)
+  Accueil      la banque d'accueil : comme le pupitre
+  Plan         le plan du musée : ouvre aussi le choix des salles
+  Presentation la plaque de présentation du collectif
+  (un nom peut finir par .001, .002… : "Plan.001" compte comme "Plan")
 
 Ce script ne modifie rien dans ta scène.
 """
 
 import json
+import os
 import bpy
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
@@ -68,16 +78,24 @@ resultat = {
 }
 texte_json = json.dumps(resultat, indent=2, ensure_ascii=False)
 
+# le nom du fichier suit celui de la scène : salle-hall.blend -> zones-salle-hall.json
+if not bpy.data.filepath:
+    raise SystemExit("Enregistre d'abord ton fichier .blend (Ctrl + S), puis relance.")
+nom_scene = bpy.path.display_name_from_filepath(bpy.data.filepath)
+nom_fichier = f"zones-{nom_scene}.json"
+
 # dans l'éditeur de texte de Blender
-texte = bpy.data.texts.get("zones.json") or bpy.data.texts.new("zones.json")
+texte = bpy.data.texts.get(nom_fichier) or bpy.data.texts.new(nom_fichier)
 texte.clear()
 texte.write(texte_json)
 
-# et à côté du fichier .blend, s'il est enregistré
-if bpy.data.filepath:
-    chemin = bpy.path.abspath("//zones.json")
-    with open(chemin, "w", encoding="utf-8") as f:
-        f.write(texte_json)
-    print("Enregistré :", chemin)
+# et dans data/musee/ du site (le .blend est dans 3D/, le site est le dossier au-dessus)
+dossier_3d = os.path.dirname(bpy.data.filepath)
+dossier_zones = os.path.join(os.path.dirname(dossier_3d), "data", "musee")
+os.makedirs(dossier_zones, exist_ok=True)
+chemin = os.path.join(dossier_zones, nom_fichier)
+with open(chemin, "w", encoding="utf-8") as f:
+    f.write(texte_json)
+print("Enregistré :", chemin)
 
 print(texte_json)

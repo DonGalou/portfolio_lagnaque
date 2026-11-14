@@ -1,5 +1,5 @@
 /* ============================================================
-   PROTOTYPE DU MUSÉE — La Gnaque
+   LE MUSÉE — La Gnaque
    ============================================================ */
 
 :root {
@@ -35,18 +35,18 @@ body {
 .ciel > div { position: absolute; inset: 0; }
 
 .ciel-fond {
-  background: url("../images/musee/ciel-fond.png") center top / cover no-repeat;
+  background: url("../images/musee/ciel/ciel-fond.png") center top / cover no-repeat;
 }
 
 .ciel-etoiles {
-  background: url("../images/musee/ciel-etoiles.png") 0 0 / 2048px 1152px repeat;
+  background: url("../images/musee/ciel/ciel-etoiles.png") 0 0 / 2048px 1152px repeat;
   mix-blend-mode: screen;
   animation: derive 400s linear infinite;      /* un tour complet en ~7 minutes */
 }
 @keyframes derive { to { background-position: -2048px 0; } }
 
 .ciel-scintille {
-  background: url("../images/musee/ciel-scintille.png") center top / cover no-repeat;
+  background: url("../images/musee/ciel/ciel-scintille.png") center top / cover no-repeat;
   mix-blend-mode: screen;
   animation: pulse 5s ease-in-out infinite alternate;
 }
@@ -82,6 +82,7 @@ body {
 }
 
 /* ---------- Les zones cliquables (positions en %, posées par musee.js) ---------- */
+.zones { position: absolute; inset: 0; }
 .zone { position: absolute; }
 
 .zone-bouton {
@@ -148,8 +149,11 @@ body {
   animation: clignote 1.2s steps(1) infinite;
   pointer-events: none;
 }
-.pupitre .zone-bouton:hover ~ .indice,
-.pupitre:hover .indice { visibility: hidden; }
+.zone:hover .indice { visibility: hidden; }
+
+/* texte de présentation (fenêtre "Qui sommes-nous ?") */
+.texte { max-width: 60ch; margin: 0 auto; line-height: 1.6; color: #ddd; }
+.texte p + p { margin-top: 12px; }
 @keyframes clignote { 50% { opacity: 0; } }
 
 /* ---------- La barre ---------- */
@@ -161,18 +165,64 @@ body {
   z-index: 10;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 12px;
   pointer-events: none;
 }
 .barre a { pointer-events: auto; }
 .barre-logo img { width: 90px; display: block; }
+/* où l'on est : "Le hall", "Salle 01 — Garl"… */
+.barre-lieu {
+  flex: 1;
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0 #000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .barre-lien {
   color: var(--vert);
   font-style: italic;
   font-size: 14px;
   background: rgba(0,0,0,.6);
   padding: 4px 10px;
+  white-space: nowrap;
 }
+
+/* ---------- La plaque du lieu (nom de la salle, cartel de l'œuvre) ---------- */
+.plaque {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 5;
+  max-width: min(320px, 40vw);
+  background: #f4f1e8;
+  color: #111;
+  padding: 10px 14px;
+  font-size: 13px;
+  box-shadow: 3px 3px 0 rgba(0,0,0,.5);
+}
+.plaque strong { display: block; font-size: 16px; letter-spacing: .5px; }
+.plaque span { display: block; }
+.plaque-nom { font-size: 15px; font-weight: bold; }
+.plaque ul { list-style: none; margin-top: 6px; }
+.plaque a { color: #1a1ab0; }
+
+/* ---------- Fondu au noir entre deux lieux ---------- */
+.voile {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s;
+}
+.voile.noir { opacity: 1; }
+
+[hidden] { display: none !important; }
 
 /* ---------- Les fenêtres (pupitre, vidéo) ---------- */
 .fenetre-fond {
@@ -201,7 +251,7 @@ body {
 @keyframes ouverture { from { transform: scale(.6); opacity: 0; } }
 
 /* la colonne de gauche : ta texture en tuiles ira ici
-   (background: url("../images/musee/tuile.png") repeat;) */
+   (background: url("../images/musee/interface/tuile.png") repeat;) */
 .fenetre-colonne {
   background: #26233a;
   border-right: 2px solid #555;
@@ -265,17 +315,9 @@ body {
 .fenetre-video { grid-template-columns: 1fr; max-width: 1000px; }
 .lecteur { aspect-ratio: 16 / 9; background: #111; }
 .lecteur iframe { width: 100%; height: 100%; border: 0; display: block; }
-.cartel {
-  margin-top: 16px;
-  background: #f4f1e8;
-  color: #111;
-  padding: 12px 16px;
-  max-width: 420px;
-  font-size: 14px;
-}
-.cartel strong { display: block; font-size: 17px; }
-.cartel a { color: #1a1ab0; text-shadow: none; }
-.cartel ul { list-style: none; margin-top: 6px; }
+.lecteur img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+.vide { color: #999; font-style: italic; text-align: center; padding: 24px 0; }
 
 /* ---------- Téléphone ---------- */
 @media (max-width: 700px) {
@@ -284,4 +326,9 @@ body {
   .fenetre-colonne ul { grid-auto-flow: column; justify-content: start; gap: 16px; }
   .grille { grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .barre-logo img { width: 70px; }
+  .barre { flex-wrap: wrap; }
+  .barre-lieu { order: 3; flex-basis: 100%; }
+  /* la plaque passe en haut, dans le ciel, pour ne pas cacher le pupitre */
+  .plaque { top: 104px; bottom: auto; right: 16px; max-width: none; font-size: 12px; padding: 8px 12px; }
+  .plaque strong { font-size: 14px; }
 }
