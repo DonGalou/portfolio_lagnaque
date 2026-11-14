@@ -13,6 +13,17 @@ const ZONES_SECOURS = {
 // la vidéo qui passe sur l'écran du mur (titre exact dans /admin)
 const TITRE_VIDEO_ECRAN = "LA GNAQUE";
 
+// ---------- 0. Adapter la scène au format du rendu ----------
+// (16/9 aujourd'hui, plus large une fois le rendu refait à 2880 x 1080)
+const imageSalle = document.querySelector(".scene-image");
+function reglerFormat() {
+  if (imageSalle.naturalWidth) {
+    document.getElementById("scene").style.setProperty(
+      "--ratio", imageSalle.naturalWidth / imageSalle.naturalHeight);
+  }
+}
+imageSalle.complete ? reglerFormat() : imageSalle.addEventListener("load", reglerFormat);
+
 // ---------- 1. Placer les zones ----------
 function placer(element, zone) {
   element.style.left = zone.gauche + "%";
@@ -92,11 +103,11 @@ fetch("../data/projets.json", { cache: "no-cache" })
   const id = projet && idYoutube(projet.video);
   if (!id) return;
 
-  // sur le mur : sans le son, sans boutons, en boucle
-  const ecran = document.getElementById("ecran-video");
-  ecran.addEventListener("load", () => setTimeout(() => ecran.classList.add("prete"), 800));
-  ecran.src = `https://www.youtube-nocookie.com/embed/${id}` +
-    `?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&rel=0&disablekb=1`;
+  // sur le mur : une image fixe (la couverture du projet, réglée dans /admin).
+  // Pour une version retouchée exprès pour l'écran, remplace simplement ce chemin.
+  const ecran = document.getElementById("ecran-image");
+  ecran.addEventListener("load", () => ecran.classList.add("prete"));
+  ecran.src = "../" + projet.image;
 
   // au clic : la vidéo en grand, avec le son, et son cartel
   document.getElementById("bouton-ecran").addEventListener("click", () => {

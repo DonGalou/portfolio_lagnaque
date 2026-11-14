@@ -59,8 +59,9 @@ ANGLE_CAMERA_X = 60     # inclinaison (60 = vue "jeu vidéo", 54.74 = isométrie
 ANGLE_CAMERA_Z = 45     # rotation autour de la pièce
 CADRAGE = 8.0           # "Orthographic Scale" : plus grand = pièce plus petite dans l'image
 
-RESOLUTION_X = 1920     # plein écran, format 16/9
-RESOLUTION_Y = 1080
+RESOLUTION_X = 2880     # plus large que l'écran (2,67:1) : le site recadre les côtés
+RESOLUTION_Y = 1080     # selon la forme de l'écran, sans jamais montrer le bord du rendu
+                        # (la partie centrale 1920 x 1080 = exactement l'ancien cadrage 16/9)
 
 # --- repères des zones cliquables ---
 ECRAN_LARGEUR = 1.6     # taille de l'écran sur le mur du fond (format 16/9 : 1.6 x 0.9)
@@ -224,6 +225,10 @@ cam_data.clip_end = 200
 if VUE == "face":
     cam_data.type = "PERSP"
     cam_data.lens = FACE_FOCALE
+    # la hauteur de l'image est fixe (celle d'un capteur 16/9) : élargir le rendu
+    # ajoute du décor sur les côtés sans rien changer au cadrage du centre
+    cam_data.sensor_fit = "VERTICAL"
+    cam_data.sensor_height = 36 * 9 / 16
     cam_data.shift_y = FACE_DECALAGE_HAUT
     rx, rz = math.radians(FACE_ANGLE_X), 0
     recul = FACE_RECUL

@@ -16,6 +16,14 @@
 </head>
 <body>
 
+  <!-- le ciel, derrière la salle : 3 calques (images/musee/ciel-*.png).
+       Tant qu'un fichier n'existe pas, son calque reste simplement vide. -->
+  <div class="ciel" aria-hidden="true">
+    <div class="ciel-fond"></div>
+    <div class="ciel-etoiles"></div>
+    <div class="ciel-scintille"></div>
+  </div>
+
   <!-- petite barre toujours visible -->
   <nav class="barre">
     <a href="../index.html" class="barre-logo"><img src="../images/logo.png" alt="La Gnaque — accueil"></a>
@@ -26,10 +34,9 @@
   <main class="scene" id="scene">
     <img src="../images/musee/salle-test.png" alt="Une salle du musée : un pupitre face à un écran, sous un ciel ouvert" class="scene-image">
 
-    <!-- l'écran : la vidéo tourne dessous, le bouton transparent capte le clic -->
+    <!-- l'écran : une image fixe de l'œuvre ; la vidéo ne s'ouvre qu'au clic -->
     <div class="zone ecran" id="zone-ecran">
-      <iframe id="ecran-video" title="Vidéo diffusée sur l'écran" tabindex="-1"
-              allow="autoplay; encrypted-media" loading="lazy"></iframe>
+      <img id="ecran-image" alt="">
       <div class="ecran-lignes"></div>
       <button class="zone-bouton" id="bouton-ecran" aria-label="Regarder la vidéo">
         <span class="etiquette">Regarder</span>

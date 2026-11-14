@@ -1,19 +1,19 @@
 {
   "image": {
-    "largeur": 1920,
+    "largeur": 2880,
     "hauteur": 1080
   },
   "zones": {
     "Ecran": {
-      "gauche": 41.86,
+      "gauche": 44.58,
       "haut": 38.25,
-      "largeur": 16.27,
+      "largeur": 10.85,
       "hauteur": 16.27
     },
     "Pupitre": {
-      "gauche": 44.18,
+      "gauche": 46.12,
       "haut": 61.33,
-      "largeur": 11.64,
+      "largeur": 7.76,
       "hauteur": 35.95
     }
   }

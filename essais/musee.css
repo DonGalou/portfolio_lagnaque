@@ -3,7 +3,7 @@
    ============================================================ */
 
 :root {
-  --nuit: #0b0e22;          /* le ciel provisoire (en attendant ton image d'étoiles) */
+  --nuit: #000;             /* le vide autour du musée (sous les calques du ciel) */
   --vert: #9dff3a;          /* les liens façon page perso années 90 */
   --bordure: #2b2bb0;       /* les cadres fins des vignettes */
 }
@@ -19,18 +19,58 @@ body {
   overflow: hidden;           /* le musée est une seule "image", pas de défilement */
 }
 
+/* ---------- Le ciel ----------
+   ciel-fond.png      : le fond noir (fixe)
+   ciel-etoiles.png   : petites étoiles sur fond NOIR, 2048 x 1152, qui dérivent
+                        (bords gauche/droit raccordés, cf. Filtre > Autre > Translation)
+   ciel-scintille.png : grandes étoiles sur fond NOIR, qui pulsent doucement
+   Le mode "screen" fait disparaître le noir des calques d'étoiles,
+   comme le mode "Écran" de Photoshop. */
+.ciel {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--nuit);
+}
+.ciel > div { position: absolute; inset: 0; }
+
+.ciel-fond {
+  background: url("../images/musee/ciel-fond.png") center top / cover no-repeat;
+}
+
+.ciel-etoiles {
+  background: url("../images/musee/ciel-etoiles.png") 0 0 / 2048px 1152px repeat;
+  mix-blend-mode: screen;
+  animation: derive 400s linear infinite;      /* un tour complet en ~7 minutes */
+}
+@keyframes derive { to { background-position: -2048px 0; } }
+
+.ciel-scintille {
+  background: url("../images/musee/ciel-scintille.png") center top / cover no-repeat;
+  mix-blend-mode: screen;
+  animation: pulse 5s ease-in-out infinite alternate;
+}
+@keyframes pulse { from { opacity: .5; } to { opacity: 1; } }
+
+/* si la personne a demandé moins d'animations dans son système, on les coupe */
+@media (prefers-reduced-motion: reduce) {
+  .ciel-etoiles, .ciel-scintille, .indice { animation: none; }
+}
+
 /* ---------- La scène ----------
-   Toujours à la hauteur de l'écran, au format 16/9.
-   - écran plus large que 16/9 : le ciel déborde sur les côtés
-   - écran plus étroit (téléphone) : on coupe les côtés, le centre reste visible */
+   Elle couvre TOUJOURS tout l'écran, sans jamais montrer le bord du rendu :
+   on recadre ce qui dépasse, en gardant le centre.
+   --ratio = largeur / hauteur du rendu (réglé par musee.js d'après l'image). */
 .scene {
+  --ratio: 1.7778;
   position: fixed;
   left: 50%;
-  top: 0;
-  transform: translateX(-50%);
-  height: 100vh;
-  height: 100dvh;                         /* hauteur réelle sur mobile */
-  aspect-ratio: 16 / 9;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100vw, calc(100vh * var(--ratio)));
+  height: max(100vh, calc(100vw / var(--ratio)));
+  width: max(100vw, calc(100dvh * var(--ratio)));   /* hauteur réelle sur mobile */
+  height: max(100dvh, calc(100vw / var(--ratio)));
 }
 
 .scene-image {
@@ -77,17 +117,17 @@ body {
 .zone-bouton:focus-visible { outline: 2px dashed var(--vert); outline-offset: 4px; }
 
 /* ---------- L'écran du mur ---------- */
-.ecran iframe {
+.ecran img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  border: 0;
-  pointer-events: none;       /* le clic va au bouton, pas à YouTube */
-  opacity: 0;                 /* fondu quand la vidéo est prête */
-  transition: opacity 1.5s;
+  object-fit: cover;          /* remplit l'écran sans se déformer */
+  display: block;
+  opacity: 0;                 /* fondu quand l'image est chargée */
+  transition: opacity .6s;
 }
-.ecran iframe.prete { opacity: 1; }
+.ecran img.prete { opacity: 1; }
 
 /* lignes de balayage par-dessus la vidéo, pour la fondre dans le rendu */
 .ecran-lignes {
