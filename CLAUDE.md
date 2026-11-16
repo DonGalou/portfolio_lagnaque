@@ -45,8 +45,8 @@ classique comme « mode classique ».
 
 ## À faire (dans l'ordre probable)
 
-1. **Titres des travaux** (en cours) : rendus « travaux de garl / niemar / vieille branche »
-   → `titre-travaux-<slug>.png`, et `titre-travaux.png` (« ses travaux ») en secours. Puis commiter.
+1. ~~Titres des travaux~~ : faits et commités le 17 novembre (`titre-travaux-<slug>.png`, slug =
+   nom en minuscules avec tirets, ex. `vieille-branche`). Reste à les voir dans le musée en local.
 2. Visuels de la fenêtre : `tuile.png` (128 × 128, raccord sur les 4 bords), `puce.png` (32 × 32),
    `fermer.png` (64 × 64, facultatif) dans `images/musee/interface/` — puis les brancher en CSS.
 3. Compléter les données : disciplines réelles (tout est « Film » par défaut ; certains sont des
