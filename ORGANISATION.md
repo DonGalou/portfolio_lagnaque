@@ -6,9 +6,9 @@
 |---|---|
 | `index.html`, `membre.html`, `projet.html` | les pages du site |
 | `style.css`, `*.js` à la racine | l'apparence et le fonctionnement du site |
-| `membres.js` | la liste des membres |
+| `data/membres.json` | les membres (modifiés depuis `/admin`) |
 | `data/projets.json` | les œuvres (modifiées depuis `/admin`) |
-| `admin/` | le tableau de bord pour ajouter des œuvres |
+| `admin/` | le tableau de bord pour ajouter des membres et des œuvres |
 | `images/` | logo, photos des membres, `projets/` (couvertures des œuvres) |
 
 ## Le musée

@@ -11,6 +11,37 @@ collections:
   - name: "site"
     label: "Site"
     files:
+      - name: "membres"
+        label: "Membres"
+        file: "data/membres.json"
+        fields:
+          - label: "Membres"
+            name: "membres"
+            widget: "list"
+            summary: "{{fields.nom}} ({{fields.id}})"
+            fields:
+              - label: "Identifiant"
+                name: "id"
+                widget: "string"
+                hint: "Unique et définitif : membre4, membre5… Ne jamais le changer ensuite (les œuvres s'en servent)."
+              - {label: "Nom", name: "nom", widget: "string"}
+              - {label: "Disciplines (ex : Vidéo, photo)", name: "role", widget: "string"}
+              - {label: "Présentation", name: "bio", widget: "text"}
+              - {label: "Photo", name: "photo", widget: "image"}
+              - label: "Liens"
+                name: "liens"
+                widget: "list"
+                required: false
+                summary: "{{fields.texte}}"
+                fields:
+                  - {label: "Texte (ex : Instagram)", name: "texte", widget: "string"}
+                  - {label: "Adresse (https://…)", name: "url", widget: "string"}
+              - label: "Favoris (ancien tri « Sélection » du site classique)"
+                name: "favoris"
+                widget: "list"
+                required: false
+                field: {label: "Identifiant d'œuvre", name: "oeuvre", widget: "string"}
+
       - name: "projets"
         label: "Projets"
         file: "data/projets.json"
@@ -38,7 +69,15 @@ collections:
                 name: "equipe"
                 widget: "list"
                 fields:
-                  - {label: "Membre", name: "membre", widget: "select", options: [{label: "Garl", value: "membre1"}, {label: "Niemar", value: "membre2"}, {label: "Vieille Branche", value: "membre3"}]}
+                  # la liste des membres vient de la rubrique "Membres" : un nouveau membre y apparaît tout seul
+                  - label: "Membre"
+                    name: "membre"
+                    widget: "relation"
+                    collection: "site"
+                    file: "membres"
+                    value_field: "membres.*.id"
+                    search_fields: ["membres.*.nom"]
+                    display_fields: ["membres.*.nom"]
                   - {label: "Rôle (texte affiché)", name: "role", widget: "string"}
                   - label: "Rôles (pour le tri du musée)"
                     name: "roles"

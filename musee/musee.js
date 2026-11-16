@@ -1,7 +1,7 @@
 // ============================================================
 // LE MUSÉE — La Gnaque
-// Utilise : membres.js (les membres), donnees.js (echapper, slug, urlYoutube)
-// et data/projets.json (les œuvres, gérées dans /admin).
+// Utilise : donnees.js (chargerMembres, echapper, slug, urlYoutube),
+// data/membres.json et data/projets.json (les membres et les œuvres, gérés dans /admin).
 //
 // Les adresses :
 //   musee/                        → l'accueil
@@ -34,10 +34,14 @@ const ZONES_SECOURS = {
 };
 
 // ---------- Les données ----------
+// membres : { garl: { id: "membre1", nom, role, photo, ..., slug: "garl", numero: 1 }, ... }
+// rempli au démarrage depuis data/membres.json (l'ordre du fichier donne le numéro de salle)
 const membresParSlug = {};
-Object.entries(membres).forEach(([id, m], i) => {
-  membresParSlug[slug(m.nom)] = { ...m, id, slug: slug(m.nom), numero: i + 1 };
-});
+function rangerMembres(membres) {
+  Object.values(membres).forEach((m, i) => {
+    membresParSlug[slug(m.nom)] = { ...m, slug: slug(m.nom), numero: i + 1 };
+  });
+}
 const membreParId = id => Object.values(membresParSlug).find(m => m.id === id);
 
 let oeuvres = [];   // [{ slug, titre, image, video, equipe: { membre1: "rôle" }, ... }]
@@ -161,9 +165,18 @@ function afficherPlaque(html) {
 // ============================================================
 let declencheur = null;
 
+// tant qu'une fenêtre est ouverte, le reste de la page est inactif ("inert") :
+// le clavier (Tab) et les lecteurs d'écran restent dans la fenêtre
+const arrierePlan = () => [scene, $("plaque"), document.querySelector(".barre"),
+                           document.querySelector(".ciel")];
+function figerArrierePlan(fige) {
+  arrierePlan().forEach(el => { if (el) el.inert = fige; });
+}
+
 function ouvrir(id) {
   declencheur = document.activeElement;
   $(id).hidden = false;
+  figerArrierePlan(true);
   $(id).querySelector(".fermer").focus();
 }
 
@@ -171,6 +184,7 @@ function fermer(fond, rendreFocus = true) {
   if (fond.hidden) return;
   fond.hidden = true;
   if (fond.id === "fenetre-video") $("lecteur").innerHTML = "";   // coupe le son
+  if (!document.querySelector(".fenetre-fond:not([hidden])")) figerArrierePlan(false);
   if (rendreFocus && declencheur && document.contains(declencheur)) declencheur.focus();
 }
 const toutFermer = () => document.querySelectorAll(".fenetre-fond").forEach(f => fermer(f, false));
@@ -210,7 +224,7 @@ function remplirGrille(vignettes, siVide) {
   $("grille-liste").innerHTML = vignettes.length
     ? vignettes.map(v => `
         <a class="vignette" href="${v.lien}">
-          <img src="${echapper(v.image)}" alt="">
+          <img src="${echapper(v.image)}" alt="" loading="lazy" decoding="async">
           <span>${echapper(v.titre)}</span>
           ${v.lignes.filter(Boolean).map(l => `<small>${echapper(l)}</small>`).join("")}
         </a>`).join("")
@@ -356,7 +370,7 @@ function ouvrirOeuvre(oeuvre) {
 function choisirSalle() {
   ouvrirListe("Choisir une salle", Object.values(membresParSlug).map(m => ({
     lien: "#" + m.slug,
-    image: `../images/${m.id}.png`,
+    image: "../" + m.photo,
     titre: `Salle ${nn(m.numero)} — ${m.nom}`,
     lignes: [m.role]
   })), "", "titre-salles.png");
@@ -450,17 +464,23 @@ async function aller() {
   document.title = l.lieu + " — La Gnaque";
 
   voile.classList.remove("noir");
+  // au clavier : si le focus s'est perdu (le lien cliqué a disparu), on le pose
+  // sur la première zone du nouveau lieu, pour ne pas repartir du haut de la page
+  if (!premierAffichage && (document.activeElement === document.body || !document.activeElement)) {
+    document.querySelector("#zones .zone-bouton")?.focus({ preventScroll: true });
+  }
   premierAffichage = false;
 }
 
 window.addEventListener("hashchange", aller);
 
 // ============================================================
-// 5. Démarrage : charger les œuvres, puis afficher le lieu
+// 5. Démarrage : charger les membres et les œuvres, puis afficher le lieu
 // ============================================================
-// donnees.js lit "data/projets.json" depuis la racine du site ;
-// cette page est dans musee/, donc on remonte d'un dossier.
-fetch("../data/projets.json", { cache: "no-cache" })
+// cette page est dans musee/, donc on remonte d'un dossier pour lire data/
+const chargementMembres = chargerMembres("../").then(rangerMembres).catch(() => {});
+
+const chargementOeuvres = fetch("../data/projets.json", { cache: "no-cache" })
   .then(r => r.json())
   .then(d => {
     oeuvres = (d.projets || []).map(p => {
@@ -472,5 +492,6 @@ fetch("../data/projets.json", { cache: "no-cache" })
       return { ...p, slug: slug(p.titre), video: urlYoutube(p.video), equipe, roles, disciplines };
     });
   })
-  .catch(() => {})
-  .then(aller);
+  .catch(() => {});
+
+Promise.all([chargementMembres, chargementOeuvres]).then(aller);

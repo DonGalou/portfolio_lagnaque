@@ -1,0 +1,60 @@
+{
+  "membres": [
+    {
+      "id": "membre1",
+      "nom": "Garl",
+      "role": "Vidéo, photo",
+      "bio": "Écris ici la présentation du membre.",
+      "photo": "images/membre1.png",
+      "liens": [
+        {
+          "texte": "Instagram",
+          "url": "https://www.instagram.com/garl35mm/"
+        }
+      ],
+      "favoris": [
+        "projet3",
+        "projet4",
+        "projet6",
+        "projet2",
+        "projet1",
+        "projet5"
+      ]
+    },
+    {
+      "id": "membre2",
+      "nom": "Niemar",
+      "role": "Vidéo, photo",
+      "bio": "Écris ici la présentation du membre.",
+      "photo": "images/membre2.png",
+      "liens": [
+        {
+          "texte": "Instagram",
+          "url": "https://www.instagram.com/__niemar/"
+        }
+      ],
+      "favoris": [
+        "projet3",
+        "projet1",
+        "projet4",
+        "projet2",
+        "projet5",
+        "projet6"
+      ]
+    },
+    {
+      "id": "membre3",
+      "nom": "Vieille Branche",
+      "role": "Vidéo, photo",
+      "bio": "Écris ici la présentation du membre.",
+      "photo": "images/membre3.png",
+      "liens": [
+        {
+          "texte": "Instagram",
+          "url": "https://www.instagram.com/aka.vieille.branche/"
+        }
+      ],
+      "favoris": []
+    }
+  ]
+}

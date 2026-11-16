@@ -242,9 +242,10 @@ body {
   width: 100%;
   max-width: 900px;
   max-height: 100%;
-  overflow: auto;
+  overflow-x: hidden;           /* jamais de défilement de côté dans la fenêtre */
+  overflow-y: auto;
   display: grid;
-  grid-template-columns: 170px 1fr;
+  grid-template-columns: 170px minmax(0, 1fr);
   border: 2px solid #555;
   animation: ouverture .18s steps(3);
 }
@@ -268,7 +269,7 @@ body {
 .fenetre-colonne a::before { content: "☺ "; }   /* provisoire : tes petites icônes */
 
 /* sans filtres, la fenêtre n'a qu'une colonne */
-.fenetre.sans-colonne { grid-template-columns: 1fr; }
+.fenetre.sans-colonne { grid-template-columns: minmax(0, 1fr); }
 
 /* trier / filtrer (fenêtre "Ses travaux") */
 .filtres-menu {
@@ -358,11 +359,18 @@ body {
   margin-bottom: 6px;
 }
 .vignette:hover img, .vignette:focus-visible img { border-color: var(--vert); }
-.vignette small { display: block; color: #999; font-style: normal; font-weight: normal; font-size: 12px; }
+.vignette small { display: block; color: #999; font-style: normal; font-weight: normal; font-size: 12px; overflow-wrap: anywhere; }
 
 /* fenêtre vidéo */
-.fenetre-video { grid-template-columns: 1fr; max-width: 1000px; }
-.lecteur { aspect-ratio: 16 / 9; background: #111; }
+.fenetre-video { grid-template-columns: minmax(0, 1fr); max-width: 1000px; }
+.lecteur {
+  aspect-ratio: 16 / 9;
+  background: #111;
+  /* jamais plus haut que l'écran (téléphone en paysage) : on réduit la largeur */
+  width: min(100%, calc((100vh - 200px) * 16 / 9));
+  width: min(100%, calc((100dvh - 200px) * 16 / 9));
+  margin: 0 auto;
+}
 .lecteur iframe { width: 100%; height: 100%; border: 0; display: block; }
 .lecteur img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
@@ -370,19 +378,27 @@ body {
 
 /* ---------- Téléphone ---------- */
 @media (max-width: 700px) {
-  .fenetre { grid-template-columns: 1fr; }
+  .fenetre { grid-template-columns: minmax(0, 1fr); }
   .fenetre-colonne { border-right: 0; border-bottom: 2px solid #555; padding: 10px 12px; }
   .fenetre-colonne ul { grid-auto-flow: column; justify-content: start; gap: 16px; }
   .fenetre-colonne .filtres-liste { display: flex; flex-wrap: wrap; gap: 6px 14px; }
   /* sur téléphone : les deux menus côte à côte, la liste des disciplines en dessous */
-  #filtres { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  #filtres { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 12px; }
+  .filtre { min-width: 0; }
   .filtre .filtres-titre { margin-top: 0; }
   .filtre-large { grid-column: 1 / -1; margin-top: 10px; }
-  .grille { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .barre-logo img { width: 70px; }
   .barre { flex-wrap: wrap; }
   .barre-lieu { order: 3; flex-basis: 100%; }
   /* la plaque passe en haut, dans le ciel, pour ne pas cacher le pupitre */
   .plaque { top: 104px; bottom: auto; right: 16px; max-width: none; font-size: 12px; padding: 8px 12px; }
   .plaque strong { font-size: 14px; }
+}
+
+/* ---------- Écrans peu hauts (téléphone en paysage) : plaque plus compacte ---------- */
+@media (max-height: 450px) {
+  .plaque { max-width: 240px; font-size: 11px; padding: 6px 10px; }
+  .plaque strong { font-size: 13px; }
+  .barre-logo img { width: 60px; }
 }

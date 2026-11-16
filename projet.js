@@ -1,8 +1,8 @@
 const params = new URLSearchParams(window.location.search);
 const idMembre = params.get("membre");
 
-chargerProjets()
-  .then(projets => {
+Promise.all([chargerProjets(), chargerMembres()])
+  .then(([projets, membres]) => {
     const projet = projets[params.get("projet")];
 
     if (!projet) {
@@ -21,7 +21,7 @@ chargerProjets()
     const equipe = Object.entries(projet.equipe)
       .filter(([id]) => membres[id])
       .map(([id, role]) =>
-        `<li><a href="membre.html?id=${id}">${membres[id].nom}</a> : ${echapper(role)}</li>`)
+        `<li><a href="membre.html?id=${encodeURIComponent(id)}">${echapper(membres[id].nom)}</a> : ${echapper(role)}</li>`)
       .join("");
 
     document.getElementById("details").innerHTML = `

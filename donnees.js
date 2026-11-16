@@ -1,5 +1,17 @@
-// Outils partagés par les pages membre et projet :
-// chargement des projets depuis data/projets.json (modifié via /admin)
+// Outils partagés par les pages du site :
+// chargement des membres (data/membres.json) et des projets (data/projets.json),
+// tous deux modifiés via /admin
+
+// renvoie les membres au format { membre1: { id, nom, role, bio, photo, liens, favoris }, ... },
+// dans l'ordre du fichier.  racine : "../" pour une page rangée dans un sous-dossier (le musée)
+async function chargerMembres(racine = "") {
+  const reponse = await fetch(racine + "data/membres.json", { cache: "no-cache" });
+  if (!reponse.ok) throw new Error("data/membres.json introuvable");
+  const donnees = await reponse.json();
+  const resultat = {};
+  (donnees.membres || []).forEach(m => { resultat[m.id] = m; });
+  return resultat;
+}
 
 // protège un texte venant du CMS avant de l'insérer dans la page
 function echapper(texte) {

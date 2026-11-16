@@ -1,7 +1,8 @@
 # La Gnaque — carnet de bord pour Claude
 
 Lis ce fichier en entier avant de répondre. Il remplace l'historique des discussions précédentes.
-Plan détaillé du dossier : `ORGANISATION.md`. État au **16 novembre 2026**.
+Plan détaillé du dossier : `ORGANISATION.md`. Guide pratique pour l'utilisateur : `GUIDE.md`
+(le tenir à jour si une façon de faire change). État au **16 novembre 2026**.
 
 ## Le projet
 
@@ -51,7 +52,7 @@ façon CD-ROM / jeu FMV des années 90, en gardant le site classique comme « mo
 ## Comment ça marche (technique)
 
 - Le musée : `musee/index.html`, `musee.css`, `musee.js` (en tête de `musee.js` : noms de fichiers,
-  textes, zones de secours). Il lit `membres.js`, `donnees.js`, `data/projets.json`.
+  textes, zones de secours). Il lit `donnees.js`, `data/membres.json`, `data/projets.json`.
 - **Une salle = un nom partout** : `3D/salle-x.blend` → `images/musee/salles/salle-x.png`
   → `data/musee/zones-salle-x.json`. Scènes : `salle-hall` (accueil), `salle-<slug membre>`,
   `salle-oeuvre`. Rendu ou zones absents → la salle modèle (`salle-modele`) est utilisée.
@@ -66,6 +67,13 @@ façon CD-ROM / jeu FMV des années 90, en gardant le site classique comme « mo
 - Données des œuvres (`data/projets.json`) : en plus des anciens champs, `disciplines` (liste),
   `duree` (« 3:24 ») et, dans l'équipe, `roles` (liste) à côté de `role` (texte affiché).
   `admin/config.yml` a ces champs. Le site classique n'utilise que les anciens champs.
+- **Membres** : `data/membres.json` (`{ membres: [{ id, nom, role, bio, photo, liens, favoris }] }`),
+  géré dans `/admin` (rubrique Membres). `id` = `membre1`, `membre2`… stable, utilisé par
+  l'équipe des œuvres. `chargerMembres(racine)` dans `donnees.js` ; l'accueil classique
+  (`index.html`) génère ses cartes puis charge `transition.js` ; le musée numérote les salles
+  dans l'ordre du fichier. L'ancien `membres.js` est supprimé. Dans `/admin`, le choix
+  « Membre » d'une œuvre est un widget `relation` vers cette liste (pas encore testé dans
+  Sveltia : il faut un accès au `/admin` ; le tester à la mise en ligne).
 - Voir le site : `node outils/serveur-local.js` puis http://localhost:5500/musee/
   (dans l'app : `.claude/launch.json`, config « site »). Penser au rechargement forcé (cache CSS).
 - Blender en ligne de commande pour vérifier sans rendre :
@@ -77,10 +85,20 @@ façon CD-ROM / jeu FMV des années 90, en gardant le site classique comme « mo
 
 ## Où on en est
 
-- Branche **`essais/planche-style`** (4 commits). `main` = site en ligne, intact, marqué par le tag
-  `site-simple`. Rien n'a jamais été poussé sur GitHub.
-- **Pas encore commité** : tri des œuvres (`admin/config.yml`, `data/projets.json`, `musee/*`),
-  titres chromés (`3D/titre.blend`, `outils/blender/titre_chrome.py`, `images/musee/interface/`).
+- Branche **`essais/planche-style`** (5 commits, dernier : tri des œuvres + titres chromés +
+  ce carnet). `main` = site en ligne, intact, marqué par le tag `site-simple`.
+  Rien n'a jamais été poussé sur GitHub.
+- **Pas encore commité** (contrôle du musée fait pendant la nuit du 16 au 17, à valider) :
+  fenêtres modales « inert » (le clavier reste dans la fenêtre), focus posé sur la première zone
+  en changeant de lieu, nom du lieu annoncé (`aria-live`), menus côte à côte sans débordement sur
+  téléphone, plaque compacte et vidéo à la hauteur de l'écran en paysage, vignettes en
+  `loading="lazy"`, `GUIDE.md`, et la mise à jour de ce carnet.
+  Puis, le 17 : **membres déplacés dans `data/membres.json` + rubrique Membres dans `/admin`**
+  (site classique et musée testés, y compris l'ajout d'un faux membre, retiré ensuite).
+- **Poids des images** (bilan) : le rendu `salle-modele.png` fait 4,9 Mo ; les couvertures
+  d'œuvres font 0,5 à 4,3 Mo chacune (26 Mo au total, PNG de 1000 à 2500 px) ; `membre3.png`
+  4,4 Mo ; `logo.png` 3508 px de large pour un affichage à 90 px. Ce sont ses images : lui
+  proposer de les réexporter (repères dans `GUIDE.md`, section 2), ne pas les modifier soi-même.
 - **Attention `/admin`** : les nouveaux champs ne sont pas en ligne ; tant que la branche n'est pas
   fusionnée, éviter de modifier les œuvres dans le `/admin` en ligne (conflit avec la conversion).
 
@@ -95,7 +113,8 @@ façon CD-ROM / jeu FMV des années 90, en gardant le site classique comme « mo
 4. Pupitre : texture de l'écran (capture de la fenêtre), porte gothique (après la balade photo).
 5. L'accueil `3D/salle-hall.blend` (banque d'accueil, logo au fond, plan, plaque de présentation),
    puis les salles des membres et la salle d'œuvre.
-6. **Membres dans `/admin`** (au lieu de `membres.js`) : **seulement quand il le dira**.
+6. Alléger les images (couvertures en JPG ~1200 px, rendus en 256 couleurs, logo plus petit) :
+   c'est lui qui réexporte ; on peut l'aider étape par étape.
 
 ## Questions ouvertes
 
