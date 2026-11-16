@@ -33,7 +33,13 @@ risque rien.
 
 ## Avant le temps 1 : ce qu'il faut régler
 
-### 1. Savoir où est hébergé le site (à vérifier par toi, 2 minutes)
+### 1. Savoir où est hébergé le site — ✅ presque réglé (17 novembre)
+**Réponse probable : Cloudflare Pages** (lagnaque.fr répond via Cloudflare, et le site n'existe
+pas sur GitHub Pages). À confirmer sur dash.cloudflare.com > **Workers & Pages**.
+Conséquences : un push sur `main` met le site à jour ; un push d'une autre branche crée une
+adresse d'aperçu `….pages.dev` (publique) ; le dépôt peut devenir privé **gratuitement**.
+
+Ancienne consigne, pour mémoire :
 Le dépôt n'a pas de fichier `CNAME`, donc ce n'est peut-être pas « GitHub Pages » classique.
 Sur GitHub : ton dépôt > **Settings** > **Pages**. Trois cas :
 - Une adresse `lagnaque.fr` y apparaît → **GitHub Pages**. Chaque `git push` sur `main`
@@ -43,7 +49,10 @@ Sur GitHub : ton dépôt > **Settings** > **Pages**. Trois cas :
 - Dis-le-moi : la suite du plan s'adapte (le principe reste le même : un push sur `main`
   = mise à jour).
 
-### 2. Ce qui sera visible de tous
+### 2. Ce qui sera visible de tous — ✅ décidé (17 novembre) : **dépôt public**, tel quel
+(vérifié : aucun mot de passe, clé ou coordonnée personnelle dans les fichiers).
+
+Le détail, pour mémoire :
 Tout ce qui est dans le dépôt est **publié** (et lisible sur GitHub si le dépôt est public) :
 - `3D/` (fichiers `.blend`, `.psd`, textures : ~5 Mo), `outils/`, `essais/` ;
 - `CLAUDE.md`, `GUIDE.md`, `ORGANISATION.md`, ce fichier, et les skills (`.claude/skills/`).
@@ -120,7 +129,8 @@ Avec `node outils/serveur-local.js` :
 
 ## Questions pour toi
 
-1. Où est hébergé le site (voir 1) ?
-2. Fichiers de travail publics : ça te va, ou dépôt privé / exclusion (voir 2) ?
-3. Tu veux alléger les images **avant** le temps 1 (conseillé), ou juste après ?
-4. Qui teste le musée en coulisses, et sur quels appareils ?
+Toutes réglées le 17 novembre :
+1. Hébergement : **Cloudflare Pages** très probablement (à confirmer dans le tableau de bord).
+2. Fichiers de travail : **dépôt public**, tel quel.
+3. Images : allégées **après** le temps 1 (la section 3 passe donc après la mise en ligne).
+4. Testeurs du musée en coulisses : **Garl, Niemar, Vieille Branche**, personne d'autre pour l'instant.

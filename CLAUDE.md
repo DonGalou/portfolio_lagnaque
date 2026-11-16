@@ -36,12 +36,12 @@ classique comme « mode classique ».
 
 ## Où on en est
 
-- Branche **`essais/planche-style`**, 6 commits au-dessus de `main` (dernier le 16 novembre).
+- Branche **`essais/planche-style`**, 7 commits au-dessus de `main` (dernier le 16 novembre :
+  script de l'accueil, plan de mise en ligne, carnet découpé en skills).
   `main` = site en ligne, intact (tag `site-simple`). Rien n'a jamais été poussé.
-- **Pas encore commité** (nuit du 16 novembre) : `outils/blender/salle_hall.py` (script de
-  l'accueil, vérifié en ligne de commande, pas encore lancé par lui), `MISE-EN-LIGNE.md` (plan,
-  pas encore validé), ce carnet découpé en skills, `GUIDE.md` / `ORGANISATION.md` complétés,
-  `.gitignore` (garde les skills dans Git).
+- `outils/blender/salle_hall.py` : vérifié en ligne de commande, **pas encore lancé par lui**.
+  `MISE-EN-LIGNE.md` : plan **validé** le 17 novembre (Cloudflare Pages probable, dépôt public,
+  images allégées après le temps 1, testeurs = les 3 membres).
 
 ## À faire (dans l'ordre probable)
 
@@ -57,7 +57,7 @@ classique comme « mode classique ».
 6. Alléger les images (c'est lui qui réexporte) et mettre en ligne : suivre `MISE-EN-LIGNE.md`.
 
 Questions ouvertes : esthétique de la fenêtre du pupitre, tri « Sélection », texte de présentation
-(skill `musee-site`) ; hébergement et fichiers publics (`MISE-EN-LIGNE.md`).
+(skill `musee-site`).
 
 ## Skills et documents
 

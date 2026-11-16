@@ -16,12 +16,18 @@ description: Git, branches et mise en ligne du site La Gnaque — commits, fusio
 
 ## État
 
-- Branche de travail **`essais/planche-style`** : 6 commits au-dessus de `main` (dernier le
-  16 novembre 2026 : membres dans `/admin` + contrôle du musée + `GUIDE.md`). Rien n'a jamais été
+- Branche de travail **`essais/planche-style`** : 7 commits au-dessus de `main` (dernier le
+  16 novembre 2026 : script de l'accueil, plan de mise en ligne, carnet en skills). Rien n'a jamais été
   poussé. Le 16 novembre, `main` local = `origin/main` = point de départ de la branche : la fusion
   serait une avance rapide (`git merge --ff-only`).
-- Hébergement de lagnaque.fr **inconnu** : pas de fichier `CNAME` dans le dépôt (donc peut-être
-  pas GitHub Pages par branche). Question posée dans `MISE-EN-LIGNE.md`.
+- Hébergement de lagnaque.fr : **très probablement Cloudflare Pages** (vérifié le 17 novembre :
+  DNS et en-têtes Cloudflare, en-têtes typiques de Pages, `dongalou.github.io/portfolio_lagnaque`
+  en 404 donc pas GitHub Pages). Reste à confirmer par lui dans dash.cloudflare.com
+  (Workers & Pages). Conséquences : push sur `main` = déploiement ; **tout push d'une autre branche
+  crée un aperçu public** `<branche>.<projet>.pages.dev` (utile pour tester, mais public) ;
+  le dépôt peut passer en privé gratuitement.
+- Décision du 17 novembre : le dépôt **reste public**, fichiers de travail compris (carnet,
+  skills, `3D/`). Ne jamais y écrire de mot de passe, clé, e-mail ou téléphone.
 - `gh` (GitHub CLI) n'est pas installé.
 
 ## Attention `/admin`
@@ -33,11 +39,11 @@ sur `main` et créerait un conflit avec la conversion des données. Après la fu
 
 ## Le plan
 
-Tout est dans `MISE-EN-LIGNE.md` (proposé le 16 novembre, **pas encore validé**) : temps 1 = musée
-en ligne « en coulisses » à `/musee/` sans lien depuis le site classique, test par les membres ;
-temps 2 = ouverture (musée en page d'accueil ou porte depuis l'accueil classique). Avant le temps 1 :
-hébergement, fichiers publics (`3D/`, `CLAUDE.md`, skills… sont publiés si le dépôt est public),
-images allégées, vérification locale. Retour en arrière = `git revert`, jamais de force.
+Tout est dans `MISE-EN-LIGNE.md` (**validé le 17 novembre**) : temps 1 = musée en ligne
+« en coulisses » à `/musee/` sans lien depuis le site classique, testé par Garl, Niemar et
+Vieille Branche seulement ; temps 2 = ouverture (musée en page d'accueil ou porte depuis l'accueil
+classique). Avant le temps 1 : vérification locale. Images allégées **après** le temps 1 (son
+choix). Retour en arrière = `git revert`, jamais de force.
 
 ## Poids des images (bilan du 16 novembre)
 
