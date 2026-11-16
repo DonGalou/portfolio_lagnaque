@@ -33,7 +33,7 @@
 | `3D/textures/sources/` | les images d'origine (ambientCG) ; `telechargements/` = archives complètes, hors Git |
 | `3D/ciel/` | le fichier Photoshop du ciel |
 | `3D/photos/` | tes photos de balade et la liste à photographier |
-| `outils/blender/` | les scripts Blender (`salle_modele.py`, `mesurer_zones.py`) |
+| `outils/blender/` | les scripts Blender (`salle_modele.py`, `salle_hall.py`, `mesurer_zones.py`, `titre_chrome.py`) |
 | `outils/serveur-local.js` | pour voir le site sur ton ordinateur : `node outils/serveur-local.js` |
 | `essais/` | les anciennes pages d'essai (planche de style, squelette) |
 

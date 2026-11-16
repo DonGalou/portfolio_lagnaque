@@ -70,6 +70,18 @@ des espaces>` (ex. `salle-vieille-branche`), `salle-oeuvre` (la salle des œuvre
 
 Tant qu'une salle n'a pas de rendu, le musée affiche la salle modèle à la place : rien ne casse.
 
+**L'accueil (`salle-hall`)** a son propre script, qui pose tout le mobilier d'un coup :
+1. Ouvre `3D/salle-modele.blend`, puis **File > Save As** → `3D/salle-hall.blend`.
+2. Onglet **Scripting > Open** → `outils/blender/salle_hall.py` → **▶**, puis **Ctrl + S**.
+   Il agrandit la pièce (6 × 6 m), pose la banque d'accueil (zone `Accueil`), le logo au fond,
+   le panneau du plan (zone `Plan`), la stèle de présentation (zone `Presentation`), des
+   potelets à cordon rouge et deux plantes. Le pupitre et l'écran sont rangés dans la
+   collection *Rangé (hors rendu)* (pas effacés).
+3. Les réglages sont en haut du script (tailles, positions, avec ou sans sonnette, plantes…).
+   Le relancer refait **seulement** ses propres meubles : ce que tu as ajouté toi-même reste.
+4. Habille (façade de la banque, affiche du plan, plaque en laiton : nœuds « TA TEXTURE ICI »),
+   puis reprends à l'étape 4 ci-dessus (F12, Ctrl + S, `mesurer_zones.py`).
+
 ---
 
 ## 4. Faire un titre chromé

@@ -4,5 +4,6 @@
 # Archives ambientCG téléchargées (seule la texture couleur utile est gardée dans 3D/textures/sources/)
 3D/textures/sources/telechargements/
 
-# Réglages locaux de l'app Claude
-.claude/
+# Réglages locaux de l'app Claude (sauf les skills, gardés dans Git)
+.claude/*
+!.claude/skills/

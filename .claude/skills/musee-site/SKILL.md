@@ -1,0 +1,65 @@
+---
+name: musee-site
+description: Code et données du site La Gnaque — musée en point and click (musee/index.html, musee.css, musee.js), site classique, parcours et navigation, fenêtre du pupitre et tri des œuvres, données (data/membres.json, data/projets.json, disciplines, rôles, durées), tableau de bord /admin (Sveltia CMS), serveur local. À charger pour toute modification de HTML/CSS/JS, des données des œuvres ou des membres, ou de admin/config.yml.
+---
+
+# Le site et le musée côté code
+
+## Décisions (ne pas remettre en cause sans raison)
+
+- **Parcours :** Accueil (`musee/`) → pupitre « Choisir une salle » → salle du membre (`#garl`)
+  → pupitre « Ses travaux » → salle de l'œuvre (`#garl/night-fever`) : image sur l'écran du mur,
+  vidéo YouTube en grand au clic (pas de YouTube incrusté dans le décor, il n'aimait pas).
+- Une œuvre à plusieurs membres apparaît chez chacun ; une seule salle d'œuvre ; Retour se
+  souvient d'où l'on vient ; noms de l'équipe cliquables sur le cartel.
+- Le site classique reste disponible comme « mode classique » (lien dans la barre du musée).
+- **Fenêtre du pupitre** inspirée d'une page perso « gallery » (fond noir, liens vert fluo, cadres
+  bleus), titres chromés en image.
+- **Tri des œuvres** dans la colonne de la fenêtre « Ses travaux » : menus déroulants Trier
+  (récents / anciens / longs / courts) et Rôle, liste Discipline (visible dès 2 disciplines).
+- Disciplines : Film, Clip, Photo, Musique, Sculpture, Habits, Peinture, Écriture, Performance,
+  Site web, Affiche, Modèle 3D. Rôles : Réalisation, Cadrage, Montage, Étalonnage, Son, Musique,
+  Jeu, Stylisme, Photographie, Écriture, Graphisme, Développement web, Modélisation 3D.
+
+## Comment ça marche
+
+- Le musée : `musee/index.html`, `musee.css`, `musee.js` (en tête de `musee.js` : noms de fichiers,
+  textes, zones de secours). Il lit `donnees.js`, `data/membres.json`, `data/projets.json`.
+- Chaque lieu a une scène (`salle-hall`, `salle-<slug>`, `salle-oeuvre`) qui donne son rendu
+  (`images/musee/salles/<scène>.png`) et ses zones (`data/musee/zones-<scène>.json`) ; si le rendu
+  manque, la salle modèle et ses zones sont utilisées. Les zones sont faites dans Blender
+  (skill `musee-blender`). Accueil : zones `Accueil`, `Pupitre`, `Plan` (choisir une salle),
+  `Presentation` (texte `TEXTE_PRESENTATION`), `Ecran` (œuvre `TITRE_OEUVRE_ACCUEIL`).
+  Une zone n'apparaît que si le lieu a une action pour elle.
+- Fenêtres modales « inert » (le clavier reste dedans), focus sur la première zone au changement
+  de lieu, nom du lieu annoncé (`aria-live`), vignettes en `loading="lazy"`.
+- Titres de fenêtre : `images/musee/interface/titre-salles.png`, `titre-travaux-<slug>.png`
+  (sinon `titre-travaux.png` + nom du membre dessous, sinon texte). 1400 × 160, transparent.
+- Données des œuvres (`data/projets.json`) : en plus des anciens champs, `disciplines` (liste),
+  `duree` (« 3:24 ») et, dans l'équipe, `roles` (liste) à côté de `role` (texte affiché).
+  `admin/config.yml` a ces champs. Le site classique n'utilise que les anciens champs.
+- **Membres** : `data/membres.json` (`{ membres: [{ id, nom, role, bio, photo, liens, favoris }] }`),
+  géré dans `/admin` (rubrique Membres). `id` = `membre1`, `membre2`… stable, utilisé par
+  l'équipe des œuvres. `chargerMembres(racine)` dans `donnees.js` ; l'accueil classique
+  (`index.html`) génère ses cartes puis charge `transition.js` ; le musée numérote les salles
+  dans l'ordre du fichier. L'ancien `membres.js` est supprimé. Dans `/admin`, le choix
+  « Membre » d'une œuvre est un widget `relation` vers cette liste (pas encore testé dans
+  Sveltia : il faut un accès au `/admin` en ligne ; le tester à la mise en ligne).
+- `/admin` : Sveltia CMS chargé depuis unpkg, backend GitHub sur `main` ; il écrit directement
+  sur GitHub. Voir le skill `mise-en-ligne` avant d'y toucher.
+
+## Voir le site
+
+`node outils/serveur-local.js` puis http://localhost:5500/musee/ (site classique : http://localhost:5500/).
+Dans l'app : `.claude/launch.json`, configuration « site ». Penser au rechargement forcé
+(Ctrl + F5, cache CSS). Ouvrir `musee/index.html` par double-clic ne marche pas (fetch refusé).
+
+## Questions ouvertes
+
+- **Esthétique de la fenêtre du pupitre** : il trouve qu'« on n'y est pas encore ». Questions
+  posées, sans réponse : couleurs (vert fluo / violet / orange), police (Verdana), fenêtre posée
+  au milieu ou sélection « sur l'écran de la borne », ambiance plutôt *gallery* ou *Anything Goes*.
+  Il peut envoyer des captures de menus qui lui plaisent.
+- Garder ou non le tri « Sélection » (favoris) du site classique — ses favoris utilisent d'anciens
+  identifiants et ne marchent plus ; c'est connu, ne pas corriger sans qu'il le demande.
+- Texte de présentation provisoire (`TEXTE_PRESENTATION` dans `musee.js`) en attendant un manifeste.

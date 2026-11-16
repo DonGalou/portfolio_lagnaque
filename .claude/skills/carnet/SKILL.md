@@ -1,0 +1,41 @@
+---
+name: carnet
+description: Tenir à jour le carnet de bord du projet La Gnaque (CLAUDE.md et les skills .claude/skills/) et conseiller l'utilisateur sur sa consommation de tokens. À charger quand une étape se termine, quand la discussion s'allonge, avant de proposer une nouvelle discussion, ou quand l'utilisateur demande de « mettre à jour le carnet ».
+---
+
+# Mettre à jour le carnet
+
+Le carnet remplace l'historique des discussions : une nouvelle discussion ne sait que ce qui y est
+écrit. Il est découpé ainsi :
+
+| Fichier | Contenu | Chargé |
+|---|---|---|
+| `CLAUDE.md` | le projet, comment travailler avec l'utilisateur, les règles de sécurité, où on en est, à faire | toujours |
+| `.claude/skills/musee-blender/` | Blender : décisions visuelles, scripts, zones, pièges | à la demande |
+| `.claude/skills/musee-site/` | code, données, `/admin`, parcours, fenêtre du pupitre | à la demande |
+| `.claude/skills/mise-en-ligne/` | Git, publication, `/admin` en ligne, poids des images | à la demande |
+| `.claude/skills/carnet/` | ce mode d'emploi | à la demande |
+
+Documents pour l'utilisateur (à garder à jour aussi quand une façon de faire change) :
+`GUIDE.md` (gestes courants), `ORGANISATION.md` (plan du dossier), `MISE-EN-LIGNE.md` (plan de publication).
+
+## Comment mettre à jour
+
+1. `CLAUDE.md` reste **court** (il coûte des tokens à chaque message) : seulement ce qui sert
+   à presque chaque réponse. Mettre à jour « Où on en est » (date, branche, commits, ce qui
+   n'est pas commité) et « À faire » (retirer ce qui est fait, garder l'ordre).
+2. Le détail va dans le skill du sujet : une décision prise, un piège rencontré, un nouveau
+   script, une question ouverte (ou sa réponse). Une information à un seul endroit.
+3. Dates en absolu (« le 16 novembre 2026 », jamais « hier »). Vérifier les faits (git log,
+   fichiers présents) plutôt que recopier de mémoire.
+4. Si un nouveau domaine apparaît (ex. le son du musée), créer un skill
+   `.claude/skills/<nom>/SKILL.md` avec un `description` qui dit **quand** le charger, et
+   l'ajouter au tableau ci-dessus et à la liste de `CLAUDE.md`.
+5. Ne pas commiter le carnet sans qu'il le demande (comme le reste).
+
+## Conseils de consommation (de soi-même, en une ligne, au bon moment, pas à chaque message)
+
+- Proposer une **nouvelle discussion** quand celle-ci s'allonge ou qu'une étape se termine —
+  après avoir mis à jour le carnet.
+- Une phrase plutôt qu'une capture d'écran quand ça suffit.
+- Grouper les demandes dans un seul message.
