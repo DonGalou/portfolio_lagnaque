@@ -267,15 +267,64 @@ body {
 }
 .fenetre-colonne a::before { content: "☺ "; }   /* provisoire : tes petites icônes */
 
+/* sans filtres, la fenêtre n'a qu'une colonne */
+.fenetre.sans-colonne { grid-template-columns: 1fr; }
+
+/* trier / filtrer (fenêtre "Ses travaux") */
+.filtres-menu {
+  display: block;
+  width: 100%;
+  background: #000;
+  color: var(--vert);
+  font: inherit;
+  font-size: 13px;
+  font-style: italic;
+  padding: 4px 6px;
+  border: 1px solid #777;
+  cursor: pointer;
+}
+.filtres-menu:focus-visible { outline: 2px dashed var(--vert); outline-offset: 2px; }
+.filtres-titre {
+  display: block;
+  margin: 14px 0 6px;
+  color: #bbb;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-bottom: 1px solid #555;
+  padding-bottom: 3px;
+}
+.fenetre-colonne .filtres-liste { gap: 6px; font-size: 13px; }
+.filtre:first-child .filtres-titre { margin-top: 0; }
+.filtres-liste a::before { content: "› "; }      /* remplace le ☺ dans les filtres */
+.filtres-liste a { font-weight: normal; }
+.filtres-liste a.actif { color: #fff; background: #3a3560; padding: 0 4px; font-weight: bold; }
+
 .fenetre-contenu { position: relative; padding: 20px 24px 28px; }
 
-/* titre provisoire : ton titre chromé (image) le remplacera */
+/* le titre : texte provisoire, remplacé par ton image chromée quand elle existe */
 .fenetre h2 {
   font-size: clamp(26px, 5vw, 44px);
   font-style: italic;
   text-align: center;
   margin: 0 32px 20px;
   color: #e9a25a;
+}
+.fenetre h2 img {
+  display: block;
+  width: 100%;
+  max-width: 700px;          /* l'image fait 1400 px : affichée à moitié, bien nette */
+  height: auto;
+  margin: 0 auto;
+}
+.fenetre h2 .sous-titre {
+  display: block;
+  font-size: 16px;
+  font-style: normal;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ddd;
+  margin-top: 6px;
 }
 
 .fermer {
@@ -324,6 +373,11 @@ body {
   .fenetre { grid-template-columns: 1fr; }
   .fenetre-colonne { border-right: 0; border-bottom: 2px solid #555; padding: 10px 12px; }
   .fenetre-colonne ul { grid-auto-flow: column; justify-content: start; gap: 16px; }
+  .fenetre-colonne .filtres-liste { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  /* sur téléphone : les deux menus côte à côte, la liste des disciplines en dessous */
+  #filtres { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  .filtre .filtres-titre { margin-top: 0; }
+  .filtre-large { grid-column: 1 / -1; margin-top: 10px; }
   .grille { grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .barre-logo img { width: 70px; }
   .barre { flex-wrap: wrap; }

@@ -3,18 +3,34 @@
     {
       "titre": "Life",
       "type": "video",
+      "disciplines": [
+        "Film"
+      ],
+      "duree": "",
       "date": "2026",
       "dateTri": "2026",
       "description": "Courte description du projet.",
       "image": "images/projets/projet1.png",
       "video": "https://www.youtube.com/embed/Zu1YHeufs30",
       "equipe": [
-        { "membre": "membre2", "role": "Réalisation/cadrage/montage" }
+        {
+          "membre": "membre2",
+          "role": "Réalisation/cadrage/montage",
+          "roles": [
+            "Réalisation",
+            "Cadrage",
+            "Montage"
+          ]
+        }
       ]
     },
     {
       "titre": "Teaser Fuck Silence",
       "type": "video",
+      "disciplines": [
+        "Film"
+      ],
+      "duree": "",
       "date": "2026",
       "dateTri": "2026-04",
       "description": "Courte description du projet.",
@@ -23,163 +39,373 @@
       "equipe": [
         {
           "membre": "membre1",
-          "role": "Réalisateur/Cadreur/Monteur"
+          "role": "Réalisateur/Cadreur/Monteur",
+          "roles": [
+            "Réalisation",
+            "Cadrage",
+            "Montage"
+          ]
         },
         {
           "membre": "membre2",
-          "role": "Réalisatrice/Cadreuse/Etalonneuse"
+          "role": "Réalisatrice/Cadreuse/Etalonneuse",
+          "roles": [
+            "Réalisation",
+            "Cadrage",
+            "Étalonnage"
+          ]
         }
       ]
     },
     {
       "titre": "LA GNAQUE",
       "type": "video",
+      "disciplines": [
+        "Film"
+      ],
+      "duree": "",
       "date": "2025",
       "dateTri": "2025",
       "description": "Cette vidéo afin d'introduire le projet La Gnaque. Merci mamitianne et Nesty <3.",
       "image": "images/projets/projet3.png",
       "video": "https://www.youtube.com/embed/gzXr2zrnv50",
       "equipe": [
-        { "membre": "membre1", "role": "Réalisateur, Montage et FX Son" },
-        { "membre": "membre2", "role": "Réalisatrice, Montage et Etalonnage" }
+        {
+          "membre": "membre1",
+          "role": "Réalisateur, Montage et FX Son",
+          "roles": [
+            "Réalisation",
+            "Montage",
+            "Son"
+          ]
+        },
+        {
+          "membre": "membre2",
+          "role": "Réalisatrice, Montage et Etalonnage",
+          "roles": [
+            "Réalisation",
+            "Montage",
+            "Étalonnage"
+          ]
+        }
       ]
     },
     {
       "titre": "Aftermovie Ginesta",
       "type": "video",
+      "disciplines": [
+        "Film"
+      ],
+      "duree": "",
       "date": "2026",
       "dateTri": "2026",
       "description": "Courte description du projet.",
       "image": "images/projets/projet4.png",
       "video": "https://www.youtube.com/embed/kaZNVLk64JU",
       "equipe": [
-        { "membre": "membre1", "role": "Cadrage/montage" },
-        { "membre": "membre2", "role": "Cadrage/étalonnage" }
+        {
+          "membre": "membre1",
+          "role": "Cadrage/montage",
+          "roles": [
+            "Cadrage",
+            "Montage"
+          ]
+        },
+        {
+          "membre": "membre2",
+          "role": "Cadrage/étalonnage",
+          "roles": [
+            "Cadrage",
+            "Étalonnage"
+          ]
+        }
       ]
     },
     {
       "titre": "Rose Marie",
       "type": "video",
+      "disciplines": [
+        "Film"
+      ],
+      "duree": "",
       "date": "2025",
       "dateTri": "2025-06",
       "description": "Courte description du projet.",
       "image": "images/projets/projet5.png",
       "video": "https://www.youtube.com/embed/5qE-zwVjTIY",
       "equipe": [
-        { "membre": "membre1", "role": "Réalisateur/Monteur" },
-        { "membre": "membre2", "role": "Réalisatrice/Etalonneuse" }
+        {
+          "membre": "membre1",
+          "role": "Réalisateur/Monteur",
+          "roles": [
+            "Réalisation",
+            "Montage"
+          ]
+        },
+        {
+          "membre": "membre2",
+          "role": "Réalisatrice/Etalonneuse",
+          "roles": [
+            "Réalisation",
+            "Étalonnage"
+          ]
+        }
       ]
     },
     {
       "titre": "NIGHT FEVER",
       "type": "video",
+      "disciplines": [
+        "Film"
+      ],
+      "duree": "",
       "date": "2026",
       "dateTri": "2026-10",
       "description": "Courte description du projet.",
       "image": "images/projets/projet6.png",
       "video": "https://www.youtube.com/embed/cL3gle0Tg54",
       "equipe": [
-        { "membre": "membre1", "role": "Réalisateur/Monteur" },
-        { "membre": "membre2", "role": "Réalisatrice/Monteuse/Etalonneuse" }
+        {
+          "membre": "membre1",
+          "role": "Réalisateur/Monteur",
+          "roles": [
+            "Réalisation",
+            "Montage"
+          ]
+        },
+        {
+          "membre": "membre2",
+          "role": "Réalisatrice/Monteuse/Etalonneuse",
+          "roles": [
+            "Réalisation",
+            "Montage",
+            "Étalonnage"
+          ]
+        }
       ]
     },
     {
       "titre": "AFTER DRAG RACE 4",
       "type": "video",
+      "disciplines": [
+        "Film"
+      ],
+      "duree": "",
       "date": "2026",
       "dateTri": "2026-10",
       "description": "Courte description du projet.",
       "image": "images/projets/projet7.png",
       "video": "https://www.youtube.com/embed/rzOq_om6s8k",
       "equipe": [
-        { "membre": "membre2", "role": "Réalisatrice/Cadreuse/Monteuse" }
+        {
+          "membre": "membre2",
+          "role": "Réalisatrice/Cadreuse/Monteuse",
+          "roles": [
+            "Réalisation",
+            "Cadrage",
+            "Montage"
+          ]
+        }
       ]
     },
     {
       "titre": "RAVENSARE — CARNA",
       "type": "video",
+      "disciplines": [
+        "Film"
+      ],
+      "duree": "",
       "date": "2026",
       "dateTri": "2026-07",
       "description": "Courte description du projet.",
       "image": "images/projets/projet8.png",
       "video": "https://www.youtube.com/embed/oqfMSzuLx4w",
       "equipe": [
-        { "membre": "membre2", "role": "Réalisatrice/Cadreuse/Monteuse/Etalonneuse" }
+        {
+          "membre": "membre2",
+          "role": "Réalisatrice/Cadreuse/Monteuse/Etalonneuse",
+          "roles": [
+            "Réalisation",
+            "Cadrage",
+            "Montage",
+            "Étalonnage"
+          ]
+        }
       ]
     },
     {
       "titre": "Margot — CARNA",
       "type": "video",
+      "disciplines": [
+        "Film"
+      ],
+      "duree": "",
       "date": "2026",
       "dateTri": "2026-07",
       "description": "Courte description du projet.",
       "image": "images/projets/projet9.png",
       "video": "https://www.youtube.com/embed/UcdBw7JUna4",
       "equipe": [
-        { "membre": "membre2", "role": "Réalisatrice/Cadreuse/Monteuse/Etalonneuse" }
+        {
+          "membre": "membre2",
+          "role": "Réalisatrice/Cadreuse/Monteuse/Etalonneuse",
+          "roles": [
+            "Réalisation",
+            "Cadrage",
+            "Montage",
+            "Étalonnage"
+          ]
+        }
       ]
     },
     {
       "titre": "Lucile — CARNA",
       "type": "video",
+      "disciplines": [
+        "Film"
+      ],
+      "duree": "",
       "date": "2026",
       "dateTri": "2026-07",
       "description": "Courte description du projet.",
       "image": "images/projets/projet10.png",
       "video": "https://www.youtube.com/embed/8od1_ioJT-I",
       "equipe": [
-        { "membre": "membre2", "role": "Réalisatrice/Cadreuse/Monteuse/Etalonneuse" }
+        {
+          "membre": "membre2",
+          "role": "Réalisatrice/Cadreuse/Monteuse/Etalonneuse",
+          "roles": [
+            "Réalisation",
+            "Cadrage",
+            "Montage",
+            "Étalonnage"
+          ]
+        }
       ]
     },
     {
       "titre": "Anna — CARNA",
       "type": "video",
+      "disciplines": [
+        "Film"
+      ],
+      "duree": "",
       "date": "2026",
       "dateTri": "2026-07",
       "description": "Courte description du projet.",
       "image": "images/projets/projet11.png",
       "video": "https://www.youtube.com/embed/Wj-S497ydg4",
       "equipe": [
-        { "membre": "membre2", "role": "Réalisatrice/Cadreuse/Monteuse/Etalonneuse" }
+        {
+          "membre": "membre2",
+          "role": "Réalisatrice/Cadreuse/Monteuse/Etalonneuse",
+          "roles": [
+            "Réalisation",
+            "Cadrage",
+            "Montage",
+            "Étalonnage"
+          ]
+        }
       ]
     },
     {
       "titre": "GLORIA",
       "type": "video",
+      "disciplines": [
+        "Film"
+      ],
+      "duree": "",
       "date": "2025",
       "dateTri": "2025-02",
       "description": "Courte description du projet.",
       "image": "images/projets/projet12.png",
       "video": "https://www.youtube.com/embed/-K93EI_FISo",
       "equipe": [
-        { "membre": "membre1", "role": "Réalisateur/Monteur/Acteur" },
-        { "membre": "membre2", "role": "Réalisatrice/Cadreuse/Etalonneuse/Monteuse/Actrice" }
+        {
+          "membre": "membre1",
+          "role": "Réalisateur/Monteur/Acteur",
+          "roles": [
+            "Réalisation",
+            "Montage",
+            "Jeu"
+          ]
+        },
+        {
+          "membre": "membre2",
+          "role": "Réalisatrice/Cadreuse/Etalonneuse/Monteuse/Actrice",
+          "roles": [
+            "Réalisation",
+            "Cadrage",
+            "Montage",
+            "Étalonnage",
+            "Jeu"
+          ]
+        }
       ]
     },
     {
       "titre": "FUCK SILENCE",
       "type": "video",
+      "disciplines": [
+        "Film"
+      ],
+      "duree": "",
       "date": "2026",
       "dateTri": "2026-03",
       "description": "Courte description du projet.",
       "image": "images/projets/projet13.png",
       "video": "https://www.youtube.com/embed/mdZsa8i9A3k",
       "equipe": [
-        { "membre": "membre1", "role": "Réalisateur/Cadreur/Monteur" },
-        { "membre": "membre2", "role": "Etalonneuse" }
+        {
+          "membre": "membre1",
+          "role": "Réalisateur/Cadreur/Monteur",
+          "roles": [
+            "Réalisation",
+            "Cadrage",
+            "Montage"
+          ]
+        },
+        {
+          "membre": "membre2",
+          "role": "Etalonneuse",
+          "roles": [
+            "Étalonnage"
+          ]
+        }
       ]
     },
     {
       "titre": "CrashClub",
       "type": "video",
+      "disciplines": [
+        "Film"
+      ],
+      "duree": "",
       "date": "2026",
       "dateTri": "2026-07",
       "description": "Courte description du projet.",
       "image": "images/projets/projet14.png",
       "video": "https://www.youtube.com/embed/CDj9DHmaQKA",
       "equipe": [
-        { "membre": "membre1", "role": "Réalisateur/Cadreur/Monteur" },
-        { "membre": "membre2", "role": "Réalisatrice/Cadreuse/Monteuse/Etalonneuse" }
+        {
+          "membre": "membre1",
+          "role": "Réalisateur/Cadreur/Monteur",
+          "roles": [
+            "Réalisation",
+            "Cadrage",
+            "Montage"
+          ]
+        },
+        {
+          "membre": "membre2",
+          "role": "Réalisatrice/Cadreuse/Monteuse/Etalonneuse",
+          "roles": [
+            "Réalisation",
+            "Cadrage",
+            "Montage",
+            "Étalonnage"
+          ]
+        }
       ]
     }
   ]

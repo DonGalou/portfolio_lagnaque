@@ -21,7 +21,14 @@ collections:
             summary: "{{fields.titre}} ({{fields.date}})"
             fields:
               - {label: "Titre", name: "titre", widget: "string"}
-              - {label: "Type", name: "type", widget: "select", options: ["video", "photo"]}
+              - {label: "Type (site classique)", name: "type", widget: "select", options: ["video", "photo"]}
+              - label: "Disciplines (pour le tri du musée)"
+                name: "disciplines"
+                widget: "select"
+                multiple: true
+                required: false
+                options: ["Film", "Clip", "Photo", "Musique", "Sculpture", "Habits", "Peinture", "Écriture", "Performance", "Site web", "Affiche", "Modèle 3D"]
+              - {label: "Durée (ex : 3:24 — films et musique seulement)", name: "duree", widget: "string", required: false}
               - {label: "Année", name: "date", widget: "string"}
               - {label: "Date de tri (ex: 2026-05)", name: "dateTri", widget: "string"}
               - {label: "Description", name: "description", widget: "text"}
@@ -32,4 +39,10 @@ collections:
                 widget: "list"
                 fields:
                   - {label: "Membre", name: "membre", widget: "select", options: [{label: "Garl", value: "membre1"}, {label: "Niemar", value: "membre2"}, {label: "Vieille Branche", value: "membre3"}]}
-                  - {label: "Rôle", name: "role", widget: "string"}
+                  - {label: "Rôle (texte affiché)", name: "role", widget: "string"}
+                  - label: "Rôles (pour le tri du musée)"
+                    name: "roles"
+                    widget: "select"
+                    multiple: true
+                    required: false
+                    options: ["Réalisation", "Cadrage", "Montage", "Étalonnage", "Son", "Musique", "Jeu", "Stylisme", "Photographie", "Écriture", "Graphisme", "Développement web", "Modélisation 3D"]

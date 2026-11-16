@@ -46,7 +46,14 @@ const dateDe = o => String(o.dateTri || o.date || "");
 const oeuvresDe = m => oeuvres
   .filter(o => o.equipe[m.id])
   .sort((a, b) => dateDe(b).localeCompare(dateDe(a)));    // la plus récente d'abord
-const typeDe = o => ({ video: "Vidéo", photo: "Photo" }[o.type] || o.type || "");
+const typeDe = o => o.disciplines.join(", ");
+
+// "3:24" → 204 secondes ; "1:02:30" → 3750 ; vide ou illisible → null
+function secondes(duree) {
+  const parties = String(duree || "").trim().split(":").map(Number);
+  if (!duree || parties.some(isNaN)) return null;
+  return parties.reduce((total, n) => total * 60 + n, 0);
+}
 const nn = n => String(n).padStart(2, "0");
 
 const $ = id => document.getElementById(id);
@@ -142,7 +149,6 @@ function afficherBarre(lieu, retour, classique) {
   $("retour").hidden = retour === null;
   if (retour !== null) $("retour").href = retour;
   $("classique").href = classique;
-  $("liste-classique").href = classique;
 }
 
 function afficherPlaque(html) {
@@ -178,23 +184,155 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") document.querySelectorAll(".fenetre-fond:not([hidden])").forEach(f => fermer(f));
 });
 
-// fenêtre du pupitre : un titre + une grille de vignettes (ou un texte)
-function ouvrirListe(titre, vignettes, siVide) {
-  $("titre-liste").textContent = titre;
+// le titre de la fenêtre : ton image (titre chromé) si elle existe, sinon le texte.
+//   images : une ou plusieurs images à essayer dans l'ordre, dans images/musee/interface/
+//            ex. "titre-salles.png"
+//            ou  [{ image: "titre-travaux-garl.png" },
+//                 { image: "titre-travaux.png", sousTitre: "Garl" }]
+//   sousTitre : petite ligne de texte sous l'image (ex. le nom du membre)
+const DOSSIER_INTERFACE = "../images/musee/interface/";
+function afficherTitre(titre, images) {
+  const h2 = $("titre-liste");
+  const essais = [].concat(images || []).map(e => typeof e === "string" ? { image: e } : e);
+  const essayer = i => {
+    if (i >= essais.length) { h2.textContent = titre; return; }   // aucune image : le texte
+    const { image, sousTitre } = essais[i];
+    h2.innerHTML = `<img src="${DOSSIER_INTERFACE + image}" alt="${echapper(titre)}">` +
+      (sousTitre ? `<span class="sous-titre">${echapper(sousTitre)}</span>` : "");
+    h2.querySelector("img").onerror = () => essayer(i + 1);      // image absente : la suivante
+  };
+  essayer(0);
+}
+
+// la grille de vignettes de la fenêtre du pupitre
+function remplirGrille(vignettes, siVide) {
   $("grille-liste").className = "grille";
   $("grille-liste").innerHTML = vignettes.length
     ? vignettes.map(v => `
         <a class="vignette" href="${v.lien}">
           <img src="${echapper(v.image)}" alt="">
           <span>${echapper(v.titre)}</span>
-          ${v.lignes.map(l => `<small>${echapper(l)}</small>`).join("")}
+          ${v.lignes.filter(Boolean).map(l => `<small>${echapper(l)}</small>`).join("")}
         </a>`).join("")
     : `<p class="vide">${echapper(siVide)}</p>`;
+}
+
+// fenêtre du pupitre : un titre + une grille de vignettes (sans filtres)
+function ouvrirListe(titre, vignettes, siVide, images) {
+  afficherTitre(titre, images);
+  afficherColonne(null);
+  remplirGrille(vignettes, siVide);
+  ouvrir("fenetre-liste");
+}
+
+// ---------- La fenêtre "Ses travaux" : trier et filtrer dans la colonne ----------
+const TRIS = {
+  recent: { nom: "Plus récents", comparer: (a, b) => dateDe(b).localeCompare(dateDe(a)) },
+  ancien: { nom: "Plus anciens", comparer: (a, b) => dateDe(a).localeCompare(dateDe(b)) },
+  long:   { nom: "Plus longs",   comparer: (a, b) => parDuree(a, b, -1) },
+  court:  { nom: "Plus courts",  comparer: (a, b) => parDuree(a, b, 1) }
+};
+// les œuvres sans durée (photo, sculpture…) vont toujours à la fin
+function parDuree(a, b, sens) {
+  const da = secondes(a.duree), db = secondes(b.duree);
+  if (da === null && db === null) return dateDe(b).localeCompare(dateDe(a));
+  if (da === null) return 1;
+  if (db === null) return -1;
+  return (da - db) * sens;
+}
+
+// compte combien d'œuvres ont chaque valeur : { "Film": 8, "Clip": 2 }
+function compter(liste, valeursDe) {
+  const total = {};
+  liste.forEach(o => valeursDe(o).forEach(v => { total[v] = (total[v] || 0) + 1; }));
+  return Object.entries(total).sort((a, b) => b[1] - a[1]);
+}
+
+// la colonne de la fenêtre : du contenu, ou masquée (la fenêtre passe sur une colonne)
+function afficherColonne(html) {
+  $("filtres").innerHTML = html || "";
+  $("filtres").hidden = !html;
+  $("filtres").closest(".fenetre").classList.toggle("sans-colonne", !html);
+}
+
+function ouvrirTravaux(m, sesOeuvres) {
+  const choix = { tri: "recent", discipline: null, role: null };
+  const rolesDe = o => o.roles[m.id] || [];
+
+  // on ne montre que les disciplines et rôles qui existent chez ce membre
+  const disciplines = compter(sesOeuvres, o => o.disciplines);
+  const roles = compter(sesOeuvres, rolesDe);
+  const option = (valeur, texte) => `<option value="${echapper(valeur)}">${echapper(texte)}</option>`;
+
+  afficherColonne(sesOeuvres.length < 2 ? null : `
+    <div class="filtre">
+      <label class="filtres-titre" for="choix-tri">Trier</label>
+      <select id="choix-tri" class="filtres-menu">
+        ${Object.entries(TRIS).map(([cle, t]) => option(cle, t.nom)).join("")}
+      </select>
+    </div>
+    ${roles.length > 1 ? `
+      <div class="filtre">
+        <label class="filtres-titre" for="choix-role">Rôle</label>
+        <select id="choix-role" class="filtres-menu">
+          ${option("", "Tous les rôles")}
+          ${roles.map(([r, n]) => option(r, `${r} (${n})`)).join("")}
+        </select>
+      </div>` : ""}
+    ${disciplines.length > 1 ? `
+      <div class="filtre filtre-large">
+        <p class="filtres-titre">Discipline</p>
+        <ul class="filtres-liste">
+          <li><a href="#" data-discipline="" class="actif" aria-pressed="true">Tout</a></li>
+          ${disciplines.map(([d, n]) =>
+            `<li><a href="#" data-discipline="${echapper(d)}" aria-pressed="false">${echapper(d)} (${n})</a></li>`).join("")}
+        </ul>
+      </div>` : ""}`);
+
+  function afficher() {
+    const visibles = sesOeuvres
+      .filter(o => !choix.discipline || o.disciplines.includes(choix.discipline))
+      .filter(o => !choix.role || rolesDe(o).includes(choix.role))
+      .sort(TRIS[choix.tri].comparer);
+    remplirGrille(visibles.map(o => ({
+      lien: `#${m.slug}/${o.slug}`,
+      image: "../" + o.image,
+      titre: o.titre,
+      lignes: [[o.date, typeDe(o), o.duree].filter(Boolean).join(" — "), o.equipe[m.id]]
+    })), sesOeuvres.length
+      ? "Aucune œuvre ne correspond à ce choix."
+      : "Cette salle attend encore ses premières œuvres.");
+  }
+
+  // les menus déroulants
+  $("choix-tri")?.addEventListener("change", e => { choix.tri = e.target.value; afficher(); });
+  $("choix-role")?.addEventListener("change", e => { choix.role = e.target.value || null; afficher(); });
+  // la liste des disciplines
+  $("filtres").onclick = e => {
+    const a = e.target.closest("a[data-discipline]");
+    if (!a) return;
+    e.preventDefault();
+    choix.discipline = a.dataset.discipline || null;
+    $("filtres").querySelectorAll("a[data-discipline]").forEach(x => {
+      x.classList.toggle("actif", x === a);
+      x.setAttribute("aria-pressed", x === a);
+    });
+    afficher();
+  };
+
+  // d'abord le titre propre au membre (ex. titre-travaux-garl.png),
+  // sinon le titre générique avec son nom dessous, sinon le texte
+  afficherTitre(`Les travaux de ${m.nom}`, [
+    { image: `titre-travaux-${m.slug}.png` },
+    { image: "titre-travaux.png", sousTitre: m.nom }
+  ]);
+  afficher();
   ouvrir("fenetre-liste");
 }
 
 function ouvrirTexte(titre, html) {
-  $("titre-liste").textContent = titre;
+  afficherTitre(titre);
+  afficherColonne(null);
   $("grille-liste").className = "texte";
   $("grille-liste").innerHTML = html;
   ouvrir("fenetre-liste");
@@ -221,7 +359,7 @@ function choisirSalle() {
     image: `../images/${m.id}.png`,
     titre: `Salle ${nn(m.numero)} — ${m.nom}`,
     lignes: [m.role]
-  })));
+  })), "", "titre-salles.png");
 }
 
 function lieuAccueil() {
@@ -259,14 +397,7 @@ function lieuMembre(m) {
     actions: {
       Ecran: { etiquette: "Voir l'œuvre", oeuvre: vedette,
                faire: () => { location.hash = `${m.slug}/${vedette.slug}`; } },
-      Pupitre: { etiquette: "Ses travaux", faire: () => ouvrirListe(`Les travaux de ${m.nom}`,
-        sesOeuvres.map(o => ({
-          lien: `#${m.slug}/${o.slug}`,
-          image: "../" + o.image,
-          titre: o.titre,
-          lignes: [`${o.date} — ${typeDe(o)}`, o.equipe[m.id]]
-        })),
-        "Cette salle attend encore ses premières œuvres.") }
+      Pupitre: { etiquette: "Ses travaux", faire: () => ouvrirTravaux(m, sesOeuvres) }
     }
   };
 }
@@ -333,9 +464,12 @@ fetch("../data/projets.json", { cache: "no-cache" })
   .then(r => r.json())
   .then(d => {
     oeuvres = (d.projets || []).map(p => {
-      const equipe = {};
-      (p.equipe || []).forEach(e => { equipe[e.membre] = e.role; });
-      return { ...p, slug: slug(p.titre), video: urlYoutube(p.video), equipe };
+      const equipe = {};   // { membre1: "Réalisateur/Monteur" }  (texte affiché)
+      const roles = {};    // { membre1: ["Réalisation", "Montage"] }  (pour le tri)
+      (p.equipe || []).forEach(e => { equipe[e.membre] = e.role; roles[e.membre] = e.roles || []; });
+      const disciplines = p.disciplines && p.disciplines.length
+        ? p.disciplines : [p.type === "photo" ? "Photo" : "Film"];
+      return { ...p, slug: slug(p.titre), video: urlYoutube(p.video), equipe, roles, disciplines };
     });
   })
   .catch(() => {})
