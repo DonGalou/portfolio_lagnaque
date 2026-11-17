@@ -160,6 +160,66 @@ function construireZones(zones, actions, principale) {
   });
 }
 
+// ------------------------------------------------------------
+// Glisser du doigt : sur un téléphone tenu droit, le rendu dépasse largement
+// de l'écran. On le fait défiler à gauche et à droite pour regarder autour.
+// (souris : rien ne change ; clavier : la zone qui reçoit le focus est ramenée à l'écran)
+// ------------------------------------------------------------
+let decalage = 0;
+let aDejaGlisse = false;
+const decalageMax = () => Math.max(0, (scene.offsetWidth - innerWidth) / 2);
+
+function poserDecalage(x) {
+  const max = decalageMax();
+  decalage = Math.min(max, Math.max(-max, x));
+  scene.style.setProperty("--decalage", decalage + "px");
+}
+
+// l'indice n'apparaît que sur écran tactile, quand une bonne part de la salle est cachée,
+// et seulement tant que la personne n'a pas encore glissé
+function montrerIndiceGlisser() {
+  $("glisser").hidden = aDejaGlisse || !matchMedia("(pointer: coarse)").matches
+    || decalageMax() < innerWidth * 0.15;
+}
+
+let glisse = null;          // le doigt posé : { id, x0, depart, bouge }
+let finDuGlisse = 0;        // pour ignorer le "clic" qui suit un glisser
+
+scene.addEventListener("pointerdown", e => {
+  if (e.pointerType === "mouse" || decalageMax() === 0) return;
+  glisse = { id: e.pointerId, x0: e.clientX, depart: decalage, bouge: false };
+});
+scene.addEventListener("pointermove", e => {
+  if (!glisse || e.pointerId !== glisse.id) return;
+  const dx = e.clientX - glisse.x0;
+  if (!glisse.bouge) {
+    if (Math.abs(dx) < 10) return;     // petit tremblement : c'est encore un toucher
+    glisse.bouge = true;
+    aDejaGlisse = true;
+    $("glisser").hidden = true;
+    try { scene.setPointerCapture(e.pointerId); } catch { /* doigt déjà levé */ }
+  }
+  poserDecalage(glisse.depart + dx);
+});
+function lacher(e) {
+  if (!glisse || e.pointerId !== glisse.id) return;
+  if (glisse.bouge) finDuGlisse = performance.now();
+  glisse = null;
+}
+scene.addEventListener("pointerup", lacher);
+scene.addEventListener("pointercancel", lacher);
+// un glisser ne doit pas ouvrir la zone sur laquelle le doigt s'est levé
+scene.addEventListener("click", e => {
+  if (performance.now() - finDuGlisse < 400) { e.stopPropagation(); e.preventDefault(); }
+}, true);
+
+scene.addEventListener("focusin", e => {
+  const r = e.target.getBoundingClientRect();
+  if (r.left < 0) poserDecalage(decalage - r.left + 16);
+  else if (r.right > innerWidth) poserDecalage(decalage - (r.right - innerWidth) - 16);
+});
+addEventListener("resize", () => { poserDecalage(decalage); montrerIndiceGlisser(); });
+
 function afficherBarre(lieu, retour, classique) {
   $("lieu").textContent = lieu;
   $("retour").hidden = retour === null;
@@ -497,6 +557,8 @@ async function aller() {
   // zones de la scène si son rendu existe, sinon celles de la salle modèle
   const zones = await chargerZones(renduPropre ? [l.scene, ZONES_MODELE] : [ZONES_MODELE]);
   construireZones(zones, l.actions, l.principale);
+  poserDecalage(0);                    // chaque lieu commence centré
+  montrerIndiceGlisser();
   afficherBarre(l.lieu, l.retour, l.classique);
   afficherPlaque(l.plaque);
   document.title = l.lieu + " — La Gnaque";

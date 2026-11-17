@@ -31,6 +31,11 @@ Plus une image est lourde, plus le site est lent sur téléphone. Repères :
 | Titre chromé | **PNG** transparent | 1400 × 160 | — |
 | Calques du ciel | **PNG** | 2048 × 1152 | — |
 
+**Voir ce que montrera le site (rendu de salle) :** sur un écran normal, le site ne montre que la
+partie 16/9 du milieu. Dans Blender, *Camera Properties > Viewport Display > Safe Areas* l'encadre
+dans la vue caméra. Pour un rendu de contrôle : *Output Properties > Resolution X* à **1920**,
+F12… puis **remettre 2880** avant le vrai rendu. Sur téléphone tenu droit, on glisse du doigt.
+
 **Dans Photoshop :** *Fichier > Exporter > Exporter sous…* → format JPG, qualité 80 %, et règle la
 largeur dans « Taille de l'image ». Le poids final s'affiche en bas à gauche de la fenêtre.
 

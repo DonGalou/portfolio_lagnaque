@@ -54,19 +54,22 @@ body {
 
 /* si la personne a demandé moins d'animations dans son système, on les coupe */
 @media (prefers-reduced-motion: reduce) {
-  .ciel-etoiles, .ciel-scintille, .indice { animation: none; }
+  .ciel-etoiles, .ciel-scintille, .indice, .glisser { animation: none; }
 }
 
 /* ---------- La scène ----------
    Elle couvre TOUJOURS tout l'écran, sans jamais montrer le bord du rendu :
    on recadre ce qui dépasse, en gardant le centre.
-   --ratio = largeur / hauteur du rendu (réglé par musee.js d'après l'image). */
+   --ratio = largeur / hauteur du rendu (réglé par musee.js d'après l'image).
+   --decalage = de combien on a fait glisser la scène du doigt (téléphone, musee.js). */
 .scene {
   --ratio: 1.7778;
+  --decalage: 0px;
   position: fixed;
   left: 50%;
   top: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(calc(-50% + var(--decalage)), -50%);
+  touch-action: pinch-zoom;          /* le glisser horizontal est géré par musee.js */
   width: max(100vw, calc(100vh * var(--ratio)));
   height: max(100vh, calc(100vw / var(--ratio)));
   width: max(100vw, calc(100dvh * var(--ratio)));   /* hauteur réelle sur mobile */
@@ -150,6 +153,21 @@ body {
   pointer-events: none;
 }
 .zone:hover .indice { visibility: hidden; }
+
+/* téléphone tenu droit : l'indice "glisse pour regarder autour", en bas de l'écran */
+.glisser {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  z-index: 5;
+  color: var(--vert);
+  font: bold italic 15px Arial, sans-serif;
+  text-shadow: 2px 2px 0 #000;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: clignote 1.2s steps(1) infinite;
+}
 
 /* texte de présentation (fenêtre "Qui sommes-nous ?") */
 .texte { max-width: 60ch; margin: 0 auto; line-height: 1.6; color: #ddd; }

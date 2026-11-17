@@ -10,6 +10,10 @@ description: Code et données du site La Gnaque — musée en point and click (m
 - **Parcours :** Accueil (`musee/`) → pupitre « Choisir une salle » → salle du membre (`#garl`)
   → pupitre « Ses travaux » → salle de l'œuvre (`#garl/night-fever`) : image sur l'écran du mur,
   vidéo YouTube en grand au clic (pas de YouTube incrusté dans le décor, il n'aimait pas).
+- **Téléphone** (choisi le 17 novembre) : un seul rendu par salle ; tenu droit, on fait **glisser
+  la scène du doigt** (`--decalage`, « Glisser du doigt » dans `musee.js`, toucher seulement,
+  la souris ne change rien), indice `#glisser` « ◀ glisse pour regarder autour ▶ » jusqu'au
+  premier glisser. Pas de 2e rendu « bigo ».
 - Une œuvre à plusieurs membres apparaît chez chacun ; une seule salle d'œuvre ; Retour se
   souvient d'où l'on vient ; noms de l'équipe cliquables sur le cartel.
 - Le site classique reste disponible comme « mode classique » (lien dans la barre du musée).

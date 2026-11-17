@@ -38,15 +38,18 @@ Scènes : `salle-hall` (accueil), `salle-<slug du membre>` (ex. `salle-vieille-b
 - `salle_modele.py` construit la salle modèle (réglages en tête : VUE, AMBIANCE, TUILE_SOL /
   TUILE_MURS, pupitre…). **Il efface tous les objets de la scène** : ne jamais le relancer dans
   une salle aménagée à la main.
-- `salle_hall.py` (écrit le 16 novembre, **pas encore lancé par l'utilisateur**) transforme une
-  copie de la salle modèle (`3D/salle-hall.blend`) en accueil : pièce 6 × 6 × 4 m, caméra
-  inchangée, banque d'accueil (zone `Accueil`) avec sonnette et ordinateur beige vu de dos,
-  logo (`images/logo.png` chargé tout seul) au fond, panneau du plan (zone `Plan`), stèle avec
-  plaque en laiton (zone `Presentation`), potelets à cordons rouges, deux plantes. Pupitre et
-  écran rangés dans « Rangé (hors rendu) » (réglages `GARDER_PUPITRE`, `ECRAN`). Refuse de
-  tourner dans `salle-modele.blend` ; n'efface que ses objets (propriété `la_gnaque = "salle_hall"`) ;
-  matériaux réutilisés par nom. Vérifié en ligne de commande : tout dans le cadre central, zones
-  Accueil ≈ 37-62 % en x, Plan ≈ 24-37 %, Presentation ≈ 65-73 %.
+- `salle_hall.py` (réécrit le 17 novembre d'après `essais/croquis-hall.png` et
+  `essais/inspi-hall.webp`, la 1re version « banque d'accueil » a été rejetée) transforme
+  `3D/salle-hall.blend` en accueil **immense et vide, ambiance pesante** : 40 × 22 × 8 m, caméra
+  inchangée ; 3 grands tableaux abstraits « pixel » au fond (taille en blocs de 1,2 m, conseil
+  16 px par bloc, matériaux `Tableau N`) ; à droite au premier plan une **cabine-guichet vide**
+  (fenêtre, tablette, pile de plans, téléphone, tabouret vide, enseigne avec logo) = zone
+  `Accueil` (contact, plan du musée, présentation : **le plan sert de navigation** vers les
+  salles) ; à gauche un **portant à t-shirts** (`Tshirt N`) = zone `Boutique` (optionnel).
+  Soleil d'en haut + l'ampoule déplacée dans la cabine. Pupitre et écran rangés. N'efface que ses
+  objets (`la_gnaque = "salle_hall"`). Vérifié en ligne de commande : Accueil ≈ 57-80 % en x,
+  Boutique ≈ 18-38 %. Côté site, `Boutique` n'a pas encore d'action et `Accueil` ouvre encore
+  « Choisir une salle ».
 - `mesurer_zones.py` mesure les objets de la collection « Zones cliquables » et écrit
   `data/musee/zones-<nom du .blend>.json` (le .blend doit être dans `3D/`). Ne modifie pas la scène.
 - `titre_chrome.py` recadre et habille le titre de `3D/titre.blend`.

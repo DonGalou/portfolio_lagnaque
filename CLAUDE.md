@@ -2,7 +2,7 @@
 
 Ce carnet remplace l'historique des discussions précédentes. Il est volontairement court : le
 détail est dans les **skills** (`.claude/skills/`), à charger selon le sujet (liste en bas).
-État au **16 novembre 2026**.
+État au **17 novembre 2026**.
 
 ## Le projet
 
@@ -36,11 +36,16 @@ classique comme « mode classique ».
 
 ## Où on en est
 
-- Branche **`essais/planche-style`**, 10 commits au-dessus de `main` (dernier le 17 novembre :
-  visuels de la fenêtre — tuile, puce étoile, bouton fermer, menu de la colonne).
+- Branche **`essais/planche-style`**, 14 commits au-dessus de `main` (dernier le 17 novembre :
+  nouveau hall d'après son croquis + glisser du doigt sur téléphone).
   `main` = site en ligne, intact (tag `site-simple`). Rien n'a jamais été poussé.
-- `outils/blender/salle_hall.py` : vérifié en ligne de commande, **pas encore lancé par lui**.
-  `MISE-EN-LIGNE.md` : plan **validé** le 17 novembre (Cloudflare Pages confirmé, dépôt public,
+- **Hall** : `salle_hall.py` réécrit le 17 novembre d'après `essais/croquis-hall.png` (immense
+  salle vide, long mur à tableaux pixel, cabine-guichet et portant à t-shirts de profil, à moitié
+  coupés au bord de l'écran). **Lancé par lui** dans `3D/salle-hall.blend` ; reste à habiller et
+  rendre. Détail dans le skill `musee-blender`.
+- Non commités volontairement (à lui de dire) : `3D/puce.blend` modifié, `images/musee/interface/fermer.psd`
+  (un .psd dans `images/` : à ranger dans `3D/interface/` ?).
+- `MISE-EN-LIGNE.md` : plan **validé** le 17 novembre (Cloudflare Pages confirmé, dépôt public,
   images allégées après le temps 1, testeurs = les 3 membres).
 
 ## À faire (dans l'ordre probable)
@@ -54,8 +59,11 @@ classique comme « mode classique ».
    Vieille Branche n'a encore aucune œuvre : une vidéo à ajouter, et des photos (question à part :
    comment présenter des photos dans le musée).
 4. Pupitre : texture de l'écran (capture de la fenêtre), porte gothique (après la balade photo).
-5. L'accueil : lancer `salle_hall.py` dans `3D/salle-hall.blend`, l'habiller, le rendre ; puis les
-   salles des membres et la salle d'œuvre.
+5. L'accueil : habiller `3D/salle-hall.blend` (tableaux pixel 16 px par bloc, cabine, enseigne,
+   t-shirts), rendre en **2880** de large, mesurer les zones. Côté site ensuite : la cabine
+   (zone `Accueil`) doit ouvrir une fenêtre « guichet » (contact, plan = choisir une salle,
+   présentation) et le portant (zone `Boutique`) la boutique t-shirts. Puis les salles des
+   membres et la salle d'œuvre.
 6. Alléger les images (c'est lui qui réexporte) et mettre en ligne : suivre `MISE-EN-LIGNE.md`.
 
 Questions ouvertes : esthétique de la fenêtre du pupitre, tri « Sélection », texte de présentation
