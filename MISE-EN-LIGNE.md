@@ -33,9 +33,9 @@ risque rien.
 
 ## Avant le temps 1 : ce qu'il faut régler
 
-### 1. Savoir où est hébergé le site — ✅ presque réglé (17 novembre)
-**Réponse probable : Cloudflare Pages** (lagnaque.fr répond via Cloudflare, et le site n'existe
-pas sur GitHub Pages). À confirmer sur dash.cloudflare.com > **Workers & Pages**.
+### 1. Savoir où est hébergé le site — ✅ réglé (17 novembre)
+**Cloudflare Pages**, projet `portfolio-lagnaque`, relié à ton dépôt GitHub (vu dans
+dash.cloudflare.com > Workers et Pages).
 Conséquences : un push sur `main` met le site à jour ; un push d'une autre branche crée une
 adresse d'aperçu `….pages.dev` (publique) ; le dépôt peut devenir privé **gratuitement**.
 
@@ -130,7 +130,7 @@ Avec `node outils/serveur-local.js` :
 ## Questions pour toi
 
 Toutes réglées le 17 novembre :
-1. Hébergement : **Cloudflare Pages** très probablement (à confirmer dans le tableau de bord).
+1. Hébergement : **Cloudflare Pages** (confirmé).
 2. Fichiers de travail : **dépôt public**, tel quel.
 3. Images : allégées **après** le temps 1 (la section 3 passe donc après la mise en ligne).
 4. Testeurs du musée en coulisses : **Garl, Niemar, Vieille Branche**, personne d'autre pour l'instant.

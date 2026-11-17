@@ -16,15 +16,14 @@ description: Git, branches et mise en ligne du site La Gnaque — commits, fusio
 
 ## État
 
-- Branche de travail **`essais/planche-style`** : 7 commits au-dessus de `main` (dernier le
-  16 novembre 2026 : script de l'accueil, plan de mise en ligne, carnet en skills). Rien n'a jamais été
+- Branche de travail **`essais/planche-style`** : 10 commits au-dessus de `main` (dernier le
+  17 novembre 2026 : visuels de la fenêtre du pupitre). Rien n'a jamais été
   poussé. Le 16 novembre, `main` local = `origin/main` = point de départ de la branche : la fusion
   serait une avance rapide (`git merge --ff-only`).
-- Hébergement de lagnaque.fr : **très probablement Cloudflare Pages** (vérifié le 17 novembre :
-  DNS et en-têtes Cloudflare, en-têtes typiques de Pages, `dongalou.github.io/portfolio_lagnaque`
-  en 404 donc pas GitHub Pages). Reste à confirmer par lui dans dash.cloudflare.com
-  (Workers & Pages). Conséquences : push sur `main` = déploiement ; **tout push d'une autre branche
-  crée un aperçu public** `<branche>.<projet>.pages.dev` (utile pour tester, mais public) ;
+- Hébergement de lagnaque.fr : **Cloudflare Pages, confirmé le 17 novembre** — projet
+  `portfolio-lagnaque` (`portfolio-lagnaque.pages.dev` + lagnaque.fr), relié au dépôt GitHub.
+  Conséquences : push sur `main` = déploiement ; **tout push d'une autre branche
+  crée un aperçu public** (ex. `essais-planche-style.portfolio-lagnaque.pages.dev`) ;
   le dépôt peut passer en privé gratuitement.
 - Décision du 17 novembre : le dépôt **reste public**, fichiers de travail compris (carnet,
   skills, `3D/`). Ne jamais y écrire de mot de passe, clé, e-mail ou téléphone.

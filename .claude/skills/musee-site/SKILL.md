@@ -13,8 +13,17 @@ description: Code et données du site La Gnaque — musée en point and click (m
 - Une œuvre à plusieurs membres apparaît chez chacun ; une seule salle d'œuvre ; Retour se
   souvient d'où l'on vient ; noms de l'équipe cliquables sur le cartel.
 - Le site classique reste disponible comme « mode classique » (lien dans la barre du musée).
-- **Fenêtre du pupitre** inspirée d'une page perso « gallery » (fond noir, liens vert fluo, cadres
-  bleus), titres chromés en image.
+- **Fenêtre du pupitre** inspirée d'une page perso « gallery » (capture : `essais/inspi-fenetre.jpg`) :
+  fond noir, colonne et bandeau du haut en pavés violet-gris biseautés (tuile), puces = smiley
+  jaune-vert dans un petit bouton gris biseauté, liens vert fluo gras italique avec un « écho »
+  sombre décalé derrière, vignettes à fin cadre bleu en grille de 3, titres chromés en image.
+  Fait le 17 novembre : tuile sur TOUTE la fenêtre, panneau noir posé dessus 32 px plus bas
+  (colonne transparente), police Arial gras italique, écho des liens en `text-shadow`, cadres
+  `#3434ff` 1 px. Pas d'écho sur les petites lignes grises des vignettes (illisible).
+  **Menu** en haut de la colonne, dans toutes les fenêtres du pupitre (`MENU` dans `musee.js`) :
+  Accueil, Choisir une salle, Qui sommes-nous ?, Mode classique ; l'entrée de la fenêtre ouverte
+  est en blanc. La colonne est donc toujours visible ; les filtres (`#filtres`) dessous, si besoin.
+  Puces : étoile chromée `puce.png` 48 × 48 affichée en 24 (`outils/blender/puce_etoile.py`).
 - **Tri des œuvres** dans la colonne de la fenêtre « Ses travaux » : menus déroulants Trier
   (récents / anciens / longs / courts) et Rôle, liste Discipline (visible dès 2 disciplines).
 - Disciplines : Film, Clip, Photo, Musique, Sculpture, Habits, Peinture, Écriture, Performance,

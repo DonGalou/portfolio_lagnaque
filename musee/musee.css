@@ -5,7 +5,7 @@
 :root {
   --nuit: #000;             /* le vide autour du musée (sous les calques du ciel) */
   --vert: #9dff3a;          /* les liens façon page perso années 90 */
-  --bordure: #2b2bb0;       /* les cadres fins des vignettes */
+  --bordure: #3434ff;      /* les cadres fins des vignettes */
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -237,39 +237,49 @@ body {
 }
 .fenetre-fond[hidden] { display: none; }
 
+/* toute la fenêtre est couverte de ta tuile (128 × 128, répétée) ; le panneau noir (titre,
+   vignettes) est posé par-dessus, une rangée de pavés plus bas, comme sur essais/inspi-fenetre.jpg.
+   Sans tuile.png : couleur unie (musee.js ajoute la classe avec-tuile quand l'image se charge). */
 .fenetre {
-  background: #000;
+  background: #26233a;
+  font-family: Arial, Helvetica, sans-serif;
   width: 100%;
   max-width: 900px;
   max-height: 100%;
   overflow-x: hidden;           /* jamais de défilement de côté dans la fenêtre */
   overflow-y: auto;
   display: grid;
-  grid-template-columns: 170px minmax(0, 1fr);
+  grid-template-columns: 160px minmax(0, 1fr);   /* 160 = 5 pavés de 32 : pas de pavé coupé */
   border: 2px solid #555;
   animation: ouverture .18s steps(3);
 }
+.avec-tuile .fenetre {
+  background: #26233a url("../images/musee/interface/tuile.png") 0 0 / 128px 128px repeat;
+}
 @keyframes ouverture { from { transform: scale(.6); opacity: 0; } }
 
-/* la colonne de gauche : ta texture en tuiles ira ici
-   (background: url("../images/musee/interface/tuile.png") repeat;) */
-.fenetre-colonne {
-  background: #26233a;
-  border-right: 2px solid #555;
-  padding: 16px 12px;
-}
+/* la colonne de gauche : transparente, on voit la tuile */
+.fenetre-colonne { padding: 16px 12px; }
 .fenetre-colonne ul { list-style: none; display: grid; gap: 10px; }
 
+/* les liens : vert fluo, gras italique, avec un « écho » sombre décalé derrière */
 .fenetre a {
   color: var(--vert);
   font-style: italic;
   font-weight: bold;
-  text-shadow: 1px 1px 0 #000;
+  text-shadow: 1px 1px 0 #000, 5px 4px 0 #1a1a1a, 6px 5px 0 #4a4a4a;
 }
 .fenetre-colonne a::before { content: "☺ "; }   /* provisoire : tes petites icônes */
 
-/* sans filtres, la fenêtre n'a qu'une colonne */
-.fenetre.sans-colonne { grid-template-columns: minmax(0, 1fr); }
+/* le menu en haut de la colonne : gros liens, comme sur la page perso de l'inspi */
+.fenetre-menu { font-size: 15px; }
+/* un lien sur deux lignes : la 2e ligne reste alignée à droite de l'étoile */
+.avec-puce .fenetre-colonne a { display: inline-flex; align-items: flex-start; }
+.avec-puce .fenetre-colonne a::before { flex: none; }
+.fenetre-menu a { text-decoration: none; }
+.fenetre-menu a:hover, .fenetre-menu a:focus-visible { text-decoration: underline; }
+.fenetre-menu a.actif { color: #fff; }
+#filtres { margin-top: 22px; }
 
 /* trier / filtrer (fenêtre "Ses travaux") */
 .filtres-menu {
@@ -288,11 +298,12 @@ body {
 .filtres-titre {
   display: block;
   margin: 14px 0 6px;
-  color: #bbb;
-  font-size: 11px;
+  color: #ffc830;               /* jaune-orangé, comme « best view in » de l'inspi */
+  font-size: 12px;
+  font-weight: bold;
   letter-spacing: 1px;
   text-transform: uppercase;
-  border-bottom: 1px solid #555;
+  text-shadow: 1px 1px 0 #000, 2px 2px 0 #000;   /* lisible sur les pavés */
   padding-bottom: 3px;
 }
 .fenetre-colonne .filtres-liste { gap: 6px; font-size: 13px; }
@@ -301,7 +312,19 @@ body {
 .filtres-liste a { font-weight: normal; }
 .filtres-liste a.actif { color: #fff; background: #3a3560; padding: 0 4px; font-weight: bold; }
 
-.fenetre-contenu { position: relative; padding: 20px 24px 28px; }
+/* ta puce (48 × 48, affichée en 24 × 24 pour rester nette sur les écrans fins)
+   remplace le ☺ et le › quand puce.png existe */
+.avec-puce .fenetre-colonne a::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  margin-right: 6px;
+  vertical-align: -6px;
+  background: url("../images/musee/interface/puce.png") center / contain no-repeat;
+}
+
+.fenetre-contenu { position: relative; padding: 20px 24px 28px; background: #000; margin-top: 32px; }
 
 /* le titre : texte provisoire, remplacé par ton image chromée quand elle existe */
 .fenetre h2 {
@@ -342,6 +365,14 @@ body {
   border-color: #fff #404040 #404040 #fff;
   cursor: pointer;
 }
+/* ton bouton (64 × 64, affiché en 32 × 32) quand fermer.png existe : on cache le × et le relief */
+.avec-fermer .fermer {
+  background: url("../images/musee/interface/fermer.png") center / contain no-repeat;
+  border: 0;
+  color: transparent;
+}
+.avec-fermer .fermer:hover { filter: brightness(1.2); }
+.fermer:focus-visible { outline: 2px dashed var(--vert); outline-offset: 2px; }
 
 .grille {
   display: grid;
@@ -354,12 +385,12 @@ body {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border: 2px solid var(--bordure);
+  border: 1px solid var(--bordure);
   display: block;
   margin-bottom: 6px;
 }
 .vignette:hover img, .vignette:focus-visible img { border-color: var(--vert); }
-.vignette small { display: block; color: #999; font-style: normal; font-weight: normal; font-size: 12px; overflow-wrap: anywhere; }
+.vignette small { text-shadow: none; display: block; color: #999; font-style: normal; font-weight: normal; font-size: 12px; overflow-wrap: anywhere; }
 
 /* fenêtre vidéo */
 .fenetre-video { grid-template-columns: minmax(0, 1fr); max-width: 1000px; }
@@ -379,8 +410,12 @@ body {
 /* ---------- Téléphone ---------- */
 @media (max-width: 700px) {
   .fenetre { grid-template-columns: minmax(0, 1fr); }
-  .fenetre-colonne { border-right: 0; border-bottom: 2px solid #555; padding: 10px 12px; }
+  .fenetre-colonne { padding: 10px 12px; }
+  .fenetre-colonne + .fenetre-contenu { margin-top: 0; }
   .fenetre-colonne ul { grid-auto-flow: column; justify-content: start; gap: 16px; }
+  /* le menu passe à la ligne s'il ne tient pas en largeur */
+  .fenetre-colonne .fenetre-menu { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
+  #filtres { margin-top: 12px; }
   .fenetre-colonne .filtres-liste { display: flex; flex-wrap: wrap; gap: 6px 14px; }
   /* sur téléphone : les deux menus côte à côte, la liste des disciplines en dessous */
   #filtres { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 12px; }

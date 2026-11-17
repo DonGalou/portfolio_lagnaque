@@ -33,6 +33,18 @@ const ZONES_SECOURS = {
   Pupitre: { gauche: 46.12, haut: 61.33, largeur: 7.76,  hauteur: 35.95 }
 };
 
+// ---------- Les visuels de la fenêtre ----------
+// Tes images dans images/musee/interface/ : tuile.png (fond de la colonne), puce.png (devant
+// les liens de la colonne), fermer.png (bouton Fermer). Chacune qui existe ajoute une classe
+// sur <html> (avec-tuile, avec-puce, avec-fermer) et musee.css l'utilise ; sinon on garde
+// l'aspect provisoire. Il suffit donc de déposer le fichier, rien d'autre à changer.
+// (DOSSIER_INTERFACE est défini plus bas, avec les titres ; ici on l'écrit en entier)
+["tuile", "puce", "fermer"].forEach(nom => {
+  const img = new Image();
+  img.onload = () => document.documentElement.classList.add("avec-" + nom);
+  img.src = "../images/musee/interface/" + nom + ".png";
+});
+
 // ---------- Les données ----------
 // membres : { garl: { id: "membre1", nom, role, photo, ..., slug: "garl", numero: 1 }, ... }
 // rempli au démarrage depuis data/membres.json (l'ordre du fichier donne le numéro de salle)
@@ -174,7 +186,8 @@ function figerArrierePlan(fige) {
 }
 
 function ouvrir(id) {
-  declencheur = document.activeElement;
+  // si la fenêtre est déjà ouverte (clic dans son menu), on garde ce qui l'avait ouverte
+  if ($(id).hidden) declencheur = document.activeElement;
   $(id).hidden = false;
   figerArrierePlan(true);
   $(id).querySelector(".fermer").focus();
@@ -231,10 +244,35 @@ function remplirGrille(vignettes, siVide) {
     : `<p class="vide">${echapper(siVide)}</p>`;
 }
 
+// le menu de la colonne, comme sur une page perso (essais/inspi-fenetre.jpg).
+// Chaque entrée : son nom, et ce qu'elle fait (ou un lien vers une autre page).
+const MENU = [
+  { nom: "Accueil",
+    faire: () => { if (location.hash.length > 1) location.hash = ""; else toutFermer(); } },
+  { nom: "Choisir une salle", faire: () => choisirSalle() },
+  { nom: "Qui sommes-nous ?", faire: () => ouvrirTexte("La Gnaque", TEXTE_PRESENTATION) },
+  { nom: "Mode classique", lien: () => $("classique").href }   // la même page que la barre du haut
+];
+// actif : le nom de l'entrée qui correspond à la fenêtre ouverte (mise en avant)
+function afficherMenu(actif) {
+  $("menu-fenetre").innerHTML = MENU.map((e, i) => {
+    const courant = e.nom === actif ? ` class="actif" aria-current="page"` : "";
+    return e.lien
+      ? `<li><a href="${echapper(e.lien())}"${courant}>${echapper(e.nom)}</a></li>`
+      : `<li><a href="#" data-menu="${i}"${courant}>${echapper(e.nom)}</a></li>`;
+  }).join("");
+}
+$("menu-fenetre").onclick = e => {
+  const a = e.target.closest("a[data-menu]");
+  if (!a) return;
+  e.preventDefault();
+  MENU[a.dataset.menu].faire();
+};
+
 // fenêtre du pupitre : un titre + une grille de vignettes (sans filtres)
 function ouvrirListe(titre, vignettes, siVide, images) {
   afficherTitre(titre, images);
-  afficherColonne(null);
+  afficherColonne(null, titre);
   remplirGrille(vignettes, siVide);
   ouvrir("fenetre-liste");
 }
@@ -262,11 +300,11 @@ function compter(liste, valeursDe) {
   return Object.entries(total).sort((a, b) => b[1] - a[1]);
 }
 
-// la colonne de la fenêtre : du contenu, ou masquée (la fenêtre passe sur une colonne)
-function afficherColonne(html) {
+// la colonne de la fenêtre : le menu, puis les filtres s'il y en a (sinon masqués)
+function afficherColonne(html, actif) {
+  afficherMenu(actif);
   $("filtres").innerHTML = html || "";
   $("filtres").hidden = !html;
-  $("filtres").closest(".fenetre").classList.toggle("sans-colonne", !html);
 }
 
 function ouvrirTravaux(m, sesOeuvres) {
@@ -346,7 +384,7 @@ function ouvrirTravaux(m, sesOeuvres) {
 
 function ouvrirTexte(titre, html) {
   afficherTitre(titre);
-  afficherColonne(null);
+  afficherColonne(null, "Qui sommes-nous ?");
   $("grille-liste").className = "texte";
   $("grille-liste").innerHTML = html;
   ouvrir("fenetre-liste");

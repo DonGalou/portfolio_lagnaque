@@ -36,19 +36,19 @@ classique comme « mode classique ».
 
 ## Où on en est
 
-- Branche **`essais/planche-style`**, 7 commits au-dessus de `main` (dernier le 16 novembre :
-  script de l'accueil, plan de mise en ligne, carnet découpé en skills).
+- Branche **`essais/planche-style`**, 10 commits au-dessus de `main` (dernier le 17 novembre :
+  visuels de la fenêtre — tuile, puce étoile, bouton fermer, menu de la colonne).
   `main` = site en ligne, intact (tag `site-simple`). Rien n'a jamais été poussé.
 - `outils/blender/salle_hall.py` : vérifié en ligne de commande, **pas encore lancé par lui**.
-  `MISE-EN-LIGNE.md` : plan **validé** le 17 novembre (Cloudflare Pages probable, dépôt public,
+  `MISE-EN-LIGNE.md` : plan **validé** le 17 novembre (Cloudflare Pages confirmé, dépôt public,
   images allégées après le temps 1, testeurs = les 3 membres).
 
 ## À faire (dans l'ordre probable)
 
 1. ~~Titres des travaux~~ : faits et commités le 17 novembre (`titre-travaux-<slug>.png`, slug =
    nom en minuscules avec tirets, ex. `vieille-branche`). Reste à les voir dans le musée en local.
-2. Visuels de la fenêtre : `tuile.png` (128 × 128, raccord sur les 4 bords), `puce.png` (32 × 32),
-   `fermer.png` (64 × 64, facultatif) dans `images/musee/interface/` — puis les brancher en CSS.
+2. ~~Visuels de la fenêtre~~ : tuile, puce étoile, bouton fermer et menu de la colonne, faits et
+   commités le 17 novembre (détail dans le skill `musee-site`).
 3. Compléter les données : disciplines réelles (tout est « Film » par défaut ; certains sont des
    clips), durées, vérifier les rôles.
 4. Pupitre : texture de l'écran (capture de la fenêtre), porte gothique (après la balade photo).

@@ -45,8 +45,11 @@
   <!-- la fenêtre du pupitre (façon page perso des années 90) -->
   <div class="fenetre-fond" id="fenetre-liste" hidden>
     <section class="fenetre" role="dialog" aria-modal="true" aria-labelledby="titre-liste">
-      <!-- la colonne : trier / filtrer (fenêtre "Ses travaux" seulement, sinon masquée) -->
-      <aside class="fenetre-colonne" id="filtres"></aside>
+      <!-- la colonne : le menu (toujours), puis trier / filtrer (fenêtre "Ses travaux" seulement) -->
+      <aside class="fenetre-colonne">
+        <nav aria-label="Menu du musée"><ul class="fenetre-menu" id="menu-fenetre"></ul></nav>
+        <div id="filtres" hidden></div>
+      </aside>
       <div class="fenetre-contenu">
         <button class="fermer" data-fermer aria-label="Fermer">×</button>
         <h2 id="titre-liste"></h2>
