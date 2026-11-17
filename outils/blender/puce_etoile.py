@@ -14,7 +14,7 @@ COMMENT L'UTILISER
      File > Save As > 3D/puce.blend (dans le même dossier que titre.blend)
   2. Onglet "Scripting" > Open > ce fichier > ▶ (Run Script)
   3. Regarde à travers la caméra (icône caméra), puis F12
-  4. Image > Save As > images/musee/interface/puce-grande.png
+  4. Image > Save As > 3D/interface/puce-grande.png
      (la grande version ; la petite puce.png se fait dans Photoshop)
 
 Pour changer la forme ou l'angle : modifie les RÉGLAGES ci-dessous et relance (▶).
