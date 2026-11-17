@@ -15,7 +15,7 @@
       "equipe": [
         {
           "membre": "membre2",
-          "role": "Réalisation/cadrage/montage",
+          "role": "Réalisatrice, cadreuse, monteuse",
           "roles": [
             "Réalisation",
             "Cadrage",
@@ -39,7 +39,7 @@
       "equipe": [
         {
           "membre": "membre1",
-          "role": "Réalisateur/Cadreur/Monteur",
+          "role": "Réalisateur, cadreur, monteur",
           "roles": [
             "Réalisation",
             "Cadrage",
@@ -48,7 +48,7 @@
         },
         {
           "membre": "membre2",
-          "role": "Réalisatrice/Cadreuse/Etalonneuse",
+          "role": "Réalisatrice, cadreuse, étalonneuse",
           "roles": [
             "Réalisation",
             "Cadrage",
@@ -72,7 +72,7 @@
       "equipe": [
         {
           "membre": "membre1",
-          "role": "Réalisateur, Montage et FX Son",
+          "role": "Réalisateur, monteur, FX son",
           "roles": [
             "Réalisation",
             "Montage",
@@ -81,7 +81,7 @@
         },
         {
           "membre": "membre2",
-          "role": "Réalisatrice, Montage et Etalonnage",
+          "role": "Réalisatrice, monteuse, étalonneuse",
           "roles": [
             "Réalisation",
             "Montage",
@@ -105,7 +105,7 @@
       "equipe": [
         {
           "membre": "membre1",
-          "role": "Cadrage/montage",
+          "role": "Cadreur, monteur",
           "roles": [
             "Cadrage",
             "Montage"
@@ -113,7 +113,7 @@
         },
         {
           "membre": "membre2",
-          "role": "Cadrage/étalonnage",
+          "role": "Cadreuse, étalonneuse",
           "roles": [
             "Cadrage",
             "Étalonnage"
@@ -136,7 +136,7 @@
       "equipe": [
         {
           "membre": "membre1",
-          "role": "Réalisateur/Monteur",
+          "role": "Réalisateur, monteur",
           "roles": [
             "Réalisation",
             "Montage"
@@ -144,7 +144,7 @@
         },
         {
           "membre": "membre2",
-          "role": "Réalisatrice/Etalonneuse",
+          "role": "Réalisatrice, étalonneuse",
           "roles": [
             "Réalisation",
             "Étalonnage"
@@ -167,7 +167,7 @@
       "equipe": [
         {
           "membre": "membre1",
-          "role": "Réalisateur/Monteur",
+          "role": "Réalisateur, monteur",
           "roles": [
             "Réalisation",
             "Montage"
@@ -175,7 +175,7 @@
         },
         {
           "membre": "membre2",
-          "role": "Réalisatrice/Monteuse/Etalonneuse",
+          "role": "Réalisatrice, monteuse, étalonneuse",
           "roles": [
             "Réalisation",
             "Montage",
@@ -199,7 +199,7 @@
       "equipe": [
         {
           "membre": "membre2",
-          "role": "Réalisatrice/Cadreuse/Monteuse",
+          "role": "Réalisatrice, cadreuse, monteuse",
           "roles": [
             "Réalisation",
             "Cadrage",
@@ -223,7 +223,7 @@
       "equipe": [
         {
           "membre": "membre2",
-          "role": "Réalisatrice/Cadreuse/Monteuse/Etalonneuse",
+          "role": "Réalisatrice, cadreuse, monteuse, étalonneuse",
           "roles": [
             "Réalisation",
             "Cadrage",
@@ -248,7 +248,7 @@
       "equipe": [
         {
           "membre": "membre2",
-          "role": "Réalisatrice/Cadreuse/Monteuse/Etalonneuse",
+          "role": "Réalisatrice, cadreuse, monteuse, étalonneuse",
           "roles": [
             "Réalisation",
             "Cadrage",
@@ -273,7 +273,7 @@
       "equipe": [
         {
           "membre": "membre2",
-          "role": "Réalisatrice/Cadreuse/Monteuse/Etalonneuse",
+          "role": "Réalisatrice, cadreuse, monteuse, étalonneuse",
           "roles": [
             "Réalisation",
             "Cadrage",
@@ -298,7 +298,7 @@
       "equipe": [
         {
           "membre": "membre2",
-          "role": "Réalisatrice/Cadreuse/Monteuse/Etalonneuse",
+          "role": "Réalisatrice, cadreuse, monteuse, étalonneuse",
           "roles": [
             "Réalisation",
             "Cadrage",
@@ -323,7 +323,7 @@
       "equipe": [
         {
           "membre": "membre1",
-          "role": "Réalisateur/Monteur/Acteur",
+          "role": "Réalisateur, monteur, acteur",
           "roles": [
             "Réalisation",
             "Montage",
@@ -332,7 +332,7 @@
         },
         {
           "membre": "membre2",
-          "role": "Réalisatrice/Cadreuse/Etalonneuse/Monteuse/Actrice",
+          "role": "Réalisatrice, cadreuse, monteuse, étalonneuse, actrice",
           "roles": [
             "Réalisation",
             "Cadrage",
@@ -358,7 +358,7 @@
       "equipe": [
         {
           "membre": "membre1",
-          "role": "Réalisateur/Cadreur/Monteur",
+          "role": "Réalisateur, cadreur, monteur",
           "roles": [
             "Réalisation",
             "Cadrage",
@@ -367,7 +367,7 @@
         },
         {
           "membre": "membre2",
-          "role": "Etalonneuse",
+          "role": "Étalonneuse",
           "roles": [
             "Étalonnage"
           ]
@@ -389,7 +389,7 @@
       "equipe": [
         {
           "membre": "membre1",
-          "role": "Réalisateur/Cadreur/Monteur",
+          "role": "Réalisateur, cadreur, monteur",
           "roles": [
             "Réalisation",
             "Cadrage",
@@ -398,7 +398,7 @@
         },
         {
           "membre": "membre2",
-          "role": "Réalisatrice/Cadreuse/Monteuse/Etalonneuse",
+          "role": "Réalisatrice, cadreuse, monteuse, étalonneuse",
           "roles": [
             "Réalisation",
             "Cadrage",

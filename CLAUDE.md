@@ -49,8 +49,10 @@ classique comme « mode classique ».
    nom en minuscules avec tirets, ex. `vieille-branche`). Reste à les voir dans le musée en local.
 2. ~~Visuels de la fenêtre~~ : tuile, puce étoile, bouton fermer et menu de la colonne, faits et
    commités le 17 novembre (détail dans le skill `musee-site`).
-3. Compléter les données : disciplines réelles (tout est « Film » par défaut ; certains sont des
-   clips), durées, vérifier les rôles.
+3. ~~Données~~ : durées et disciplines faites (Life et GLORIA = Clip), texte des rôles harmonisé
+   au genré (« Réalisatrice, cadreuse… ») le 17 novembre. Rôles à faire confirmer par les membres.
+   Vieille Branche n'a encore aucune œuvre : une vidéo à ajouter, et des photos (question à part :
+   comment présenter des photos dans le musée).
 4. Pupitre : texture de l'écran (capture de la fenêtre), porte gothique (après la balade photo).
 5. L'accueil : lancer `salle_hall.py` dans `3D/salle-hall.blend`, l'habiller, le rendre ; puis les
    salles des membres et la salle d'œuvre.
