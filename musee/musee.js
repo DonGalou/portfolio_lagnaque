@@ -31,6 +31,16 @@ const TEXTE_PRESENTATION = `
 // Attention : ce qui est écrit ici sera visible par tout le monde (site et GitHub).
 const CONTACT_MAIL = "contact@lagnaque.fr";   // redirigé par Cloudflare Email Routing
 const CONTACT_INSTAGRAM = "https://www.instagram.com/la_gnaque/";   // ex. "https://www.instagram.com/lagnaque/"
+// Le plan du musée (plan d'évacuation, fichier de travail 3D/plan/plan.psd, toile 1600 × 1400).
+// La gommette « Vous êtes ici » se pose sur la salle où l'on est : position en %
+// de la largeur et de la hauteur du plan, juste sous le nom de la salle.
+const PLAN_IMAGE = "../images/musee/plan/plan.png";
+const PLAN_SALLES = {
+  "accueil":         [50,    50],
+  "garl":            [16.67, 20.7],
+  "niemar":          [50,    20.7],
+  "vieille-branche": [83.33, 20.7]
+};
 const TEXTE_BOUTIQUE = `
   <p>Bientôt ici : les t-shirts du collectif.</p>`;
 
@@ -379,6 +389,7 @@ const MENU = [
   { nom: "Accueil",
     faire: () => { if (location.hash.length > 1) location.hash = ""; else toutFermer(); } },
   { nom: "Le guichet", faire: () => ouvrirGuichet() },
+  { nom: "Plan du musée", faire: () => ouvrirPlan() },
   { nom: "Choisir une salle", faire: () => choisirSalle() },
   { nom: "Qui sommes-nous ?", faire: () => ouvrirTexte("La Gnaque", TEXTE_PRESENTATION) },
   { nom: "Mode classique", lien: () => $("classique").href }   // la même page que la barre du haut
@@ -548,11 +559,39 @@ function ouvrirGuichet() {
     <h3>Qui sommes-nous ?</h3>
     ${TEXTE_PRESENTATION}
     <h3>Le plan du musée</h3>
+    <p><a href="#" data-plan>Voir le plan du musée</a></p>
     <ul>${salles}</ul>
     <h3>Nous écrire</h3>
     ${collectif ? `<ul>${collectif}</ul>` : ""}
     ${membres ? `<p>${collectif ? "Ou directement aux membres" : "Directement aux membres"} :</p>
                  <ul>${membres}</ul>` : ""}`;
+  $("grille-liste").querySelector("[data-plan]").onclick = e => { e.preventDefault(); ouvrirPlan(); };
+  ouvrir("fenetre-liste");
+}
+
+// ---------- La fenêtre du plan (menu « Plan du musée », plan au mur de l'accueil) ----------
+// Le plan en grand, la gommette « Vous êtes ici » qui clignote sur la salle où l'on est,
+// et dessous la petite liste des salles en texte.
+// Titre : ton image images/musee/interface/titre-plan.png si elle existe, sinon le texte.
+function ouvrirPlan() {
+  const sm = decodeURIComponent(location.hash.slice(1)).split("/").filter(Boolean)[0];
+  const ici = membresParSlug[sm] ? sm : "accueil";
+  const position = PLAN_SALLES[ici];
+  const gommette = position
+    ? `<span class="gommette" style="left:${position[0]}%; top:${position[1]}%">Vous êtes ici</span>`
+    : "";
+  const salles = Object.values(membresParSlug).map(m =>
+    `<li><a href="#${m.slug}">Salle ${nn(m.numero)} — ${echapper(m.nom)}</a></li>`).join("");
+
+  afficherTitre("Plan du musée", "titre-plan.png");
+  afficherColonne(null, "Plan du musée");
+  $("grille-liste").className = "fenetre-plan";
+  $("grille-liste").innerHTML = `
+    <div class="plan">
+      <img src="${PLAN_IMAGE}" alt="Plan du musée">
+      ${gommette}
+    </div>
+    <ul>${ici === "accueil" ? "" : `<li><a href="#">L'accueil</a></li>`}${salles}</ul>`;
   ouvrir("fenetre-liste");
 }
 
@@ -596,7 +635,7 @@ function lieuAccueil() {
       Boutique: { etiquette: "La boutique",
                   faire: () => ouvrirTexte("La boutique", TEXTE_BOUTIQUE, null) },
       Pupitre: { etiquette: "Choisir une salle", faire: choisirSalle },
-      Plan:    { etiquette: "Plan du musée", faire: choisirSalle },
+      Plan:    { etiquette: "Plan du musée", faire: ouvrirPlan },
       Presentation: { etiquette: "Qui sommes-nous ?",
                       faire: () => ouvrirTexte("La Gnaque", TEXTE_PRESENTATION) },
       Ecran:   { etiquette: "Regarder", oeuvre, faire: () => ouvrirOeuvre(oeuvre) }

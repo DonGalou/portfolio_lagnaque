@@ -206,6 +206,30 @@ body {
 .guichet ul + p, .guichet p + ul { margin-top: 10px; }
 @keyframes clignote { 50% { opacity: 0; } }
 
+/* le plan du musée, avec la gommette « Vous êtes ici » qui clignote sur la salle où l'on est.
+   Tailles en cqw (% de la largeur du plan) : la gommette grandit avec le plan. */
+.fenetre-plan { max-width: 1000px; margin: 0 auto; }
+.fenetre-plan ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: center; }
+.plan { position: relative; container-type: inline-size; margin: 0 0 18px; }
+.plan img { display: block; width: 100%; height: auto; }
+.gommette {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 9cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #9e1414;
+  color: #fff;
+  font: bold 1.5cqw/1.1 Arial, Helvetica, sans-serif;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 0 1cqw;
+  animation: clignote 1s steps(1) infinite;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) { .gommette { animation: none; } }
+
 /* ---------- La barre ---------- */
 .barre {
   position: fixed;
