@@ -89,7 +89,9 @@ classique comme « mode classique ».
    **sa propre fenêtre** `ouvrirPlan()` (menu « Plan du musée », zone Plan du hall, lien dans le
    guichet), gommette sur la salle courante, liste texte dessous, titre `titre-plan.png` possible.
    Image : `images/musee/plan/plan.png` (export brouillon du PSD, à réexporter).
-   Reste : flèches vertes, puis `plan-zones.png`. Sauvegarde `plan-avant-murs.psd`.
+   Flèches vertes (calque « Fleches », 22 nov.) : **boucle** Accueil → Niemar → Garl → à travers
+   le mur → salle « ? » → Accueil, puis **masqué** (il préfère sans : absurde plus discret).
+   Reste : `plan-zones.png`.
    Clic portant = vraie boutique t-shirts (pour
    l'instant un texte « Bientôt »), tableaux peints dans le fond (encore gris sur le site).
    Puis les salles des membres et la salle d'œuvre.
