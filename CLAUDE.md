@@ -36,7 +36,7 @@ classique comme « mode classique ».
 
 ## Où on en est
 
-- Branche **`essais/planche-style`**, 15 commits au-dessus de `main` (dernier le 21 novembre :
+- Branche **`essais/planche-style`**, 16 commits au-dessus de `main` (dernier le 21 novembre : hall posé sur le site ;
   hall FMV, cabine et portant en photos). `main` = site en ligne, intact (tag `site-simple`).
   Rien n'a jamais été poussé.
 - **Hall « FMV »** : la salle Blender reste, mais la cabine et le portant 3D sont **désactivés**
@@ -44,7 +44,7 @@ classique comme « mode classique ».
   en noir et couchée au sol), en calques séparés posés par le site. Crédits : `3D/hall/credits.txt`
   (cabine = Aladdin Theater, CC BY-SA 3.0, Ebyabe, **à citer dans les mentions** ; portant =
   friperie de Baliuag, Commons, CC0). Astuce Commons : chercher par **catégories**.
-- **Hall posé sur le site (21 novembre, pas encore commité)** : recadré en **1920 × 1080** (son
+- **Hall posé sur le site (21 novembre, commité)** : recadré en **1920 × 1080** (son
   choix : portant coupé à gauche, cabine coupée à droite) → `images/musee/salles/salle-hall.png`
   + `images/musee/hall/salle-hall-cabine.png` et `salle-hall-portant.png`, même cadre. Le `.psd`
   de ce cadrage n'a pas été enregistré : pour le refaire, empiler les 3 PNG dans un 1920 × 1080.
