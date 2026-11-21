@@ -1,0 +1,20 @@
+{
+  "image": {
+    "largeur": 1920,
+    "hauteur": 1080
+  },
+  "zones": {
+    "Accueil": {
+      "gauche": 81.04,
+      "haut": 7.31,
+      "largeur": 18.96,
+      "hauteur": 87.96
+    },
+    "Boutique": {
+      "gauche": 0,
+      "haut": 34.91,
+      "largeur": 38.96,
+      "hauteur": 65.09
+    }
+  }
+}

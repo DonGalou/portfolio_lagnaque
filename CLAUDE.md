@@ -2,7 +2,7 @@
 
 Ce carnet remplace l'historique des discussions précédentes. Il est volontairement court : le
 détail est dans les **skills** (`.claude/skills/`), à charger selon le sujet (liste en bas).
-État au **17 novembre 2026**.
+État au **21 novembre 2026**.
 
 ## Le projet
 
@@ -36,29 +36,22 @@ classique comme « mode classique ».
 
 ## Où on en est
 
-- Branche **`essais/planche-style`**, 14 commits au-dessus de `main` (dernier le 17 novembre :
-  nouveau hall d'après son croquis + glisser du doigt sur téléphone).
-  `main` = site en ligne, intact (tag `site-simple`). Rien n'a jamais été poussé.
-- **Hall, virage « FMV » (18-19 novembre)** : la salle Blender reste (immense, vide, tableaux pixel
-  déjà peints), mais la cabine et le portant 3D sont **désactivés** dans `salle_hall.py`
-  (`AVEC_CABINE`, `AVEC_PORTANT`, `OMBRE_CABINE` = False). Ils deviennent des **photos détourées
-  en calques séparés**, posées par le site (déplaçables, d'où la solution pour le téléphone) :
-  - **Cabine faite** : photo libre de l'Aladdin Theater (CC BY-SA 3.0, Ebyabe, crédit dans
-    `3D/hall/credits.txt`, à citer dans les mentions du site), détourée avec son ombre peinte
-    → `images/musee/hall/salle-hall-cabine.png` (2880 × 1080, transparent, à sa place exacte).
-    Fond : `3D/hall/hall-vide.png` (rendu sans ombre). Travail : `3D/hall/hall.psd`.
-  - **Portant fait (21 novembre)** : portant de friperie de Baliuag (Commons, Judgefloro, CC0,
-    `3D/hall/portant.jpg`), en miroir, détouré, ombre = copie du calque passée en noir et couchée
-    au sol (même méthode que la cabine) → `images/musee/hall/salle-hall-portant.png`.
-    Reste : quelques traces très pâles (≤ 14 %) à gauche du portant, à nettoyer au Lasso.
-    Astuce Commons : chercher par **catégories** (ex. « Clothing racks in the Philippines »),
-    la recherche par mots-clés est mauvaise.
-  - Effets « à l'ancienne » : il avait fait `Site Dur/Vidéo FMV/Garl/BG/BG Garl VF.mp4` avec
-    **DP Animation Maker** (fichiers `.asw`) + After Effects. Prévu : grain léger animé ajouté
-    **par le site** sur tout l'écran (à tester avec lui : il craint que ça fasse cheap).
-  - Ambiance : le malaise vient du **surnaturel**, pas d'une lumière sombre. Hall clair.
-- Non commités volontairement (à lui de dire) : `3D/puce.blend` modifié. Les .psd ont été sortis de `images/`
-  le 21 novembre (`fermer.psd` → `3D/interface/`, `Cabine.psd` → `3D/hall/`).
+- Branche **`essais/planche-style`**, 15 commits au-dessus de `main` (dernier le 21 novembre :
+  hall FMV, cabine et portant en photos). `main` = site en ligne, intact (tag `site-simple`).
+  Rien n'a jamais été poussé.
+- **Hall « FMV »** : la salle Blender reste, mais la cabine et le portant 3D sont **désactivés**
+  dans `salle_hall.py` ; ce sont des **photos détourées** avec leur ombre (copie du calque passée
+  en noir et couchée au sol), en calques séparés posés par le site. Crédits : `3D/hall/credits.txt`
+  (cabine = Aladdin Theater, CC BY-SA 3.0, Ebyabe, **à citer dans les mentions** ; portant =
+  friperie de Baliuag, Commons, CC0). Astuce Commons : chercher par **catégories**.
+- **Hall posé sur le site (21 novembre, pas encore commité)** : recadré en **1920 × 1080** (son
+  choix : portant coupé à gauche, cabine coupée à droite) → `images/musee/salles/salle-hall.png`
+  + `images/musee/hall/salle-hall-cabine.png` et `salle-hall-portant.png`, même cadre. Le `.psd`
+  de ce cadrage n'a pas été enregistré : pour le refaire, empiler les 3 PNG dans un 1920 × 1080.
+  Halo lumineux au survol, zones et cadrage téléphone : skill `musee-site`.
+- Effets « à l'ancienne » prévus : grain léger animé **par le site** sur tout l'écran (à tester
+  avec lui, il craint que ça fasse cheap). Ambiance : le malaise vient du **surnaturel**, hall clair.
+- Non commité volontairement (à lui de dire) : `3D/puce.blend` modifié. Plus aucun `.psd` dans `images/`.
 - `MISE-EN-LIGNE.md` : plan **validé** le 17 novembre (Cloudflare Pages confirmé, dépôt public,
   images allégées après le temps 1, testeurs = les 3 membres).
 
@@ -73,10 +66,11 @@ classique comme « mode classique ».
    Vieille Branche n'a encore aucune œuvre : une vidéo à ajouter, et des photos (question à part :
    comment présenter des photos dans le musée).
 4. Pupitre : texture de l'écran (capture de la fenêtre), porte gothique (après la balade photo).
-5. L'accueil : cabine et portant faits en photo. Côté site ensuite : hall en fond, cabine et
-   portant en calques par-dessus (qui bougent avec la salle ; vue calée sur la cabine au
-   téléphone), grain léger, clic cabine = fenêtre « guichet » (contact, plan = choisir une salle,
-   présentation), clic portant = boutique t-shirts. Puis les salles des membres et la salle d'œuvre.
+5. L'accueil : ~~hall + cabine + portant sur le site~~ (21 novembre). Reste : grain léger,
+   clic cabine = fenêtre « guichet » (contact, plan = choisir une salle, présentation ; pour
+   l'instant elle ouvre « Choisir une salle »), clic portant = vraie boutique t-shirts (pour
+   l'instant un texte « Bientôt »), tableaux peints dans le fond (encore gris sur le site).
+   Puis les salles des membres et la salle d'œuvre.
 6. Alléger les images (c'est lui qui réexporte) et mettre en ligne : suivre `MISE-EN-LIGNE.md`.
 
 Questions ouvertes : esthétique de la fenêtre du pupitre, tri « Sélection », texte de présentation

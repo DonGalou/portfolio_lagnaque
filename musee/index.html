@@ -27,6 +27,23 @@
   <!-- la scène : le rendu + les zones cliquables posées par-dessus, en % -->
   <main class="scene" id="scene">
     <img id="image-scene" class="scene-image" alt="">
+    <!-- les calques posés sur le rendu (ex. la cabine et le portant du hall, en photo),
+         même taille que le rendu : ils bougent avec la salle -->
+    <div class="calques" id="calques" aria-hidden="true"></div>
+    <!-- le halo des calques au survol (musee.css, .halo) : on ne garde que les parties
+         opaques de l'image (pas l'ombre), on les floute et on les teinte en lumière chaude -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <filter id="halo" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+        <feComponentTransfer in="SourceAlpha" result="solide">
+          <feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 1 1"/>
+        </feComponentTransfer>
+        <feGaussianBlur in="solide" stdDeviation="4" result="proche"/>
+        <feGaussianBlur in="solide" stdDeviation="14" result="loin"/>
+        <feMerge result="lueur"><feMergeNode in="proche"/><feMergeNode in="loin"/></feMerge>
+        <feFlood flood-color="rgb(255, 245, 205)" flood-opacity=".8"/>
+        <feComposite in2="lueur" operator="in"/>
+      </filter>
+    </svg>
     <!-- les zones cliquables de ce lieu (créées par musee.js d'après zones-*.json) -->
     <div class="zones" id="zones"></div>
   </main>

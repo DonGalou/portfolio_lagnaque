@@ -26,6 +26,19 @@ const TEXTE_PRESENTATION = `
   à toute catégorie d'art.</p>
   <p>Cette richesse de diversité apporte à chaque membre l'occasion de
   collaborer avec les autres.</p>`;
+const TEXTE_BOUTIQUE = `
+  <p>Bientôt ici : les t-shirts du collectif.</p>`;
+
+// Les calques de l'accueil : des photos détourées, en 1920 × 1080 comme le rendu,
+// chacune déjà à sa place (fichiers de travail dans 3D/hall/).
+// zone = la zone cliquable qui va avec : au survol de la zone, le calque brille.
+const DOSSIER_HALL = "../images/musee/hall/";
+const CALQUES_HALL = [
+  { fichier: "salle-hall-portant.png", zone: "Boutique" },
+  { fichier: "salle-hall-cabine.png",  zone: "Accueil" }
+];
+// au téléphone, l'accueil s'ouvre calé sur la cabine (% de la largeur du rendu)
+const CADRAGE_HALL = 90;
 
 // Zones de secours, si aucun fichier zones-*.json ne se charge.
 const ZONES_SECOURS = {
@@ -97,6 +110,48 @@ function afficherRendu(nomScene) {
     imageScene.src = DOSSIER_RENDUS + nomScene + ".png";
   });
 }
+
+// pose les calques du lieu sur le rendu ; attend qu'ils soient chargés (au plus 3 s),
+// pour qu'ils apparaissent en même temps que la salle. Un fichier absent est ignoré.
+function afficherCalques(calques) {
+  const conteneur = $("calques");
+  conteneur.innerHTML = "";
+  return Promise.race([
+    Promise.all(calques.map(c => new Promise(resolve => {
+      // le halo (une copie filtrée, cachée sous le calque, qui s'allume au survol)
+      if (c.zone) {
+        const halo = new Image();
+        halo.alt = "";
+        halo.className = "halo";
+        halo.dataset.zone = c.zone;
+        halo.onerror = () => halo.remove();
+        halo.src = c.fichier;
+        conteneur.append(halo);
+      }
+      const img = new Image();
+      img.alt = "";
+      img.onload = () => resolve();
+      img.onerror = () => { img.remove(); resolve(); };
+      img.src = c.fichier;
+      conteneur.append(img);
+    }))),
+    new Promise(r => setTimeout(r, 3000))
+  ]);
+}
+
+// au survol d'une zone (souris ou clavier), son calque brille légèrement (classe "brille")
+function brillerCalque(e, allume) {
+  const zone = e.target.closest?.(".zone");
+  if (!zone || (e.relatedTarget && zone.contains(e.relatedTarget))) return;
+  const type = [...zone.classList].find(c => c.startsWith("zone-")).slice(5);
+  document.querySelectorAll("#calques img.halo").forEach(img => {
+    if (img.dataset.zone?.toLowerCase() === type) img.classList.toggle("brille", allume);
+  });
+}
+$("zones").addEventListener("mouseover", e => brillerCalque(e, true));
+$("zones").addEventListener("mouseout", e => brillerCalque(e, false));
+$("zones").addEventListener("focusin", e => brillerCalque(e, true));
+$("zones").addEventListener("focusout", e => brillerCalque(e, false));
 
 // charge le premier fichier de zones qui existe parmi les noms donnés
 const cacheZones = {};
@@ -442,9 +497,9 @@ function ouvrirTravaux(m, sesOeuvres) {
   ouvrir("fenetre-liste");
 }
 
-function ouvrirTexte(titre, html) {
+function ouvrirTexte(titre, html, actif = "Qui sommes-nous ?") {
   afficherTitre(titre);
-  afficherColonne(null, "Qui sommes-nous ?");
+  afficherColonne(null, actif);
   $("grille-liste").className = "texte";
   $("grille-liste").innerHTML = html;
   ouvrir("fenetre-liste");
@@ -483,8 +538,12 @@ function lieuAccueil() {
     classique: "../index.html",
     plaque: null,
     principale: ["Accueil", "Pupitre", "Plan"],
+    calques: CALQUES_HALL.map(c => ({ ...c, fichier: DOSSIER_HALL + c.fichier })),
+    cadrage: CADRAGE_HALL,
     actions: {
       Accueil: { etiquette: "Choisir une salle", faire: choisirSalle },
+      Boutique: { etiquette: "La boutique",
+                  faire: () => ouvrirTexte("La boutique", TEXTE_BOUTIQUE, null) },
       Pupitre: { etiquette: "Choisir une salle", faire: choisirSalle },
       Plan:    { etiquette: "Plan du musée", faire: choisirSalle },
       Presentation: { etiquette: "Qui sommes-nous ?",
@@ -554,10 +613,15 @@ async function aller() {
   }
 
   const renduPropre = await afficherRendu(l.scene);
+  // les calques ne vont qu'avec le rendu propre du lieu (pas sur la salle modèle)
+  await afficherCalques(renduPropre ? l.calques || [] : []);
   // zones de la scène si son rendu existe, sinon celles de la salle modèle
   const zones = await chargerZones(renduPropre ? [l.scene, ZONES_MODELE] : [ZONES_MODELE]);
   construireZones(zones, l.actions, l.principale);
-  poserDecalage(0);                    // chaque lieu commence centré
+  // chaque lieu commence centré ; sur écran tactile, calé sur son point d'intérêt
+  // (cadrage, en %), puisqu'on peut ensuite glisser du doigt pour voir le reste
+  const tactile = matchMedia("(pointer: coarse)").matches;
+  poserDecalage(tactile && l.cadrage ? (50 - l.cadrage) / 100 * scene.offsetWidth : 0);
   montrerIndiceGlisser();
   afficherBarre(l.lieu, l.retour, l.classique);
   afficherPlaque(l.plaque);

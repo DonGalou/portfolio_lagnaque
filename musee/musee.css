@@ -84,6 +84,27 @@ body {
   -webkit-user-drag: none;
 }
 
+/* les calques (photos détourées, même taille que le rendu) : on clique à travers */
+.calques { position: absolute; inset: 0; pointer-events: none; }
+.calques img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: filter .25s;
+}
+/* au survol de sa zone : un léger halo lumineux autour de l'objet (musee.js, "brille").
+   Le halo est une copie du calque, passée dans le filtre #halo (index.html) qui ne garde
+   que la lueur autour des parties opaques : l'ombre au sol, transparente, ne brille pas. */
+.calques img.halo {
+  filter: url(#halo);
+  opacity: 0;
+  transition: opacity .25s;
+}
+.calques img.halo.brille { opacity: 1; }
+
 /* ---------- Les zones cliquables (positions en %, posées par musee.js) ---------- */
 .zones { position: absolute; inset: 0; }
 .zone { position: absolute; }

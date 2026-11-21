@@ -44,6 +44,20 @@ description: Code et données du site La Gnaque — musée en point and click (m
   (skill `musee-blender`). Accueil : zones `Accueil`, `Pupitre`, `Plan` (choisir une salle),
   `Presentation` (texte `TEXTE_PRESENTATION`), `Ecran` (œuvre `TITRE_OEUVRE_ACCUEIL`).
   Une zone n'apparaît que si le lieu a une action pour elle.
+- **Calques** (21 novembre) : un lieu peut avoir `calques: [{ fichier, zone }]`, des PNG de la
+  même taille que le rendu, posés par-dessus dans `#calques` (ils bougent avec la salle). Accueil :
+  `CALQUES_HALL` (portant → zone `Boutique`, cabine → zone `Accueil`), tous en **1920 × 1080**.
+  Au survol ou au focus d'une zone, la copie `img.halo` du calque s'allume : **halo** de lumière
+  chaude, filtre SVG `#halo` dans `index.html`, qui ne garde que les pixels opaques (l'ombre au
+  sol, semi-transparente, ne brille pas ; un simple `drop-shadow` la faisait briller). Il l'a
+  validé (« c parfait »). Les calques ne s'affichent que sur le rendu propre du lieu.
+- **Zones du hall écrites à la main** (`data/musee/zones-salle-hall.json`, d'après les contours
+  opaques des PNG) : `mesurer_zones.py` dans Blender les **écraserait** (et la salle Blender est
+  en 2880 de large) ; recalculer d'après les PNG si un calque change. `Boutique` ouvre pour
+  l'instant `TEXTE_BOUTIQUE` (« Bientôt »), `Accueil` ouvre « Choisir une salle ».
+- **Cadrage téléphone** : `cadrage` d'un lieu (% de la largeur du rendu) = point où la vue
+  s'ouvre, seulement sur écran tactile (`CADRAGE_HALL = 90`, la cabine). À la souris, la vue
+  reste centrée (on ne peut pas glisser) : d'où le hall recadré en 16:9 par lui.
 - Fenêtres modales « inert » (le clavier reste dedans), focus sur la première zone au changement
   de lieu, nom du lieu annoncé (`aria-live`), vignettes en `loading="lazy"`.
 - Titres de fenêtre : `images/musee/interface/titre-salles.png`, `titre-travaux-<slug>.png`
