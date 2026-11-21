@@ -261,6 +261,37 @@ body {
 }
 .voile.noir { opacity: 1; }
 
+/* ---------- Le grain "à l'ancienne" (réglages en haut de musee.js) ----------
+   Un carreau de bruit gris (fabriqué par musee.js) répété sur tout l'écran,
+   qu'on fait sauter d'une place à l'autre plusieurs fois par seconde.
+   Mode "incrustation" : il assombrit et éclaircit un peu, sans voiler l'image. */
+.grain {
+  position: fixed;
+  inset: -50%;               /* plus grand que l'écran : on peut le décaler sans voir de bord */
+  z-index: 40;               /* au-dessus de tout, même des fenêtres et du fondu */
+  pointer-events: none;      /* les clics passent au travers */
+  mix-blend-mode: overlay;
+  opacity: var(--grain-force, .12);
+  background-repeat: repeat;
+  animation: grain-saute var(--grain-vitesse, 1s) steps(1) infinite;
+}
+@keyframes grain-saute {
+  0%   { transform: translate(0, 0); }
+  10%  { transform: translate(-7%, 3%); }
+  20%  { transform: translate(4%, -9%); }
+  30%  { transform: translate(-12%, -4%); }
+  40%  { transform: translate(9%, 11%); }
+  50%  { transform: translate(-3%, 8%); }
+  60%  { transform: translate(13%, -2%); }
+  70%  { transform: translate(-9%, -12%); }
+  80%  { transform: translate(6%, 5%); }
+  90%  { transform: translate(-14%, 9%); }
+}
+/* si la personne a demandé "moins d'animations" à son ordinateur : grain immobile */
+@media (prefers-reduced-motion: reduce) {
+  .grain { animation: none; }
+}
+
 [hidden] { display: none !important; }
 
 /* ---------- Les fenêtres (pupitre, vidéo) ---------- */

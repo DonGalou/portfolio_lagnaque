@@ -49,9 +49,9 @@ classique comme « mode classique ».
   + `images/musee/hall/salle-hall-cabine.png` et `salle-hall-portant.png`, même cadre. Le `.psd`
   de ce cadrage n'a pas été enregistré : pour le refaire, empiler les 3 PNG dans un 1920 × 1080.
   Halo lumineux au survol, zones et cadrage téléphone : skill `musee-site`.
-- Effets « à l'ancienne » prévus : grain léger animé **par le site** sur tout l'écran (à tester
-  avec lui, il craint que ça fasse cheap). Ambiance : le malaise vient du **surnaturel**, hall clair.
-- Non commité volontairement (à lui de dire) : `3D/puce.blend` modifié. Plus aucun `.psd` dans `images/`.
+- **Grain animé** (21 novembre) : codé (`GRAIN_*` en haut de `musee.js`, essai `?grain=0.1`),
+  essayé à 0.12 puis 0.05, **il préfère sans** → `GRAIN_FORCE = 0`. Ne pas le reproposer.
+  Ambiance : le malaise vient du **surnaturel**, hall clair. Plus aucun `.psd` dans `images/`.
 - `MISE-EN-LIGNE.md` : plan **validé** le 17 novembre (Cloudflare Pages confirmé, dépôt public,
   images allégées après le temps 1, testeurs = les 3 membres).
 
@@ -66,7 +66,7 @@ classique comme « mode classique ».
    Vieille Branche n'a encore aucune œuvre : une vidéo à ajouter, et des photos (question à part :
    comment présenter des photos dans le musée).
 4. Pupitre : texture de l'écran (capture de la fenêtre), porte gothique (après la balade photo).
-5. L'accueil : ~~hall + cabine + portant sur le site~~ (21 novembre). Reste : grain léger,
+5. L'accueil : ~~hall + cabine + portant sur le site~~ (21 novembre). ~~Grain~~ (essayé, sans). Reste :
    clic cabine = fenêtre « guichet » (contact, plan = choisir une salle, présentation ; pour
    l'instant elle ouvre « Choisir une salle »), clic portant = vraie boutique t-shirts (pour
    l'instant un texte « Bientôt »), tableaux peints dans le fond (encore gris sur le site).

@@ -41,6 +41,15 @@ const CALQUES_HALL = [
 const CADRAGE_HALL = 90;
 
 // Zones de secours, si aucun fichier zones-*.json ne se charge.
+// ---------- Le grain "à l'ancienne" ----------
+// FORCE : 0 = pas de grain, 0.08 = à peine, 0.15 = net, 0.3 = beaucoup.
+// TAILLE : taille d'un grain en pixels (1 = très fin, 2 = plus "vidéo").
+// IMAGES_PAR_SECONDE : vitesse du fourmillement (8 à 12 fait "pellicule", 24 fait "neige").
+// Pour essayer sans toucher au fichier : ajouter ?grain=0.2 à l'adresse (ex. musee/?grain=0.2).
+const GRAIN_FORCE = 0;      // essayé le 21 novembre (0.12 puis 0.05) : on préfère sans
+const GRAIN_TAILLE = 2;
+const GRAIN_IMAGES_PAR_SECONDE = 10;
+
 const ZONES_SECOURS = {
   Ecran:   { gauche: 44.58, haut: 38.25, largeur: 10.85, hauteur: 16.27 },
   Pupitre: { gauche: 46.12, haut: 61.33, largeur: 7.76,  hauteur: 35.95 }
@@ -657,5 +666,34 @@ const chargementOeuvres = fetch("../data/projets.json", { cache: "no-cache" })
     });
   })
   .catch(() => {});
+
+// ---------- Le grain ----------
+// On fabrique une fois un carreau de bruit gris de 256 px, on le répète sur tout l'écran
+// (musee.css, .grain) et le CSS le fait sauter de place 10 fois par cycle.
+(function poserGrain() {
+  const calque = document.getElementById("grain");
+  if (!calque) return;
+  const essai = parseFloat(new URLSearchParams(location.search).get("grain"));
+  const force = isNaN(essai) ? GRAIN_FORCE : essai;
+  if (force <= 0) { calque.hidden = true; return; }
+
+  const cote = 256;
+  const toile = document.createElement("canvas");
+  toile.width = toile.height = cote;
+  const ctx = toile.getContext("2d");
+  const img = ctx.createImageData(cote, cote);
+  for (let i = 0; i < img.data.length; i += 4) {
+    const v = Math.random() * 255;
+    img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+    img.data[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+
+  calque.style.backgroundImage = `url(${toile.toDataURL()})`;
+  calque.style.backgroundSize = `${cote * GRAIN_TAILLE}px`;
+  calque.style.imageRendering = "pixelated";       // garde des grains nets quand TAILLE > 1
+  calque.style.setProperty("--grain-force", force);
+  calque.style.setProperty("--grain-vitesse", (10 / GRAIN_IMAGES_PAR_SECONDE) + "s");
+})();
 
 Promise.all([chargementMembres, chargementOeuvres]).then(aller);
