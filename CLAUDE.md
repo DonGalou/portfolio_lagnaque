@@ -67,8 +67,11 @@ classique comme « mode classique ».
    comment présenter des photos dans le musée).
 4. Pupitre : texture de l'écran (capture de la fenêtre), porte gothique (après la balade photo).
 5. L'accueil : ~~hall + cabine + portant sur le site~~ (21 novembre). ~~Grain~~ (essayé, sans). Reste :
-   clic cabine = fenêtre « guichet » (contact, plan = choisir une salle, présentation ; pour
-   l'instant elle ouvre « Choisir une salle »), clic portant = vraie boutique t-shirts (pour
+   ~~fenêtre « guichet »~~ (21 novembre, `ouvrirGuichet` dans `musee.js` : présentation, plan des
+   salles, contact `contact@lagnaque.fr` (Cloudflare Email Routing → Gmail du collectif) +
+   Instagram `la_gnaque` + Instagram des membres ; titre chromé `titre-guichet.png` possible.
+   Répondre « en tant que » contact@ depuis Gmail : pas encore fait, SPF à compléter si spam),
+   clic portant = vraie boutique t-shirts (pour
    l'instant un texte « Bientôt »), tableaux peints dans le fond (encore gris sur le site).
    Puis les salles des membres et la salle d'œuvre.
 6. Alléger les images (c'est lui qui réexporte) et mettre en ligne : suivre `MISE-EN-LIGNE.md`.

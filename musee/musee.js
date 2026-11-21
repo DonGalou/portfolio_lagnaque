@@ -26,6 +26,11 @@ const TEXTE_PRESENTATION = `
   à toute catégorie d'art.</p>
   <p>Cette richesse de diversité apporte à chaque membre l'occasion de
   collaborer avec les autres.</p>`;
+// Le contact du collectif, dans la fenêtre du guichet (clic sur la cabine).
+// Laisser "" tant qu'il n'y en a pas : la ligne ne s'affiche pas.
+// Attention : ce qui est écrit ici sera visible par tout le monde (site et GitHub).
+const CONTACT_MAIL = "contact@lagnaque.fr";   // redirigé par Cloudflare Email Routing
+const CONTACT_INSTAGRAM = "https://www.instagram.com/la_gnaque/";   // ex. "https://www.instagram.com/lagnaque/"
 const TEXTE_BOUTIQUE = `
   <p>Bientôt ici : les t-shirts du collectif.</p>`;
 
@@ -373,6 +378,7 @@ function remplirGrille(vignettes, siVide) {
 const MENU = [
   { nom: "Accueil",
     faire: () => { if (location.hash.length > 1) location.hash = ""; else toutFermer(); } },
+  { nom: "Le guichet", faire: () => ouvrirGuichet() },
   { nom: "Choisir une salle", faire: () => choisirSalle() },
   { nom: "Qui sommes-nous ?", faire: () => ouvrirTexte("La Gnaque", TEXTE_PRESENTATION) },
   { nom: "Mode classique", lien: () => $("classique").href }   // la même page que la barre du haut
@@ -514,6 +520,42 @@ function ouvrirTexte(titre, html, actif = "Qui sommes-nous ?") {
   ouvrir("fenetre-liste");
 }
 
+// ---------- La fenêtre du guichet (clic sur la cabine de l'accueil) ----------
+// Trois rubriques : qui sommes-nous, le plan (les salles), nous écrire.
+// Titre : ton image images/musee/interface/titre-guichet.png si elle existe, sinon le texte.
+function ouvrirGuichet() {
+  const lienExterne = (url, texte) =>
+    `<a href="${echapper(url)}" target="_blank" rel="noopener">${echapper(texte)}</a>`;
+
+  const salles = Object.values(membresParSlug).map(m =>
+    `<li><a href="#${m.slug}">Salle ${nn(m.numero)} — ${echapper(m.nom)}</a></li>`).join("");
+
+  const collectif = [
+    CONTACT_MAIL && `<li>Par mail : ${lienExterne("mailto:" + CONTACT_MAIL, CONTACT_MAIL)}</li>`,
+    CONTACT_INSTAGRAM && `<li>${lienExterne(CONTACT_INSTAGRAM, "Instagram de La Gnaque")}</li>`
+  ].filter(Boolean).join("");
+
+  const membres = Object.values(membresParSlug).map(m => {
+    const liens = (m.liens || []).filter(l => l.url)
+      .map(l => lienExterne(l.url, l.texte || "Lien")).join(", ");
+    return liens ? `<li>${echapper(m.nom)} : ${liens}</li>` : "";
+  }).join("");
+
+  afficherTitre("Le guichet", "titre-guichet.png");
+  afficherColonne(null, "Le guichet");
+  $("grille-liste").className = "texte guichet";
+  $("grille-liste").innerHTML = `
+    <h3>Qui sommes-nous ?</h3>
+    ${TEXTE_PRESENTATION}
+    <h3>Le plan du musée</h3>
+    <ul>${salles}</ul>
+    <h3>Nous écrire</h3>
+    ${collectif ? `<ul>${collectif}</ul>` : ""}
+    ${membres ? `<p>${collectif ? "Ou directement aux membres" : "Directement aux membres"} :</p>
+                 <ul>${membres}</ul>` : ""}`;
+  ouvrir("fenetre-liste");
+}
+
 // l'œuvre en grand : la vidéo avec le son, sinon l'image
 function ouvrirOeuvre(oeuvre) {
   $("titre-video").textContent = oeuvre.titre;
@@ -550,7 +592,7 @@ function lieuAccueil() {
     calques: CALQUES_HALL.map(c => ({ ...c, fichier: DOSSIER_HALL + c.fichier })),
     cadrage: CADRAGE_HALL,
     actions: {
-      Accueil: { etiquette: "Choisir une salle", faire: choisirSalle },
+      Accueil: { etiquette: "Le guichet", faire: ouvrirGuichet },
       Boutique: { etiquette: "La boutique",
                   faire: () => ouvrirTexte("La boutique", TEXTE_BOUTIQUE, null) },
       Pupitre: { etiquette: "Choisir une salle", faire: choisirSalle },

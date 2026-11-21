@@ -193,6 +193,17 @@ body {
 /* texte de présentation (fenêtre "Qui sommes-nous ?") */
 .texte { max-width: 60ch; margin: 0 auto; line-height: 1.6; color: #ddd; }
 .texte p + p { margin-top: 12px; }
+
+/* la fenêtre du guichet : trois rubriques avec un petit titre jaune-orangé */
+.guichet h3 {
+  color: #ffc830;
+  font-style: italic;
+  font-size: 17px;
+  margin: 26px 0 8px;
+}
+.guichet h3:first-child { margin-top: 0; }
+.guichet ul { list-style: none; display: grid; gap: 6px; margin: 8px 0; }
+.guichet ul + p, .guichet p + ul { margin-top: 10px; }
 @keyframes clignote { 50% { opacity: 0; } }
 
 /* ---------- La barre ---------- */
