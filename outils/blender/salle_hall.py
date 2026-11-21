@@ -8,10 +8,12 @@ le croquis essais/croquis-hall.png (inspi : essais/inspi-hall.webp) :
     le ciel étoilé ; la caméra garde son réglage (hauteur d'yeux, focale)
   - de grands TABLEAUX abstraits façon pixel au mur du fond (des cadres :
     la peinture, c'est toi, en petits pixels, voir TABLEAUX ci-dessous)
-  - au premier plan à droite, une CABINE-GUICHET vide : fenêtre, tablette,
-    une pile de plans, un vieux téléphone, un tabouret vide, une enseigne.
-    Zone cliquable "Accueil" (contact, plan du musée, présentation)
+  - look « FMV » (18 novembre) : au premier plan à droite, la CABINE-GUICHET
+    est une PHOTO que tu colles dans Photoshop sur le rendu. Le script ne pose
+    à sa place que la zone "Accueil" et son ombre au sol (CABINE_EN_PHOTO).
+    La cabine 3D d'avant revient avec AVEC_CABINE = True.
   - à gauche, un PORTANT à t-shirts (zone "Boutique"), si AVEC_PORTANT
+    (désactivé pour l'instant)
   - un soleil qui tombe d'en haut (ombres franches) et l'ampoule de la
     salle modèle déplacée dans la cabine (la seule lumière chaude)
   - le pupitre et l'écran de la salle modèle sont RANGÉS dans la collection
@@ -40,6 +42,8 @@ COMMENT L'UTILISER
   3. Ctrl + S
   4. Habille (onglet Shading, nœuds "TA TEXTURE ICI"), puis F12
      > Image > Save As > images/musee/salles/salle-hall.png, puis Ctrl + S
+     (look FMV : ce rendu part ensuite dans Photoshop, où tu colles la photo
+     de la cabine sur son ombre, puis dans DP Animation Maker / After Effects)
   5. Scripting > Open > outils/blender/mesurer_zones.py > ▶
      (écrit data/musee/zones-salle-hall.json : le site trouve tout seul)
 """
@@ -73,6 +77,19 @@ TABLEAUX = [
 
 # --- la cabine-guichet (premier plan, à droite) ---
 # Position comptée depuis la caméra : (à droite de X m, devant de Y m)
+# Look « FMV » (18 novembre) : la cabine en 3D est remplacée par une PHOTO
+# (3D/hall/, caisse de l'Aladdin Theater, crédits dans 3D/hall/credits.txt)
+# collée dans Photoshop sur le rendu, puis animée (DP Animation Maker, After
+# Effects). La cabine 3D reste dans le script : AVEC_CABINE = True pour y revenir.
+AVEC_CABINE = False
+# Si AVEC_CABINE = False : le script pose quand même, à l'endroit de la cabine,
+# la zone "Accueil" (pour le site) et une ombre au sol (pour le rendu).
+CABINE_EN_PHOTO = True
+CABINE_PHOTO_TAILLE = (2.2, 1.8, 3.0)   # largeur, profondeur, hauteur de la vraie cabine
+OMBRE_CABINE = False       # True = une boîte invisible qui ne fait que son ombre au sol
+                           # (False depuis le 19 novembre : l'ombre est peinte dans
+                           # Photoshop avec la cabine, pour que le site puisse les
+                           # déplacer ensemble, ex. sur téléphone)
 CABINE_POSITION = (4.4, 5.4)
 CABINE_TOURNE = -80        # la fenêtre se tourne de X degrés vers le milieu de la salle
 CABINE_TAILLE = (2.2, 1.8, 2.6)   # largeur, profondeur, hauteur des murs
@@ -84,7 +101,7 @@ ENSEIGNE_LOGO = True       # le logo (images/logo.png) sur l'enseigne de la cabi
 LOGO_FICHIER = "images/logo.png"
 
 # --- le portant à t-shirts (premier plan, à gauche) ---
-AVEC_PORTANT = True
+AVEC_PORTANT = False
 PORTANT_POSITION = (-3.2, 3.6)    # (à gauche si négatif, devant de Y m)
 PORTANT_TOURNE = 67
 PORTANT_LARGEUR = 1.4
@@ -391,58 +408,76 @@ for i, (x, zc, bl, bh) in enumerate(TABLEAUX, start=1):
 # 6. La cabine-guichet (vide)
 #    Repère local : la fenêtre regarde vers -y (vers la caméra avant rotation).
 # ---------------------------------------------------------------
-cL, cP, cH = CABINE_TAILLE
-fl, fb, fh = FENETRE
-e = 0.08                       # épaisseur des murs
-z0 = 0.12                      # hauteur du socle
-cabine = racine("Cabine guichet", cam_x + CABINE_POSITION[0], cam_y + CABINE_POSITION[1],
-                CABINE_TOURNE)
+if AVEC_CABINE:
+    cL, cP, cH = CABINE_TAILLE
+    fl, fb, fh = FENETRE
+    e = 0.08                       # épaisseur des murs
+    z0 = 0.12                      # hauteur du socle
+    cabine = racine("Cabine guichet", cam_x + CABINE_POSITION[0], cam_y + CABINE_POSITION[1],
+                    CABINE_TOURNE)
 
-boite("Cabine socle", (cL + 0.1, cP + 0.1, z0), (0, 0, z0 / 2), mat_cabine, cabine)
-boite("Cabine fond", (cL, e, cH), (0, cP / 2 - e / 2, z0 + cH / 2), mat_cabine, cabine)
-for cote in (-1, 1):
-    boite("Cabine cote", (e, cP - 2 * e, cH), (cote * (cL / 2 - e / 2), 0, z0 + cH / 2),
-          mat_cabine, cabine)
-# la façade, découpée autour de la fenêtre
-yf = -cP / 2 + e / 2
-boite("Cabine facade bas", (cL, e, fb - z0), (0, yf, (z0 + fb) / 2), mat_cabine, cabine)
-boite("Cabine facade haut", (cL, e, z0 + cH - fh), (0, yf, (fh + z0 + cH) / 2), mat_cabine, cabine)
-montant = (cL - fl) / 2
-for cote in (-1, 1):
-    boite("Cabine montant", (montant, e, fh - fb), (cote * (fl / 2 + montant / 2), yf, (fb + fh) / 2),
-          mat_cabine, cabine)
-# l'intérieur, un peu plus sombre (plaqué contre les murs)
-boite("Cabine dedans", (cL - 2 * e - 0.01, 0.01, cH), (0, cP / 2 - e - 0.006, z0 + cH / 2),
-      mat_cabine_dedans, cabine)
-# le toit (il dépasse un peu) et l'enseigne posée dessus, côté fenêtre
-boite("Cabine toit", (cL + 0.3, cP + 0.3, 0.15), (0, 0, z0 + cH + 0.075), mat_cabine, cabine)
-ens_l, ens_h = cL * 0.85, 0.55
-z_ens = z0 + cH + 0.15 + ens_h / 2
-boite("Enseigne", (ens_l, 0.08, ens_h), (0, -cP / 2 + 0.02, z_ens), mat_enseigne, cabine)
-if ENSEIGNE_LOGO:
-    mat_logo, rapport = materiau_logo()
-    lh = ens_h * 0.8
-    lw = min(lh * rapport, ens_l * 0.9)
-    plan("Enseigne logo", lw, lw / rapport, (0, -cP / 2 - 0.025, z_ens), mat_logo, cabine)
-# la tablette du guichet, qui dépasse dehors et dedans
-boite("Tablette guichet", (fl + 0.2, 0.5, 0.04), (0, -cP / 2 + 0.04, fb + 0.02), mat_tablette, cabine)
-haut_tablette = fb + 0.04
-if AVEC_PLANS:
-    for k in range(3):        # trois paquets un peu de travers
-        p = boite("Pile de plans", (0.21, 0.3, 0.025), (-0.35 + k * 0.01, -cP / 2 - 0.02,
-                  haut_tablette + 0.0125 + k * 0.025), mat_plans, cabine)
-        p.rotation_euler.z = math.radians((-6, 4, -2)[k])
-if AVEC_TELEPHONE:
-    boite("Telephone socle", (0.2, 0.18, 0.07), (0.38, -cP / 2 + 0.02, haut_tablette + 0.035),
-          mat_telephone, cabine)
-    boite("Telephone combine", (0.24, 0.06, 0.05), (0.38, -cP / 2 + 0.02, haut_tablette + 0.095),
-          mat_telephone, cabine)
-if AVEC_TABOURET:
-    cylindre("Tabouret assise", 0.18, 0.05, (0.2, 0.25, z0 + 0.72), mat_bois, cabine, 16)
-    cylindre("Tabouret pied", 0.025, 0.7, (0.2, 0.25, z0 + 0.35), mat_noir, cabine)
-    cylindre("Tabouret base", 0.16, 0.02, (0.2, 0.25, z0 + 0.01), mat_noir, cabine, 16)
+    boite("Cabine socle", (cL + 0.1, cP + 0.1, z0), (0, 0, z0 / 2), mat_cabine, cabine)
+    boite("Cabine fond", (cL, e, cH), (0, cP / 2 - e / 2, z0 + cH / 2), mat_cabine, cabine)
+    for cote in (-1, 1):
+        boite("Cabine cote", (e, cP - 2 * e, cH), (cote * (cL / 2 - e / 2), 0, z0 + cH / 2),
+              mat_cabine, cabine)
+    # la façade, découpée autour de la fenêtre
+    yf = -cP / 2 + e / 2
+    boite("Cabine facade bas", (cL, e, fb - z0), (0, yf, (z0 + fb) / 2), mat_cabine, cabine)
+    boite("Cabine facade haut", (cL, e, z0 + cH - fh), (0, yf, (fh + z0 + cH) / 2), mat_cabine, cabine)
+    montant = (cL - fl) / 2
+    for cote in (-1, 1):
+        boite("Cabine montant", (montant, e, fh - fb), (cote * (fl / 2 + montant / 2), yf, (fb + fh) / 2),
+              mat_cabine, cabine)
+    # l'intérieur, un peu plus sombre (plaqué contre les murs)
+    boite("Cabine dedans", (cL - 2 * e - 0.01, 0.01, cH), (0, cP / 2 - e - 0.006, z0 + cH / 2),
+          mat_cabine_dedans, cabine)
+    # le toit (il dépasse un peu) et l'enseigne posée dessus, côté fenêtre
+    boite("Cabine toit", (cL + 0.3, cP + 0.3, 0.15), (0, 0, z0 + cH + 0.075), mat_cabine, cabine)
+    ens_l, ens_h = cL * 0.85, 0.55
+    z_ens = z0 + cH + 0.15 + ens_h / 2
+    boite("Enseigne", (ens_l, 0.08, ens_h), (0, -cP / 2 + 0.02, z_ens), mat_enseigne, cabine)
+    if ENSEIGNE_LOGO:
+        mat_logo, rapport = materiau_logo()
+        lh = ens_h * 0.8
+        lw = min(lh * rapport, ens_l * 0.9)
+        plan("Enseigne logo", lw, lw / rapport, (0, -cP / 2 - 0.025, z_ens), mat_logo, cabine)
+    # la tablette du guichet, qui dépasse dehors et dedans
+    boite("Tablette guichet", (fl + 0.2, 0.5, 0.04), (0, -cP / 2 + 0.04, fb + 0.02), mat_tablette, cabine)
+    haut_tablette = fb + 0.04
+    if AVEC_PLANS:
+        for k in range(3):        # trois paquets un peu de travers
+            p = boite("Pile de plans", (0.21, 0.3, 0.025), (-0.35 + k * 0.01, -cP / 2 - 0.02,
+                      haut_tablette + 0.0125 + k * 0.025), mat_plans, cabine)
+            p.rotation_euler.z = math.radians((-6, 4, -2)[k])
+    if AVEC_TELEPHONE:
+        boite("Telephone socle", (0.2, 0.18, 0.07), (0.38, -cP / 2 + 0.02, haut_tablette + 0.035),
+              mat_telephone, cabine)
+        boite("Telephone combine", (0.24, 0.06, 0.05), (0.38, -cP / 2 + 0.02, haut_tablette + 0.095),
+              mat_telephone, cabine)
+    if AVEC_TABOURET:
+        cylindre("Tabouret assise", 0.18, 0.05, (0.2, 0.25, z0 + 0.72), mat_bois, cabine, 16)
+        cylindre("Tabouret pied", 0.025, 0.7, (0.2, 0.25, z0 + 0.35), mat_noir, cabine)
+        cylindre("Tabouret base", 0.16, 0.02, (0.2, 0.25, z0 + 0.01), mat_noir, cabine, 16)
 
-zone("Accueil", (cL + 0.35, cP + 0.4, z0 + cH + 0.15 + ens_h), cabine)
+    zone("Accueil", (cL + 0.35, cP + 0.4, z0 + cH + 0.15 + ens_h), cabine)
+
+elif CABINE_EN_PHOTO:
+    # La cabine sera une PHOTO collée dans Photoshop sur le rendu. Ici, rien de
+    # visible : seulement de quoi la caler et l'intégrer.
+    cL, cP, cH = CABINE_PHOTO_TAILLE
+    cabine = racine("Emplacement cabine (photo)", cam_x + CABINE_POSITION[0],
+                    cam_y + CABINE_POSITION[1], CABINE_TOURNE)
+    # la zone cliquable, pour que le site garde l'action "Accueil"
+    zone("Accueil", (cL, cP, cH), cabine)
+    if OMBRE_CABINE:
+        # une boîte invisible pour la caméra mais qui fait de l'ombre au sol :
+        # l'ombre de la cabine est déjà juste dans le rendu, dans le sens du soleil
+        ombre = boite("Ombre cabine (invisible)", (cL, cP, cH), (0, 0, cH / 2),
+                      mat_cabine, cabine)
+        ombre.visible_camera = False
+        ombre.visible_glossy = False      # pas de reflet dans le sol de marbre
+        ombre.visible_diffuse = False
 
 
 # ---------------------------------------------------------------
@@ -491,10 +526,11 @@ marquer(soleil, col_mobilier)
 
 ampoule = bpy.data.objects.get("Ampoule")
 if ampoule and ampoule.type == "LIGHT":
-    if AMPOULE_DANS_CABINE:
+    dans_cabine = AVEC_CABINE and AMPOULE_DANS_CABINE
+    if dans_cabine:
         ampoule.location = (cabine.location.x, cabine.location.y, z0 + cH - 0.3)
         ampoule.data.energy = AMPOULE_PUISSANCE
-    ampoule.hide_render = not AMPOULE_DANS_CABINE
+    ampoule.hide_render = not dans_cabine
 
 
 # ---------------------------------------------------------------

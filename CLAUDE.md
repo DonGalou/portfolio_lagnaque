@@ -39,12 +39,26 @@ classique comme « mode classique ».
 - Branche **`essais/planche-style`**, 14 commits au-dessus de `main` (dernier le 17 novembre :
   nouveau hall d'après son croquis + glisser du doigt sur téléphone).
   `main` = site en ligne, intact (tag `site-simple`). Rien n'a jamais été poussé.
-- **Hall** : `salle_hall.py` réécrit le 17 novembre d'après `essais/croquis-hall.png` (immense
-  salle vide, long mur à tableaux pixel, cabine-guichet et portant à t-shirts de profil, à moitié
-  coupés au bord de l'écran). **Lancé par lui** dans `3D/salle-hall.blend` ; reste à habiller et
-  rendre. Détail dans le skill `musee-blender`.
-- Non commités volontairement (à lui de dire) : `3D/puce.blend` modifié, `images/musee/interface/fermer.psd`
-  (un .psd dans `images/` : à ranger dans `3D/interface/` ?).
+- **Hall, virage « FMV » (18-19 novembre)** : la salle Blender reste (immense, vide, tableaux pixel
+  déjà peints), mais la cabine et le portant 3D sont **désactivés** dans `salle_hall.py`
+  (`AVEC_CABINE`, `AVEC_PORTANT`, `OMBRE_CABINE` = False). Ils deviennent des **photos détourées
+  en calques séparés**, posées par le site (déplaçables, d'où la solution pour le téléphone) :
+  - **Cabine faite** : photo libre de l'Aladdin Theater (CC BY-SA 3.0, Ebyabe, crédit dans
+    `3D/hall/credits.txt`, à citer dans les mentions du site), détourée avec son ombre peinte
+    → `images/musee/hall/salle-hall-cabine.png` (2880 × 1080, transparent, à sa place exacte).
+    Fond : `3D/hall/hall-vide.png` (rendu sans ombre). Travail : `3D/hall/hall.psd`.
+  - **Portant fait (21 novembre)** : portant de friperie de Baliuag (Commons, Judgefloro, CC0,
+    `3D/hall/portant.jpg`), en miroir, détouré, ombre = copie du calque passée en noir et couchée
+    au sol (même méthode que la cabine) → `images/musee/hall/salle-hall-portant.png`.
+    Reste : quelques traces très pâles (≤ 14 %) à gauche du portant, à nettoyer au Lasso.
+    Astuce Commons : chercher par **catégories** (ex. « Clothing racks in the Philippines »),
+    la recherche par mots-clés est mauvaise.
+  - Effets « à l'ancienne » : il avait fait `Site Dur/Vidéo FMV/Garl/BG/BG Garl VF.mp4` avec
+    **DP Animation Maker** (fichiers `.asw`) + After Effects. Prévu : grain léger animé ajouté
+    **par le site** sur tout l'écran (à tester avec lui : il craint que ça fasse cheap).
+  - Ambiance : le malaise vient du **surnaturel**, pas d'une lumière sombre. Hall clair.
+- Non commités volontairement (à lui de dire) : `3D/puce.blend` modifié. Les .psd ont été sortis de `images/`
+  le 21 novembre (`fermer.psd` → `3D/interface/`, `Cabine.psd` → `3D/hall/`).
 - `MISE-EN-LIGNE.md` : plan **validé** le 17 novembre (Cloudflare Pages confirmé, dépôt public,
   images allégées après le temps 1, testeurs = les 3 membres).
 
@@ -59,11 +73,10 @@ classique comme « mode classique ».
    Vieille Branche n'a encore aucune œuvre : une vidéo à ajouter, et des photos (question à part :
    comment présenter des photos dans le musée).
 4. Pupitre : texture de l'écran (capture de la fenêtre), porte gothique (après la balade photo).
-5. L'accueil : habiller `3D/salle-hall.blend` (tableaux pixel 16 px par bloc, cabine, enseigne,
-   t-shirts), rendre en **2880** de large, mesurer les zones. Côté site ensuite : la cabine
-   (zone `Accueil`) doit ouvrir une fenêtre « guichet » (contact, plan = choisir une salle,
-   présentation) et le portant (zone `Boutique`) la boutique t-shirts. Puis les salles des
-   membres et la salle d'œuvre.
+5. L'accueil : cabine et portant faits en photo. Côté site ensuite : hall en fond, cabine et
+   portant en calques par-dessus (qui bougent avec la salle ; vue calée sur la cabine au
+   téléphone), grain léger, clic cabine = fenêtre « guichet » (contact, plan = choisir une salle,
+   présentation), clic portant = boutique t-shirts. Puis les salles des membres et la salle d'œuvre.
 6. Alléger les images (c'est lui qui réexporte) et mettre en ligne : suivre `MISE-EN-LIGNE.md`.
 
 Questions ouvertes : esthétique de la fenêtre du pupitre, tri « Sélection », texte de présentation
