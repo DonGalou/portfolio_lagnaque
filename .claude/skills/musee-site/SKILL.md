@@ -55,6 +55,11 @@ description: Code et données du site La Gnaque — musée en point and click (m
   opaques des PNG) : `mesurer_zones.py` dans Blender les **écraserait** (et la salle Blender est
   en 2880 de large) ; recalculer d'après les PNG si un calque change. `Boutique` ouvre pour
   l'instant `TEXTE_BOUTIQUE` (« Bientôt »), `Accueil` ouvre le guichet, `Plan` ouvre le plan.
+- **Borne de la salle modèle** (22 novembre) : `RENDU_MODELE` = `salle-modele-sans-pupitre.png`
+  + `CALQUES_MODELE` (borne détourée `images/musee/hall/salle-modele-borne.png`, 2880 × 1080,
+  zone `Pupitre`, halo au survol), posée sur toute salle qui retombe sur le modèle. Zone
+  `Pupitre` de `zones-salle-modele.json` **écrite à la main** d'après le contour opaque du PNG
+  (même piège que le hall : `mesurer_zones.py` l'écraserait).
 - **Guichet** (21 novembre, `ouvrirGuichet`) : présentation, liste des salles + lien « Voir le
   plan du musée », contact `CONTACT_MAIL` (`contact@lagnaque.fr`, Cloudflare Email Routing →
   Gmail du collectif ; répondre « en tant que » contact@ pas encore fait, SPF si spam) +

@@ -18,7 +18,12 @@
 // ---------- Réglages ----------
 const DOSSIER_RENDUS = "../images/musee/salles/";
 const DOSSIER_ZONES = "../data/musee/";
-const RENDU_MODELE = "salle-modele.png";
+const RENDU_MODELE = "salle-modele-sans-pupitre.png";   // la salle sans pupitre : la borne est un calque
+// La borne (photo détourée, fichier de travail travail/photoshop/salle-modele-borne.psd),
+// en 2880 × 1080 comme la salle modèle : posée sur toutes les salles qui utilisent ce modèle.
+const CALQUES_MODELE = [
+  { fichier: "../images/musee/hall/salle-modele-borne.png", zone: "Pupitre" }
+];
 const ZONES_MODELE = "salle-modele";
 const TITRE_OEUVRE_ACCUEIL = "LA GNAQUE";      // l'image sur l'écran de l'accueil, s'il y en a un
 const TEXTE_PRESENTATION = `
@@ -727,8 +732,8 @@ async function aller() {
   }
 
   const renduPropre = await afficherRendu(l.scene);
-  // les calques ne vont qu'avec le rendu propre du lieu (pas sur la salle modèle)
-  await afficherCalques(renduPropre ? l.calques || [] : []);
+  // les calques du lieu vont avec son rendu propre ; sur la salle modèle, la borne
+  await afficherCalques(renduPropre ? l.calques || [] : CALQUES_MODELE);
   // zones de la scène si son rendu existe, sinon celles de la salle modèle
   const zones = await chargerZones(renduPropre ? [l.scene, ZONES_MODELE] : [ZONES_MODELE]);
   construireZones(zones, l.actions, l.principale);

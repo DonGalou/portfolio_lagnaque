@@ -24,6 +24,7 @@ classique comme « mode classique ».
 - **Ne génère aucune image** : c'est lui qui fait tous les visuels. Des scripts Blender qui
   préparent une scène (géométrie, caméra, matériaux) sont acceptés ; le rendu (F12), c'est lui.
 - Rejette ce qui « fait IA » et le rétro trop propre / pastiche. Aime le kitsch sincère des années 90.
+- **À chaque fin de discussion** : lui donner un bon titre « JJ/MM · sujet » (skill `carnet`).
 - Il surveille sa consommation : lui donner **de soi-même**, en une ligne et au bon moment, des
   conseils pour économiser des tokens (skill `carnet`). Pas à chaque message.
 
@@ -72,7 +73,11 @@ classique comme « mode classique ».
    au genré (« Réalisatrice, cadreuse… ») le 17 novembre. Rôles à faire confirmer par les membres.
    Vieille Branche n'a encore aucune œuvre : une vidéo à ajouter, et des photos (question à part :
    comment présenter des photos dans le musée).
-4. Pupitre : texture de l'écran (capture de la fenêtre), porte gothique (après la balade photo).
+4. Pupitre : **photo détourée** comme la cabine (22 novembre) = borne Internet d'aéroport, domaine
+   public, `travail/sources/pupitre/` (+ `credits.txt`). **Écran pixellisé gardé tel quel** (il
+   aime ce flou « censuré »). Pied coupé par le bas du cadre (pas
+   rallongé). Montage dans `travail/photoshop/salle-modele-borne.psd` : borne détourée + balance des
+   couleurs + groupe « Ombre borne » (fait par script). Reste : la poser sur le site en calque séparé. Porte gothique (après la balade photo).
 5. L'accueil : ~~hall, cabine, portant~~, ~~grain~~ (essayé, sans), ~~guichet~~, ~~plan du
    musée~~ (faits les 21-22 novembre). Reste : clic portant = vraie boutique t-shirts (pour
    l'instant un texte « Bientôt »), tableaux peints dans le fond (encore gris sur le site).

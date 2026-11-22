@@ -32,6 +32,10 @@ Documents pour l'utilisateur (à garder à jour aussi quand une façon de faire 
    `.claude/skills/<nom>/SKILL.md` avec un `description` qui dit **quand** le charger, et
    l'ajouter au tableau ci-dessus et à la liste de `CLAUDE.md`.
 5. Ne pas commiter le carnet sans qu'il le demande (comme le reste).
+6. **Titre de la discussion** (demandé le 22 novembre) : à chaque fin de discussion, renommer la
+   discussion en cours (`set_session_title` avec `self`) au format « JJ/MM · sujet » (ex.
+   « 22/11 · Rangement du dossier »), d'après ce qui a vraiment été fait, et la ranger dans le
+   groupe « La Gnaque » de la barre latérale si elle n'y est pas.
 
 ## Conseils de consommation (de soi-même, en une ligne, au bon moment, pas à chaque message)
 
