@@ -39,7 +39,7 @@ classique comme « mode classique ».
 
 - Branche **`essais/planche-style`**, 26 commits au-dessus de `main` (dernier le 22 novembre :
   borne posée sur la salle modèle). `main` = site en ligne, intact (tag `site-simple`).
-  Rien n'a jamais été poussé.
+  **Branche poussée sur GitHub le 22 novembre** (aperçu Cloudflare pour les testeurs, `main` intact).
 - **Plan du musée fini** (21-22 novembre) : plan d'évacuation absurde (aucune sortie, salles
   libres « ? », légende avec sortie de secours et point de rassemblement), dans sa propre
   fenêtre, salles cliquables, gommette « Vous êtes ici » qui clignote. Code : skill
