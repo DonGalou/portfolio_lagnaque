@@ -8,12 +8,12 @@ en POURCENTAGES. C'est ce dont le site a besoin pour poser la vidéo et les
 zones cliquables exactement au bon endroit, quelle que soit la taille de l'écran.
 
 COMMENT L'UTILISER
-  1. Ouvre ta salle (ex. 3D/salle-garl.blend) et enregistre-la
+  1. Ouvre ta salle (ex. travail/blender/salle-garl.blend) et enregistre-la
   2. Onglet "Scripting" > Ouvrir > ce fichier > ▶
   3. Le résultat est enregistré dans data/musee/ du site, sous le nom
      "zones-<nom du fichier>.json" (ex. salle-hall.blend -> zones-salle-hall.json).
      Le site le trouve tout seul : rien à copier.
-     (les fichiers .blend doivent être rangés dans le dossier 3D/ du site)
+     (les fichiers .blend doivent être rangés dans le dossier travail/blender/ du site)
 
 LES NOMS DE ZONES QUE LE SITE RECONNAÎT (nom de l'objet dans la collection) :
   Ecran        l'écran du mur (image de l'œuvre)
@@ -89,9 +89,9 @@ texte = bpy.data.texts.get(nom_fichier) or bpy.data.texts.new(nom_fichier)
 texte.clear()
 texte.write(texte_json)
 
-# et dans data/musee/ du site (le .blend est dans 3D/, le site est le dossier au-dessus)
-dossier_3d = os.path.dirname(bpy.data.filepath)
-dossier_zones = os.path.join(os.path.dirname(dossier_3d), "data", "musee")
+# et dans data/musee/ du site (le .blend est dans travail/blender/, le site est deux dossiers au-dessus)
+dossier_site = os.path.dirname(os.path.dirname(os.path.dirname(bpy.data.filepath)))
+dossier_zones = os.path.join(dossier_site, "data", "musee")
 os.makedirs(dossier_zones, exist_ok=True)
 chemin = os.path.join(dossier_zones, nom_fichier)
 with open(chemin, "w", encoding="utf-8") as f:

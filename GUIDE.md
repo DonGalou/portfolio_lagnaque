@@ -52,7 +52,7 @@ conservée (option *Transparence* cochée).
 
 | Étape | Fichier |
 |---|---|
-| La scène Blender | `3D/salle-garl.blend` |
+| La scène Blender | `travail/blender/salle-garl.blend` |
 | Le rendu | `images/musee/salles/salle-garl.png` |
 | Les zones cliquables | `data/musee/zones-salle-garl.json` (créé par le script) |
 
@@ -60,7 +60,7 @@ Noms des lieux : `salle-hall` (l'accueil), `salle-<nom du membre en minuscules, 
 des espaces>` (ex. `salle-vieille-branche`), `salle-oeuvre` (la salle des œuvres).
 
 **Étapes :**
-1. Ouvre `3D/salle-modele.blend`, puis **File > Save As** → `3D/salle-garl.blend`.
+1. Ouvre `travail/blender/salle-modele.blend`, puis **File > Save As** → `travail/blender/salle-garl.blend`.
 2. Aménage la salle (meubles, textures, objets). **Ne touche pas à la caméra.**
    ⚠️ Ne relance **jamais** `salle_modele.py` dans une salle déjà aménagée : il efface tout.
 3. **Les zones cliquables** : pour chaque objet cliquable, **Shift + A > Empty > Cube**, **F2** pour
@@ -76,7 +76,7 @@ des espaces>` (ex. `salle-vieille-branche`), `salle-oeuvre` (la salle des œuvre
 Tant qu'une salle n'a pas de rendu, le musée affiche la salle modèle à la place : rien ne casse.
 
 **L'accueil (`salle-hall`)** a son propre script, qui pose tout le mobilier d'un coup :
-1. Ouvre `3D/salle-modele.blend`, puis **File > Save As** → `3D/salle-hall.blend`.
+1. Ouvre `travail/blender/salle-modele.blend`, puis **File > Save As** → `travail/blender/salle-hall.blend`.
 2. Onglet **Scripting > Open** → `outils/blender/salle_hall.py` → **▶**, puis **Ctrl + S**.
    Il agrandit la pièce (6 × 6 m), pose la banque d'accueil (zone `Accueil`), le logo au fond,
    le panneau du plan (zone `Plan`), la stèle de présentation (zone `Presentation`), des
@@ -91,7 +91,7 @@ Tant qu'une salle n'a pas de rendu, le musée affiche la salle modèle à la pla
 
 ## 4. Faire un titre chromé
 
-1. Ouvre `3D/titre.blend`.
+1. Ouvre `travail/blender/titre.blend`.
 2. Clique sur le texte, **Tab**, tape le nouveau texte (en minuscules), **Tab**.
 3. Onglet **Scripting** → `outils/blender/titre_chrome.py` → **▶** (il recadre tout seul).
    Si le script était déjà ouvert : **Alt + R** pour le recharger d'abord.
@@ -113,7 +113,7 @@ Les réglages (couleurs, épaisseur, angle, ombre des côtés) sont en haut du s
 1. Prends l'image d'origine (photo perso, ou ambientCG : le fichier `_Color.jpg`).
 2. Photoshop : réduis à **256 × 256**, et si elle doit se répéter, *Filtre > Autre > Translation*
    (moitié de la taille, *Répartir sur les bords*) pour effacer les raccords.
-3. Enregistre en PNG dans `3D/textures/` (garde le `.psd` à côté si tu as des calques).
+3. Enregistre en PNG dans `travail/blender/textures/` (et le `.psd`, si tu as des calques, dans `travail/photoshop/`).
 4. Blender, onglet **Shading** : clique sur l'objet, choisis le matériau (menu **Slot**),
    **Open** dans le nœud « TA TEXTURE ICI », et relie **Color** à **Base Color** si ce n'est pas fait.
 5. **Ctrl + S**.
@@ -143,7 +143,7 @@ Dans `/admin` : *Membres > ajouter*. Remplis :
 Le nouveau membre apparaît **tout seul** : carte sur l'accueil du site classique, sa page,
 sa salle dans le musée (numérotée dans l'ordre de la liste), et dans le choix « Membre »
 de l'équipe des œuvres. Ensuite, quand tu veux :
-- sa salle en 3D : `3D/salle-<son nom>.blend` (voir 3) ;
+- sa salle en 3D : `travail/blender/salle-<son nom>.blend` (voir 3) ;
 - son titre chromé : `titre-travaux-<son nom>.png` (voir 4).
 
 ⚠️ Comme pour les œuvres : la rubrique Membres n'existe que sur la branche d'essai tant qu'elle

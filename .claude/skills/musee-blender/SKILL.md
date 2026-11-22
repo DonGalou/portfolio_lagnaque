@@ -22,14 +22,14 @@ l'icône caméra.
   d'ampoule visible). Sol damier de marbre (Tiles074), murs ocre « liminal » (Rock054).
   Textures en interpolation **Closest** (pixels nets, esprit PS1).
 - **Pupitre** = lutrin d'église en bois + écran ; porte gothique à faire avec de **vraies photos**
-  (poignées, serrures, sculptures : il doit aller les prendre, liste dans `3D/photos/liste-photos.txt`).
+  (poignées, serrures, sculptures : il doit aller les prendre, liste dans `travail/sources/photos/liste-photos.txt`).
   Les sculptures se peignent dans la texture « Porte », pas en géométrie.
-- **Titres chromés** (titres de la fenêtre du pupitre) : `3D/titre.blend` + `outils/blender/titre_chrome.py`,
+- **Titres chromés** (titres de la fenêtre du pupitre) : `travail/blender/titre.blend` + `outils/blender/titre_chrome.py`,
   police **Snasm Lt It**, minuscules, perspective légère, côtés assombris. 1400 × 160, PNG transparent.
 
 ## Une salle = un nom partout
 
-`3D/salle-x.blend` → `images/musee/salles/salle-x.png` → `data/musee/zones-salle-x.json`.
+`travail/blender/salle-x.blend` → `images/musee/salles/salle-x.png` → `data/musee/zones-salle-x.json`.
 Scènes : `salle-hall` (accueil), `salle-<slug du membre>` (ex. `salle-vieille-branche`),
 `salle-oeuvre`. Rendu ou zones absents → le site utilise la salle modèle (`salle-modele`).
 
@@ -38,9 +38,9 @@ Scènes : `salle-hall` (accueil), `salle-<slug du membre>` (ex. `salle-vieille-b
 - `salle_modele.py` construit la salle modèle (réglages en tête : VUE, AMBIANCE, TUILE_SOL /
   TUILE_MURS, pupitre…). **Il efface tous les objets de la scène** : ne jamais le relancer dans
   une salle aménagée à la main.
-- `salle_hall.py` (réécrit le 17 novembre d'après `essais/croquis-hall.png` et
-  `essais/inspi-hall.webp`, la 1re version « banque d'accueil » a été rejetée) transforme
-  `3D/salle-hall.blend` en accueil **immense et vide, ambiance pesante** : 40 × 22 × 8 m, caméra
+- `salle_hall.py` (réécrit le 17 novembre d'après `travail/sources/inspi/croquis-hall.png` et
+  `travail/sources/inspi/inspi-hall.webp`, la 1re version « banque d'accueil » a été rejetée) transforme
+  `travail/blender/salle-hall.blend` en accueil **immense et vide, ambiance pesante** : 40 × 22 × 8 m, caméra
   inchangée ; 3 grands tableaux abstraits « pixel » au fond (taille en blocs de 1,2 m, conseil
   16 px par bloc, matériaux `Tableau N`) ; à droite au premier plan une **cabine-guichet vide**
   (fenêtre, tablette, pile de plans, téléphone, tabouret vide, enseigne avec logo) = zone
@@ -51,8 +51,8 @@ Scènes : `salle-hall` (accueil), `salle-<slug du membre>` (ex. `salle-vieille-b
   Boutique ≈ 18-38 %. Côté site, `Boutique` n'a pas encore d'action et `Accueil` ouvre encore
   « Choisir une salle ».
 - `mesurer_zones.py` mesure les objets de la collection « Zones cliquables » et écrit
-  `data/musee/zones-<nom du .blend>.json` (le .blend doit être dans `3D/`). Ne modifie pas la scène.
-- `titre_chrome.py` recadre et habille le titre de `3D/titre.blend`.
+  `data/musee/zones-<nom du .blend>.json` (le .blend doit être dans `travail/blender/`). Ne modifie pas la scène.
+- `titre_chrome.py` recadre et habille le titre de `travail/blender/titre.blend`.
 
 ## Zones cliquables
 
@@ -67,7 +67,7 @@ l'échelle), parenté au meuble pour qu'il le suive.
 "/c/Program Files (x86)/Steam/steamapps/common/Blender/blender.exe" --background <fichier> --python <script>
 ```
 Toujours sur une **copie** du .blend dans le dossier temporaire (scratchpad), en recréant
-`3D/`, `images/` à côté si le script les cherche. Plusieurs `--python` s'enchaînent (ex. script
+`travail/blender/`, `images/` à côté si le script les cherche. Plusieurs `--python` s'enchaînent (ex. script
 puis `bpy.ops.wm.save_mainfile()` puis `mesurer_zones.py`). Pour contrôler un cadrage sans image :
 `world_to_camera_view` sur les `bound_box` (attention : la boîte d'une courbe peut être fausse,
 convertir en maillage). Pas de Python installé sur la machine en dehors de Blender.
@@ -92,12 +92,12 @@ convertir en maillage). Pas de Python installé sur la machine en dehors de Blen
   SVG échoue ; `app.open(svg)` puis `duplicate(doc)` marche. `long` est un mot réservé en
   ExtendScript. Déplacer un calque masqué le rend visible. Wikimedia Commons répond vite
   « 429 » aux téléchargements en série : il télécharge lui-même les pictos.
-- `3D/plan/plan.psd` (1600 × 1400, plan de travail « Plan de travail 1 ») : salles = 9 calques de
+- `travail/photoshop/plan.psd` (1600 × 1400, plan de travail « Plan de travail 1 ») : salles = 9 calques de
   forme crème (teinte choisie par lui, à garder séparés), calques « Murs » (ext. 20 px, cloisons
   12 px, portes 90 px, **aucune sortie** : voulu), « Portes » (arcs), « Fleches » (boucle à
   travers un mur, **masqué** : il préfère sans), groupe « Bandeau » (titre, sous-titre, légende
   E001 / F001 / F005 / E007, « Vous êtes ici » masqué). Noms en Arial gras 44 px, salles libres
-  « ? ». Pictos et crédits (domaine public) : `3D/plan/pictos/`.
+  « ? ». Pictos et crédits (domaine public) : `travail/sources/plan/pictos/`.
 
 ## Images (repères, détails dans `GUIDE.md` section 2)
 

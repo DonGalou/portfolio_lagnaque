@@ -19,24 +19,24 @@
 | `images/musee/salles/` | les rendus Blender des salles (`salle-modele.png`, `salle-hall.png`…) |
 | `images/musee/ciel/` | les calques du ciel (`ciel-fond.png`, `ciel-etoiles.png`…) |
 | `images/musee/interface/` | les visuels de la fenêtre du pupitre (titres, tuile, icônes) |
-| `images/musee/plan/` | le plan du musée affiché par le site (`plan.png`, export de `3D/plan/plan.psd`) |
+| `images/musee/plan/` | le plan du musée affiché par le site (`plan.png`, export de `travail/photoshop/plan.psd`) |
 | `data/musee/` | les zones cliquables de chaque salle (`zones-<salle>.json`, créés par Blender) |
 
 **Règle des noms :** une salle = un même nom partout.
-`3D/salle-hall.blend` → `images/musee/salles/salle-hall.png` → `data/musee/zones-salle-hall.json`
+`travail/blender/salle-hall.blend` → `images/musee/salles/salle-hall.png` → `data/musee/zones-salle-hall.json`
 
 ## Les fichiers de travail (pas publiés sur le site)
 
 | Dossier | Contenu |
 |---|---|
-| `3D/` | les scènes Blender (`.blend`) |
-| `3D/textures/` | les textures des salles (`.png`) et leurs fichiers Photoshop (`.psd`) |
-| `3D/textures/sources/` | les images d'origine (ambientCG) ; `telechargements/` = archives complètes, hors Git |
-| `3D/ciel/` | le fichier Photoshop du ciel |
-| `3D/interface/` | les fichiers de travail des visuels de la fenêtre (`.psd`, grande étoile avant réduction) |
-| `3D/photos/` | tes photos de balade et la liste à photographier |
-| `3D/hall/` | le montage FMV du hall : photos de la cabine et du portant, `.psd`, crédits des images libres (`credits.txt`) |
-| `3D/plan/` | le plan du musée (plan d'évacuation) : `plan.psd` et les pictos ISO 7010 avec leurs crédits (`pictos/`) |
+| `travail/blender/` | les scènes Blender (`.blend`) : salles, titre, puce |
+| `travail/blender/textures/` | les textures des salles (`.png`), **toujours à côté des `.blend`** (sinon Blender ne les trouve plus) |
+| `travail/blender/textures/sources/` | les images d'origine (ambientCG) ; `telechargements/` = archives complètes, hors Git |
+| `travail/photoshop/` | tous les fichiers Photoshop (`.psd`) : ciel, hall, cabine, plan, fermer, petite case, bois, murs ; et `puce-grande.png` (grande étoile avant réduction) |
+| `travail/sources/hall/` | photos d'origine du hall (cabine, portant, hall vide) et leurs crédits (`credits.txt`) |
+| `travail/sources/plan/pictos/` | les pictos ISO 7010 du plan et leurs crédits |
+| `travail/sources/inspi/` | croquis et images d'inspiration (hall, fenêtre) |
+| `travail/sources/photos/` | tes photos de balade et la liste à photographier |
 | `outils/blender/` | les scripts Blender (`salle_modele.py`, `salle_hall.py`, `mesurer_zones.py`, `titre_chrome.py`, `puce_etoile.py`) |
 | `outils/serveur-local.js` | pour voir le site sur ton ordinateur : `node outils/serveur-local.js` |
 | `essais/` | les anciennes pages d'essai (planche de style, squelette) |

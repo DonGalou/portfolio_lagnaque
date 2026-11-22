@@ -26,7 +26,7 @@ description: Git, branches et mise en ligne du site La Gnaque — commits, fusio
   crée un aperçu public** (ex. `essais-planche-style.portfolio-lagnaque.pages.dev`) ;
   le dépôt peut passer en privé gratuitement.
 - Décision du 17 novembre : le dépôt **reste public**, fichiers de travail compris (carnet,
-  skills, `3D/`). Ne jamais y écrire de mot de passe, clé, e-mail ou téléphone.
+  skills, `travail/`). Ne jamais y écrire de mot de passe, clé, e-mail ou téléphone.
 - `gh` (GitHub CLI) n'est pas installé.
 
 ## Attention `/admin`

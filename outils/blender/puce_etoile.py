@@ -3,7 +3,7 @@ PUCE ÉTOILE CHROMÉE — La Gnaque
 ===============================
 
 Fabrique une étoile à 5 branches en relief, lui donne LE MÊME chrome que tes titres
-(matériau "Chrome titre" et environnement repris tels quels dans 3D/titre.blend)
+(matériau "Chrome titre" et environnement repris tels quels dans travail/blender/titre.blend)
 et prépare le rendu : 256 x 256, fond transparent, couleurs "Standard".
 Tu la réduis ensuite à 48 x 48 dans Photoshop (affichée en 24 x 24 sur le site).
 
@@ -11,10 +11,10 @@ Le script n'efface que l'étoile et la caméra qu'il a lui-même créées.
 
 COMMENT L'UTILISER
   1. Dans Blender : File > New > General, supprime le cube (X), puis
-     File > Save As > 3D/puce.blend (dans le même dossier que titre.blend)
+     File > Save As > travail/blender/puce.blend (dans le même dossier que titre.blend)
   2. Onglet "Scripting" > Open > ce fichier > ▶ (Run Script)
   3. Regarde à travers la caméra (icône caméra), puis F12
-  4. Image > Save As > 3D/interface/puce-grande.png
+  4. Image > Save As > travail/photoshop/puce-grande.png
      (la grande version ; la petite puce.png se fait dans Photoshop)
 
 Pour changer la forme ou l'angle : modifie les RÉGLAGES ci-dessous et relance (▶).
@@ -50,13 +50,13 @@ MARQUE = "puce_etoile"   # pour reconnaître (et ne remplacer que) ce que ce scr
 scene = bpy.context.scene
 
 if not bpy.data.filepath:
-    raise SystemExit("Enregistre d'abord ce fichier sous 3D/puce.blend (File > Save As).")
+    raise SystemExit("Enregistre d'abord ce fichier sous travail/blender/puce.blend (File > Save As).")
 if os.path.basename(bpy.data.filepath).lower() != "puce.blend":
-    raise SystemExit("Ce script se lance dans 3D/puce.blend seulement (pas dans un titre ni une salle).")
+    raise SystemExit("Ce script se lance dans travail/blender/puce.blend seulement (pas dans un titre ni une salle).")
 
 chemin_titre = os.path.join(os.path.dirname(bpy.data.filepath), "titre.blend")
 if not os.path.exists(chemin_titre):
-    raise SystemExit("titre.blend introuvable : puce.blend doit être dans le dossier 3D/.")
+    raise SystemExit("titre.blend introuvable : puce.blend doit être dans le dossier travail/blender/.")
 
 # --- 0. on retire l'étoile et la caméra d'un lancement précédent ----
 for o in [o for o in scene.objects if o.get("la_gnaque") == MARQUE]:

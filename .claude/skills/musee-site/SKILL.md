@@ -17,7 +17,7 @@ description: Code et données du site La Gnaque — musée en point and click (m
 - Une œuvre à plusieurs membres apparaît chez chacun ; une seule salle d'œuvre ; Retour se
   souvient d'où l'on vient ; noms de l'équipe cliquables sur le cartel.
 - Le site classique reste disponible comme « mode classique » (lien dans la barre du musée).
-- **Fenêtre du pupitre** inspirée d'une page perso « gallery » (capture : `essais/inspi-fenetre.jpg`) :
+- **Fenêtre du pupitre** inspirée d'une page perso « gallery » (capture : `travail/sources/inspi/inspi-fenetre.jpg`) :
   fond noir, colonne et bandeau du haut en pavés violet-gris biseautés (tuile), puces = smiley
   jaune-vert dans un petit bouton gris biseauté, liens vert fluo gras italique avec un « écho »
   sombre décalé derrière, vignettes à fin cadre bleu en grille de 3, titres chromés en image.
@@ -61,7 +61,7 @@ description: Code et données du site La Gnaque — musée en point and click (m
   `CONTACT_INSTAGRAM` + liens des membres. Titre `titre-guichet.png` s'il existe.
 - **Plan du musée** (21-22 novembre, `ouvrirPlan`, fini) : fenêtre à part (menu « Plan du
   musée », zone `Plan` du hall, lien du guichet). Image `images/musee/plan/plan.png` =
-  export de `3D/plan/plan.psd` (détail Photoshop : skill `musee-blender`), 1600 × 1400.
+  export de `travail/photoshop/plan.psd` (détail Photoshop : skill `musee-blender`), 1600 × 1400.
   Salles cliquables = rectangles `PLAN_GRILLE` (bords de la grille 3 × 3 en px) +
   `PLAN_SALLES` (`slug: [colonne, rangée]`) en haut de `musee.js` ; **pas de `plan-zones.png`**
   (abandonné avec son accord : grille régulière). Survol = salle colorée `#ffc830` en

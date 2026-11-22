@@ -31,7 +31,7 @@ const TEXTE_PRESENTATION = `
 // Attention : ce qui est écrit ici sera visible par tout le monde (site et GitHub).
 const CONTACT_MAIL = "contact@lagnaque.fr";   // redirigé par Cloudflare Email Routing
 const CONTACT_INSTAGRAM = "https://www.instagram.com/la_gnaque/";   // ex. "https://www.instagram.com/lagnaque/"
-// Le plan du musée (plan d'évacuation, fichier de travail 3D/plan/plan.psd, toile 1600 × 1400).
+// Le plan du musée (plan d'évacuation, fichier de travail travail/photoshop/plan.psd, toile 1600 × 1400).
 // Les salles sont une grille de 3 colonnes × 3 rangées : chaque salle = [colonne, rangée],
 // en partant de 0 en haut à gauche. Une salle listée ici est cliquable sur le plan, et la
 // gommette « Vous êtes ici » s'y pose (sous le nom). Nouveau membre : ajouter son slug
@@ -48,7 +48,7 @@ const TEXTE_BOUTIQUE = `
   <p>Bientôt ici : les t-shirts du collectif.</p>`;
 
 // Les calques de l'accueil : des photos détourées, en 1920 × 1080 comme le rendu,
-// chacune déjà à sa place (fichiers de travail dans 3D/hall/).
+// chacune déjà à sa place (fichiers de travail dans travail/photoshop/hall.psd et travail/sources/hall/).
 // zone = la zone cliquable qui va avec : au survol de la zone, le calque brille.
 const DOSSIER_HALL = "../images/musee/hall/";
 const CALQUES_HALL = [

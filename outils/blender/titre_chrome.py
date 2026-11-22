@@ -13,7 +13,7 @@ Donne au texte de ta scène un chrome façon page perso des années 90
 Le script ne touche pas à ta police ni à ton texte.
 
 COMMENT L'UTILISER
-  1. Ouvre 3D/titre.blend (ton texte doit déjà exister)
+  1. Ouvre travail/blender/titre.blend (ton texte doit déjà exister)
   2. Onglet "Scripting" > Ouvrir > ce fichier > ▶
   3. Regarde à travers la caméra, puis F12
   4. Image > Save As > images/musee/interface/titre-salles.png

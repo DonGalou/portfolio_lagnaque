@@ -54,7 +54,7 @@ Sur GitHub : ton dépôt > **Settings** > **Pages**. Trois cas :
 
 Le détail, pour mémoire :
 Tout ce qui est dans le dépôt est **publié** (et lisible sur GitHub si le dépôt est public) :
-- `3D/` (fichiers `.blend`, `.psd`, textures : ~5 Mo), `outils/`, `essais/` ;
+- `travail/` (fichiers `.blend`, `.psd`, textures, sources : ~5 Mo), `outils/`, `essais/` ;
 - `CLAUDE.md`, `GUIDE.md`, `ORGANISATION.md`, ce fichier, et les skills (`.claude/skills/`).
   Ils décrivent ta façon de travailler (débutant en web, clavier, consommation de tokens…).
   Rien de secret, mais c'est personnel.

@@ -35,8 +35,8 @@ SANS DANGER POUR TON TRAVAIL
     panneau Object Properties > Custom Properties, supprime "la_gnaque".
 
 COMMENT L'UTILISER
-  1. Ouvre 3D/salle-hall.blend (ou, la première fois : ouvre
-     3D/salle-modele.blend, File > Save As > 3D/salle-hall.blend)
+  1. Ouvre travail/blender/salle-hall.blend (ou, la première fois : ouvre
+     travail/blender/salle-modele.blend, File > Save As > travail/blender/salle-hall.blend)
   2. Onglet "Scripting" > Open > ce fichier > ▶ (Run Script)
      (si le script était déjà ouvert dans Blender : Alt + R pour le recharger)
   3. Ctrl + S
@@ -78,7 +78,7 @@ TABLEAUX = [
 # --- la cabine-guichet (premier plan, à droite) ---
 # Position comptée depuis la caméra : (à droite de X m, devant de Y m)
 # Look « FMV » (18 novembre) : la cabine en 3D est remplacée par une PHOTO
-# (3D/hall/, caisse de l'Aladdin Theater, crédits dans 3D/hall/credits.txt)
+# (travail/sources/hall/, caisse de l'Aladdin Theater, crédits dans travail/sources/hall/credits.txt)
 # collée dans Photoshop sur le rendu, puis animée (DP Animation Maker, After
 # Effects). La cabine 3D reste dans le script : AVEC_CABINE = True pour y revenir.
 AVEC_CABINE = False
@@ -129,7 +129,7 @@ scene = bpy.context.scene
 nom_fichier = bpy.path.display_name_from_filepath(bpy.data.filepath) if bpy.data.filepath else ""
 
 if not bpy.data.filepath:
-    raise SystemExit("Enregistre d'abord ce fichier sous 3D/salle-hall.blend "
+    raise SystemExit("Enregistre d'abord ce fichier sous travail/blender/salle-hall.blend "
                      "(File > Save As), à partir de salle-modele.blend.")
 if nom_fichier == "salle-modele":
     raise SystemExit("Ceci est la salle modèle : File > Save As > salle-hall.blend d'abord, "
@@ -139,7 +139,7 @@ salle = bpy.data.objects.get("Salle")
 camera = scene.camera
 if salle is None or salle.type != "MESH" or camera is None:
     raise SystemExit("Il manque l'objet 'Salle' ou la caméra : pars d'une copie de "
-                     "3D/salle-modele.blend.")
+                     "travail/blender/salle-modele.blend.")
 
 
 def nouvelle_collection(nom):
@@ -281,7 +281,7 @@ def materiau_logo():
     tex.label = "LOGO"
     tex.interpolation = "Linear"
 
-    site = os.path.dirname(os.path.dirname(bpy.data.filepath))   # 3D/ → dossier du site
+    site = os.path.dirname(os.path.dirname(os.path.dirname(bpy.data.filepath)))   # travail/blender/ → dossier du site
     chemin = os.path.join(site, *LOGO_FICHIER.split("/"))
     if tex.image is None and os.path.exists(chemin):
         tex.image = bpy.data.images.load(chemin, check_existing=True)

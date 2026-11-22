@@ -36,8 +36,8 @@ classique comme « mode classique ».
 
 ## Où on en est
 
-- Branche **`essais/planche-style`**, 22 commits au-dessus de `main` (dernier le 22 novembre :
-  salles du plan cliquables). `main` = site en ligne, intact (tag `site-simple`).
+- Branche **`essais/planche-style`**, 23 commits au-dessus de `main` (dernier le 22 novembre :
+  rangement du dossier par type). `main` = site en ligne, intact (tag `site-simple`).
   Rien n'a jamais été poussé.
 - **Plan du musée fini** (21-22 novembre) : plan d'évacuation absurde (aucune sortie, salles
   libres « ? », légende avec sortie de secours et point de rassemblement), dans sa propre
@@ -45,7 +45,7 @@ classique comme « mode classique ».
   `musee-site` ; fichier Photoshop et pilotage de Photoshop par script : skill `musee-blender`.
 - **Hall « FMV »** : la salle Blender reste, mais la cabine et le portant 3D sont **désactivés**
   dans `salle_hall.py` ; ce sont des **photos détourées** avec leur ombre (copie du calque passée
-  en noir et couchée au sol), en calques séparés posés par le site. Crédits : `3D/hall/credits.txt`
+  en noir et couchée au sol), en calques séparés posés par le site. Crédits : `travail/sources/hall/credits.txt`
   (cabine = Aladdin Theater, CC BY-SA 3.0, Ebyabe, **à citer dans les mentions** ; portant =
   friperie de Baliuag, Commons, CC0). Astuce Commons : chercher par **catégories**.
 - **Hall posé sur le site (21 novembre, commité)** : recadré en **1920 × 1080** (son
@@ -56,6 +56,9 @@ classique comme « mode classique ».
 - **Grain animé** (21 novembre) : codé (`GRAIN_*` en haut de `musee.js`, essai `?grain=0.1`),
   essayé à 0.12 puis 0.05, **il préfère sans** → `GRAIN_FORCE = 0`. Ne pas le reproposer.
   Ambiance : le malaise vient du **surnaturel**, hall clair. Plus aucun `.psd` dans `images/`.
+- **Dossier rangé par type** (22 novembre) : `3D/` est devenu `travail/` → `blender/` (`.blend` +
+  `textures/`), `photoshop/` (tous les `.psd`), `sources/` (photos d'origine, pictos, inspi, crédits).
+  Discussions Claude renommées « JJ/MM · sujet », dans le groupe « La Gnaque » de la barre latérale.
 - `MISE-EN-LIGNE.md` : plan **validé** le 17 novembre (Cloudflare Pages confirmé, dépôt public,
   images allégées après le temps 1, testeurs = les 3 membres).
 
