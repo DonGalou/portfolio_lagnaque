@@ -37,8 +37,8 @@ classique comme « mode classique ».
 
 ## Où on en est
 
-- Branche **`essais/planche-style`**, 23 commits au-dessus de `main` (dernier le 22 novembre :
-  rangement du dossier par type). `main` = site en ligne, intact (tag `site-simple`).
+- Branche **`essais/planche-style`**, 26 commits au-dessus de `main` (dernier le 22 novembre :
+  borne posée sur la salle modèle). `main` = site en ligne, intact (tag `site-simple`).
   Rien n'a jamais été poussé.
 - **Plan du musée fini** (21-22 novembre) : plan d'évacuation absurde (aucune sortie, salles
   libres « ? », légende avec sortie de secours et point de rassemblement), dans sa propre
@@ -77,7 +77,7 @@ classique comme « mode classique ».
    public, `travail/sources/pupitre/` (+ `credits.txt`). **Écran pixellisé gardé tel quel** (il
    aime ce flou « censuré »). Pied coupé par le bas du cadre (pas
    rallongé). Montage dans `travail/photoshop/salle-modele-borne.psd` : borne détourée + balance des
-   couleurs + groupe « Ombre borne » (fait par script). Reste : la poser sur le site en calque séparé. Porte gothique (après la balade photo).
+   couleurs + groupe « Ombre borne » (fait par script). **Posée sur le site le 22 novembre** (calque `CALQUES_MODELE`, halo, zone à la main ; skill `musee-site`). Porte gothique (après la balade photo).
 5. L'accueil : ~~hall, cabine, portant~~, ~~grain~~ (essayé, sans), ~~guichet~~, ~~plan du
    musée~~ (faits les 21-22 novembre). Reste : clic portant = vraie boutique t-shirts (pour
    l'instant un texte « Bientôt »), tableaux peints dans le fond (encore gris sur le site).
