@@ -407,6 +407,56 @@
           ]
         }
       ]
+    },
+    {
+      "titre": "Festival 2030",
+      "type": "video",
+      "disciplines": [
+        "Film"
+      ],
+      "duree": "2:48",
+      "date": "2025",
+      "dateTri": "2025-12-19",
+      "description": "Courte description du projet.",
+      "image": "images/projets/projet15.png",
+      "video": "https://www.youtube.com/embed/ZFJgiz7sLg8",
+      "equipe": [
+        {
+          "membre": "membre3",
+          "role": "Réalisateur, cadreur, monteur, étalonneur",
+          "roles": [
+            "Réalisation",
+            "Cadrage",
+            "Montage",
+            "Étalonnage"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Grunt Festival",
+      "type": "video",
+      "disciplines": [
+        "Film"
+      ],
+      "duree": "2:11",
+      "date": "2025",
+      "dateTri": "2025-11-28",
+      "description": "Courte description du projet.",
+      "image": "images/projets/projet16.png",
+      "video": "https://www.youtube.com/embed/tDdEyuI2suc",
+      "equipe": [
+        {
+          "membre": "membre3",
+          "role": "Réalisateur, cadreur, monteur, étalonneur",
+          "roles": [
+            "Réalisation",
+            "Cadrage",
+            "Montage",
+            "Étalonnage"
+          ]
+        }
+      ]
     }
   ]
 }
