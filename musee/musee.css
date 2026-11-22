@@ -212,6 +212,10 @@ body {
 .fenetre-plan ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: center; }
 .plan { position: relative; container-type: inline-size; margin: 0 0 18px; }
 .plan img { display: block; width: 100%; height: auto; }
+/* les salles cliquables, posées sur le plan : au survol, la salle se colore en jaune-orangé.
+   « multiply » teinte seulement le fond crème : murs, portes et nom restent noirs. */
+.plan-salle { position: absolute; mix-blend-mode: multiply; outline: none; }
+.plan-salle:hover, .plan-salle:focus-visible { background: #ffc830; }
 .gommette {
   position: absolute;
   transform: translate(-50%, -50%);

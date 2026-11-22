@@ -91,7 +91,9 @@ classique comme « mode classique ».
    Image : `images/musee/plan/plan.png` (export brouillon du PSD, à réexporter).
    Flèches vertes (calque « Fleches », 22 nov.) : **boucle** Accueil → Niemar → Garl → à travers
    le mur → salle « ? » → Accueil, puis **masqué** (il préfère sans : absurde plus discret).
-   Reste : `plan-zones.png`.
+   **Salles cliquables (22 nov.)** : pas de `plan-zones.png` (abandonné, son accord) → rectangles
+   `PLAN_GRILLE` + `PLAN_SALLES` ([colonne, rangée]) dans `musee.js`, survol jaune-orangé ;
+   nouveau membre = son slug sur une case « ? » + son nom dans plan.psd. Plan terminé.
    Clic portant = vraie boutique t-shirts (pour
    l'instant un texte « Bientôt »), tableaux peints dans le fond (encore gris sur le site).
    Puis les salles des membres et la salle d'œuvre.

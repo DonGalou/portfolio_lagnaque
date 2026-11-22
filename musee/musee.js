@@ -32,14 +32,17 @@ const TEXTE_PRESENTATION = `
 const CONTACT_MAIL = "contact@lagnaque.fr";   // redirigé par Cloudflare Email Routing
 const CONTACT_INSTAGRAM = "https://www.instagram.com/la_gnaque/";   // ex. "https://www.instagram.com/lagnaque/"
 // Le plan du musée (plan d'évacuation, fichier de travail 3D/plan/plan.psd, toile 1600 × 1400).
-// La gommette « Vous êtes ici » se pose sur la salle où l'on est : position en %
-// de la largeur et de la hauteur du plan, juste sous le nom de la salle.
+// Les salles sont une grille de 3 colonnes × 3 rangées : chaque salle = [colonne, rangée],
+// en partant de 0 en haut à gauche. Une salle listée ici est cliquable sur le plan, et la
+// gommette « Vous êtes ici » s'y pose (sous le nom). Nouveau membre : ajouter son slug
+// sur une case « ? » (et écrire son nom sur le plan dans plan.psd).
 const PLAN_IMAGE = "../images/musee/plan/plan.png";
+const PLAN_GRILLE = { colonnes: [0, 533, 1067, 1600], rangees: [0, 400, 800, 1200], hauteur: 1400 };
 const PLAN_SALLES = {
-  "accueil":         [50,    50],
-  "garl":            [16.67, 20.7],
-  "niemar":          [50,    20.7],
-  "vieille-branche": [83.33, 20.7]
+  "accueil":         [1, 1],
+  "garl":            [0, 0],
+  "niemar":          [1, 0],
+  "vieille-branche": [2, 0]
 };
 const TEXTE_BOUTIQUE = `
   <p>Bientôt ici : les t-shirts du collectif.</p>`;
@@ -576,9 +579,26 @@ function ouvrirGuichet() {
 function ouvrirPlan() {
   const sm = decodeURIComponent(location.hash.slice(1)).split("/").filter(Boolean)[0];
   const ici = membresParSlug[sm] ? sm : "accueil";
-  const position = PLAN_SALLES[ici];
-  const gommette = position
-    ? `<span class="gommette" style="left:${position[0]}%; top:${position[1]}%">Vous êtes ici</span>`
+  // le rectangle d'une salle, en % du plan
+  const { colonnes: c, rangees: r, hauteur } = PLAN_GRILLE;
+  const pc = (x, total) => (x / total * 100).toFixed(2) + "%";
+  const cadre = ([col, rang]) =>
+    `left:${pc(c[col], 1600)}; top:${pc(r[rang], hauteur)};` +
+    `width:${pc(c[col + 1] - c[col], 1600)}; height:${pc(r[rang + 1] - r[rang], hauteur)}`;
+
+  const zones = Object.entries(PLAN_SALLES).map(([s, caseSalle]) => {
+    const m = membresParSlug[s];
+    if (s !== "accueil" && !m) return "";
+    const nom = m ? `Salle ${nn(m.numero)} — ${m.nom}` : "L'accueil";
+    return `<a class="plan-salle" href="#${m ? s : ""}" style="${cadre(caseSalle)}"
+               title="${echapper(nom)}" aria-label="${echapper(nom)}"${s === ici ? " data-ici" : ""}></a>`;
+  }).join("");
+
+  // la gommette : au milieu de la salle, aux trois quarts de sa hauteur (sous le nom)
+  const caseIci = PLAN_SALLES[ici];
+  const gommette = caseIci
+    ? `<span class="gommette" style="left:${pc((c[caseIci[0]] + c[caseIci[0] + 1]) / 2, 1600)};
+         top:${pc(r[caseIci[1]] + 0.73 * (r[caseIci[1] + 1] - r[caseIci[1]]), hauteur)}">Vous êtes ici</span>`
     : "";
   const salles = Object.values(membresParSlug).map(m =>
     `<li><a href="#${m.slug}">Salle ${nn(m.numero)} — ${echapper(m.nom)}</a></li>`).join("");
@@ -589,9 +609,13 @@ function ouvrirPlan() {
   $("grille-liste").innerHTML = `
     <div class="plan">
       <img src="${PLAN_IMAGE}" alt="Plan du musée">
+      ${zones}
       ${gommette}
     </div>
     <ul>${ici === "accueil" ? "" : `<li><a href="#">L'accueil</a></li>`}${salles}</ul>`;
+  // cliquer sur la salle où l'on est déjà : on ferme juste le plan
+  const dejaIci = $("grille-liste").querySelector(".plan-salle[data-ici]");
+  if (dejaIci) dejaIci.onclick = e => { e.preventDefault(); toutFermer(); };
   ouvrir("fenetre-liste");
 }
 
