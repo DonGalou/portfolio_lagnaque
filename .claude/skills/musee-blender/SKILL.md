@@ -80,6 +80,25 @@ convertir en maillage). Pas de Python installé sur la machine en dehors de Blen
 - `mat.use_nodes` n'est nécessaire qu'avant Blender 5.
 - Photoshop FR : le mode « Écran » s'appelle **Superposition**.
 
+## Piloter Photoshop par script (22 novembre, pour le plan)
+
+- Il accepte que Claude prépare la géométrie dans Photoshop (murs, portes, textes, pictos), comme
+  les scripts Blender ; les choix de couleurs restent à lui. Toujours sauvegarder le `.psd` avant.
+- Méthode : un `.jsx` dans le scratchpad, lancé depuis PowerShell par
+  `(New-Object -ComObject Photoshop.Application).DoJavaScriptFile("…jsx")` (Photoshop 27.4).
+  Aperçu sans Photoshop : `ffmpeg -i plan.psd apercu.png` (lit l'image composite enregistrée).
+- Pièges : un **plan de travail** (artboard) ne se redimensionne pas par script (`resizeCanvas`
+  et `editArtboardEvent` sans effet) → lui faire changer H/L dans Propriétés. `placeEvent` sur un
+  SVG échoue ; `app.open(svg)` puis `duplicate(doc)` marche. `long` est un mot réservé en
+  ExtendScript. Déplacer un calque masqué le rend visible. Wikimedia Commons répond vite
+  « 429 » aux téléchargements en série : il télécharge lui-même les pictos.
+- `3D/plan/plan.psd` (1600 × 1400, plan de travail « Plan de travail 1 ») : salles = 9 calques de
+  forme crème (teinte choisie par lui, à garder séparés), calques « Murs » (ext. 20 px, cloisons
+  12 px, portes 90 px, **aucune sortie** : voulu), « Portes » (arcs), « Fleches » (boucle à
+  travers un mur, **masqué** : il préfère sans), groupe « Bandeau » (titre, sous-titre, légende
+  E001 / F001 / F005 / E007, « Vous êtes ici » masqué). Noms en Arial gras 44 px, salles libres
+  « ? ». Pictos et crédits (domaine public) : `3D/plan/pictos/`.
+
 ## Images (repères, détails dans `GUIDE.md` section 2)
 
 Rendus de salle : PNG (transparence), alléger en 256 couleurs (*Image > Mode > Couleurs indexées*).

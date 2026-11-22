@@ -41,7 +41,7 @@ description: Code et données du site La Gnaque — musée en point and click (m
 - Chaque lieu a une scène (`salle-hall`, `salle-<slug>`, `salle-oeuvre`) qui donne son rendu
   (`images/musee/salles/<scène>.png`) et ses zones (`data/musee/zones-<scène>.json`) ; si le rendu
   manque, la salle modèle et ses zones sont utilisées. Les zones sont faites dans Blender
-  (skill `musee-blender`). Accueil : zones `Accueil`, `Pupitre`, `Plan` (choisir une salle),
+  (skill `musee-blender`). Accueil : zones `Accueil`, `Pupitre`, `Plan` (le plan du musée),
   `Presentation` (texte `TEXTE_PRESENTATION`), `Ecran` (œuvre `TITRE_OEUVRE_ACCUEIL`).
   Une zone n'apparaît que si le lieu a une action pour elle.
 - **Calques** (21 novembre) : un lieu peut avoir `calques: [{ fichier, zone }]`, des PNG de la
@@ -54,7 +54,22 @@ description: Code et données du site La Gnaque — musée en point and click (m
 - **Zones du hall écrites à la main** (`data/musee/zones-salle-hall.json`, d'après les contours
   opaques des PNG) : `mesurer_zones.py` dans Blender les **écraserait** (et la salle Blender est
   en 2880 de large) ; recalculer d'après les PNG si un calque change. `Boutique` ouvre pour
-  l'instant `TEXTE_BOUTIQUE` (« Bientôt »), `Accueil` ouvre « Choisir une salle ».
+  l'instant `TEXTE_BOUTIQUE` (« Bientôt »), `Accueil` ouvre le guichet, `Plan` ouvre le plan.
+- **Guichet** (21 novembre, `ouvrirGuichet`) : présentation, liste des salles + lien « Voir le
+  plan du musée », contact `CONTACT_MAIL` (`contact@lagnaque.fr`, Cloudflare Email Routing →
+  Gmail du collectif ; répondre « en tant que » contact@ pas encore fait, SPF si spam) +
+  `CONTACT_INSTAGRAM` + liens des membres. Titre `titre-guichet.png` s'il existe.
+- **Plan du musée** (21-22 novembre, `ouvrirPlan`, fini) : fenêtre à part (menu « Plan du
+  musée », zone `Plan` du hall, lien du guichet). Image `images/musee/plan/plan.png` =
+  export de `3D/plan/plan.psd` (détail Photoshop : skill `musee-blender`), 1600 × 1400.
+  Salles cliquables = rectangles `PLAN_GRILLE` (bords de la grille 3 × 3 en px) +
+  `PLAN_SALLES` (`slug: [colonne, rangée]`) en haut de `musee.js` ; **pas de `plan-zones.png`**
+  (abandonné avec son accord : grille régulière). Survol = salle colorée `#ffc830` en
+  `mix-blend-mode: multiply` (pas de cadre : son choix). Gommette CSS `.gommette` rouge sombre
+  `#9e1414` « Vous êtes ici », clignotement franc `steps(1)`, posée sur la salle courante (aux
+  3/4 de la hauteur de la case). Clic sur la salle courante = ferme le plan. Liste texte dessous.
+  Nouveau membre : son slug sur une case « ? » dans `PLAN_SALLES` + son nom dans `plan.psd`.
+  Titre `titre-plan.png` s'il existe.
 - **Cadrage téléphone** : `cadrage` d'un lieu (% de la largeur du rendu) = point où la vue
   s'ouvre, seulement sur écran tactile (`CADRAGE_HALL = 90`, la cabine). À la souris, la vue
   reste centrée (on ne peut pas glisser) : d'où le hall recadré en 16:9 par lui.

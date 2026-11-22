@@ -2,7 +2,7 @@
 
 Ce carnet remplace l'historique des discussions précédentes. Il est volontairement court : le
 détail est dans les **skills** (`.claude/skills/`), à charger selon le sujet (liste en bas).
-État au **21 novembre 2026**.
+État au **22 novembre 2026**.
 
 ## Le projet
 
@@ -36,9 +36,13 @@ classique comme « mode classique ».
 
 ## Où on en est
 
-- Branche **`essais/planche-style`**, 16 commits au-dessus de `main` (dernier le 21 novembre : hall posé sur le site ;
-  hall FMV, cabine et portant en photos). `main` = site en ligne, intact (tag `site-simple`).
+- Branche **`essais/planche-style`**, 22 commits au-dessus de `main` (dernier le 22 novembre :
+  salles du plan cliquables). `main` = site en ligne, intact (tag `site-simple`).
   Rien n'a jamais été poussé.
+- **Plan du musée fini** (21-22 novembre) : plan d'évacuation absurde (aucune sortie, salles
+  libres « ? », légende avec sortie de secours et point de rassemblement), dans sa propre
+  fenêtre, salles cliquables, gommette « Vous êtes ici » qui clignote. Code : skill
+  `musee-site` ; fichier Photoshop et pilotage de Photoshop par script : skill `musee-blender`.
 - **Hall « FMV »** : la salle Blender reste, mais la cabine et le portant 3D sont **désactivés**
   dans `salle_hall.py` ; ce sont des **photos détourées** avec leur ombre (copie du calque passée
   en noir et couchée au sol), en calques séparés posés par le site. Crédits : `3D/hall/credits.txt`
@@ -66,35 +70,8 @@ classique comme « mode classique ».
    Vieille Branche n'a encore aucune œuvre : une vidéo à ajouter, et des photos (question à part :
    comment présenter des photos dans le musée).
 4. Pupitre : texture de l'écran (capture de la fenêtre), porte gothique (après la balade photo).
-5. L'accueil : ~~hall + cabine + portant sur le site~~ (21 novembre). ~~Grain~~ (essayé, sans). Reste :
-   ~~fenêtre « guichet »~~ (21 novembre, `ouvrirGuichet` dans `musee.js` : présentation, plan des
-   salles, contact `contact@lagnaque.fr` (Cloudflare Email Routing → Gmail du collectif) +
-   Instagram `la_gnaque` + Instagram des membres ; titre chromé `titre-guichet.png` possible.
-   Répondre « en tant que » contact@ depuis Gmail : pas encore fait, SPF à compléter si spam),
-   **Plan du musée** (décidé le 21 novembre) : il dessine `plan.png` (~1600 × 1200, prévoir des
-   salles vides pour les futurs membres) + `plan-zones.png` (chaque pièce en couleur unie, fond
-   noir) ; le site lit la couleur sous la souris. Le plan remplace la liste de « Choisir une
-   salle » et du guichet (petite liste texte gardée dessous). Outil : Photoshop (calques de forme), il n'a plus Illustrator. Grille 3 × 3 faite
-   (cases 533 × 400, Garl / Niemar / VB en haut, Accueil au centre, 5 « Salle libre », Jacquard 24),
-   pas encore enregistrée par lui. Style choisi : **plan d'évacuation** (pictos ISO 7010 de Commons).
-   21 nov. : calque « Murs » posé par script Photoshop (COM + .jsx), **aucune sortie vers
-   l'extérieur, voulu** (absurde), noms de salles en **Arial gras 44 px**, salles libres = « ? » (son choix). Calque « Portes » (arcs, ouvrent vers
-   l'extérieur du centre) posé aussi. Fond crème fait (lui). Toile 1600 × 1400 (plan de
-   travail agrandi à la main : un script n'y arrive pas) ; groupe « Bandeau » : titre, légende,
-   pastille « Vous êtes ici » (aussi dans l'Accueil). Pictos dans `3D/plan/pictos/` (+ credits.txt) :
-   E001, F001, F005, E007 (point de rassemblement, à la place de « Vous êtes ici ») posés (Commons bloque vite en 429 : il télécharge lui-même au besoin).
-   **« Vous êtes ici » = gommette rouge posée par le site** sur la salle où l'on est, qui
-   clignote (calque fixe de l'Accueil masqué dans le PSD, gardé dans la légende). Codée en CSS
-   (`.gommette`, cercle rouge « Vous êtes ici »), positions `PLAN_SALLES` dans `musee.js`. Le plan a
-   **sa propre fenêtre** `ouvrirPlan()` (menu « Plan du musée », zone Plan du hall, lien dans le
-   guichet), gommette sur la salle courante, liste texte dessous, titre `titre-plan.png` possible.
-   Image : `images/musee/plan/plan.png` (export brouillon du PSD, à réexporter).
-   Flèches vertes (calque « Fleches », 22 nov.) : **boucle** Accueil → Niemar → Garl → à travers
-   le mur → salle « ? » → Accueil, puis **masqué** (il préfère sans : absurde plus discret).
-   **Salles cliquables (22 nov.)** : pas de `plan-zones.png` (abandonné, son accord) → rectangles
-   `PLAN_GRILLE` + `PLAN_SALLES` ([colonne, rangée]) dans `musee.js`, survol jaune-orangé ;
-   nouveau membre = son slug sur une case « ? » + son nom dans plan.psd. Plan terminé.
-   Clic portant = vraie boutique t-shirts (pour
+5. L'accueil : ~~hall, cabine, portant~~, ~~grain~~ (essayé, sans), ~~guichet~~, ~~plan du
+   musée~~ (faits les 21-22 novembre). Reste : clic portant = vraie boutique t-shirts (pour
    l'instant un texte « Bientôt »), tableaux peints dans le fond (encore gris sur le site).
    Puis les salles des membres et la salle d'œuvre.
 6. Alléger les images (c'est lui qui réexporte) et mettre en ligne : suivre `MISE-EN-LIGNE.md`.
