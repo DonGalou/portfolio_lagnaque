@@ -78,7 +78,7 @@ classique comme « mode classique ».
    aime ce flou « censuré »). Pied coupé par le bas du cadre (pas
    rallongé). Montage dans `travail/photoshop/salle-modele-borne.psd` : borne détourée + balance des
    couleurs + groupe « Ombre borne » (fait par script). **Posée sur le site le 22 novembre** (calque `CALQUES_MODELE`, halo, zone à la main ; skill `musee-site`). Porte gothique (après la balade photo).
-5. L'accueil : ~~hall, cabine, portant~~, ~~grain~~ (essayé, sans), ~~guichet~~, ~~plan du
+5. L'accueil : ~~hall, cabine, portant~~, ~~grain~~ (essayé, sans), ~~guichet~~ (fondu dans « Qui sommes-nous ? » le 23 novembre, fenêtre « Choisir une salle » retirée : le plan la remplace), ~~plan du
    musée~~ (faits les 21-22 novembre). Reste : clic portant = vraie boutique t-shirts (pour
    l'instant un texte « Bientôt »), tableaux peints dans le fond (encore gris sur le site).
    Puis les salles des membres et la salle d'œuvre.

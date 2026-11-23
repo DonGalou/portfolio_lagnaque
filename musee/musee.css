@@ -194,16 +194,16 @@ body {
 .texte { max-width: 60ch; margin: 0 auto; line-height: 1.6; color: #ddd; }
 .texte p + p { margin-top: 12px; }
 
-/* la fenêtre du guichet : trois rubriques avec un petit titre jaune-orangé */
-.guichet h3 {
+/* la fenêtre « Qui sommes-nous ? » : rubriques avec un petit titre jaune-orangé */
+.presentation h3 {
   color: #ffc830;
   font-style: italic;
   font-size: 17px;
   margin: 26px 0 8px;
 }
-.guichet h3:first-child { margin-top: 0; }
-.guichet ul { list-style: none; display: grid; gap: 6px; margin: 8px 0; }
-.guichet ul + p, .guichet p + ul { margin-top: 10px; }
+.presentation h3:first-child { margin-top: 0; }
+.presentation ul { list-style: none; display: grid; gap: 6px; margin: 8px 0; }
+.presentation ul + p, .presentation p + ul { margin-top: 10px; }
 @keyframes clignote { 50% { opacity: 0; } }
 
 /* le plan du musée, avec la gommette « Vous êtes ici » qui clignote sur la salle où l'on est.
@@ -353,7 +353,7 @@ body {
   background: #26233a;
   font-family: Arial, Helvetica, sans-serif;
   width: 100%;
-  max-width: 900px;
+  max-width: 1000px;            /* 900 avant le 23 novembre : de la place pour un titre plus gros */
   max-height: 100%;
   overflow-x: hidden;           /* jamais de défilement de côté dans la fenêtre */
   overflow-y: auto;
@@ -436,17 +436,19 @@ body {
 .fenetre-contenu { position: relative; padding: 20px 24px 28px; background: #000; margin-top: 32px; }
 
 /* le titre : texte provisoire, remplacé par ton image chromée quand elle existe */
+/* gros titre avec de l'air autour, comme « gallery » sur l'inspi : il passe sous la croix
+   (marge du haut) et déborde un peu sur les bords du panneau noir */
 .fenetre h2 {
-  font-size: clamp(26px, 5vw, 44px);
+  font-size: clamp(30px, 6vw, 60px);
   font-style: italic;
   text-align: center;
-  margin: 0 32px 20px;
+  margin: 28px -12px 40px;
   color: #e9a25a;
 }
 .fenetre h2 img {
   display: block;
   width: 100%;
-  max-width: 700px;          /* l'image fait 1400 px : affichée à moitié, bien nette */
+  max-width: 1000px;
   height: auto;
   margin: 0 auto;
 }

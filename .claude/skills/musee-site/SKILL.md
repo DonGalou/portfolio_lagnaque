@@ -7,7 +7,7 @@ description: Code et données du site La Gnaque — musée en point and click (m
 
 ## Décisions (ne pas remettre en cause sans raison)
 
-- **Parcours :** Accueil (`musee/`) → pupitre « Choisir une salle » → salle du membre (`#garl`)
+- **Parcours :** Accueil (`musee/`) → plan du musée (« Choisir une salle » retirée le 23 novembre : le plan la remplace) → salle du membre (`#garl`)
   → pupitre « Ses travaux » → salle de l'œuvre (`#garl/night-fever`) : image sur l'écran du mur,
   vidéo YouTube en grand au clic (pas de YouTube incrusté dans le décor, il n'aimait pas).
 - **Téléphone** (choisi le 17 novembre) : un seul rendu par salle ; tenu droit, on fait **glisser
@@ -25,8 +25,8 @@ description: Code et données du site La Gnaque — musée en point and click (m
   (colonne transparente), police Arial gras italique, écho des liens en `text-shadow`, cadres
   `#3434ff` 1 px. Pas d'écho sur les petites lignes grises des vignettes (illisible).
   **Menu** en haut de la colonne, dans toutes les fenêtres du pupitre (`MENU` dans `musee.js`) :
-  Accueil, Choisir une salle, Qui sommes-nous ?, Mode classique ; l'entrée de la fenêtre ouverte
-  est en blanc. La colonne est donc toujours visible ; les filtres (`#filtres`) dessous, si besoin.
+  Accueil, Plan du musée, Qui sommes-nous ?, Mode classique ; l'entrée de la fenêtre ouverte
+  est en blanc. La colonne est donc toujours visible (160 px ; essai du 23 novembre à 192 px + contour noir : il préfère l'écho d'origine, plus proche de l'inspi) ; les filtres (`#filtres`) dessous, si besoin.
   Puces : étoile chromée `puce.png` 48 × 48 affichée en 24 (`outils/blender/puce_etoile.py`).
 - **Tri des œuvres** dans la colonne de la fenêtre « Ses travaux » : menus déroulants Trier
   (récents / anciens / longs / courts) et Rôle, liste Discipline (visible dès 2 disciplines).
@@ -54,18 +54,22 @@ description: Code et données du site La Gnaque — musée en point and click (m
 - **Zones du hall écrites à la main** (`data/musee/zones-salle-hall.json`, d'après les contours
   opaques des PNG) : `mesurer_zones.py` dans Blender les **écraserait** (et la salle Blender est
   en 2880 de large) ; recalculer d'après les PNG si un calque change. `Boutique` ouvre pour
-  l'instant `TEXTE_BOUTIQUE` (« Bientôt »), `Accueil` ouvre le guichet, `Plan` ouvre le plan.
+  l'instant `TEXTE_BOUTIQUE` (« Bientôt »), `Accueil` (la cabine) ouvre « Qui sommes-nous ? », `Plan` ouvre le plan.
 - **Borne de la salle modèle** (22 novembre) : `RENDU_MODELE` = `salle-modele-sans-pupitre.png`
   + `CALQUES_MODELE` (borne détourée `images/musee/hall/salle-modele-borne.png`, 2880 × 1080,
   zone `Pupitre`, halo au survol), posée sur toute salle qui retombe sur le modèle. Zone
   `Pupitre` de `zones-salle-modele.json` **écrite à la main** d'après le contour opaque du PNG
   (même piège que le hall : `mesurer_zones.py` l'écraserait).
-- **Guichet** (21 novembre, `ouvrirGuichet`) : présentation, liste des salles + lien « Voir le
-  plan du musée », contact `CONTACT_MAIL` (`contact@lagnaque.fr`, Cloudflare Email Routing →
+- **« Qui sommes-nous ? »** (`ouvrirPresentation`) : l'ancien **guichet** y a été **fondu le
+  23 novembre** (son choix : il faisait doublon avec le plan et le menu ; plus d'entrée « Le
+  guichet »). Cabine, zone `Presentation` et menu ouvrent la même fenêtre : `TEXTE_PRESENTATION`
+  puis « Nous écrire » = `CONTACT_MAIL` (`contact@lagnaque.fr`, Cloudflare Email Routing →
   Gmail du collectif ; répondre « en tant que » contact@ pas encore fait, SPF si spam) +
-  `CONTACT_INSTAGRAM` + liens des membres. Titre `titre-guichet.png` s'il existe.
+  `CONTACT_INSTAGRAM` + liens des membres. Titre `titre-presentation.png` s'il existe.
+- **Bouton « Entrez dans le musée »** (23 novembre) : sur l'accueil du site classique
+  (`index.html`, `.bouton-musee` dans `style.css`), en haut à droite, sous le logo sur téléphone.
 - **Plan du musée** (21-22 novembre, `ouvrirPlan`, fini) : fenêtre à part (menu « Plan du
-  musée », zone `Plan` du hall, lien du guichet). Image `images/musee/plan/plan.png` =
+  musée », zone `Plan` ou `Pupitre` du hall ; **le hall n'a pour l'instant aucune de ces deux zones** : le plan ne s'ouvre que par le menu). Image `images/musee/plan/plan.png` =
   export de `travail/photoshop/plan.psd` (détail Photoshop : skill `musee-blender`), 1600 × 1400.
   Salles cliquables = rectangles `PLAN_GRILLE` (bords de la grille 3 × 3 en px) +
   `PLAN_SALLES` (`slug: [colonne, rangée]`) en haut de `musee.js` ; **pas de `plan-zones.png`**
@@ -80,8 +84,8 @@ description: Code et données du site La Gnaque — musée en point and click (m
   reste centrée (on ne peut pas glisser) : d'où le hall recadré en 16:9 par lui.
 - Fenêtres modales « inert » (le clavier reste dedans), focus sur la première zone au changement
   de lieu, nom du lieu annoncé (`aria-live`), vignettes en `loading="lazy"`.
-- Titres de fenêtre : `images/musee/interface/titre-salles.png`, `titre-travaux-<slug>.png`
-  (sinon `titre-travaux.png` + nom du membre dessous, sinon texte). 1400 × 160, transparent.
+- Titres de fenêtre (`images/musee/interface/`) : `titre-plan.png`, `titre-presentation.png`, `titre-travaux-<slug>.png`
+  (sinon `titre-travaux.png` + nom du membre dessous, sinon texte). 1400 × 160, transparent. Affichés en grand avec de l'air (23 novembre, son choix : « plus gros, plus d'air ») : fenêtre 1000 px de large, titre sur toute la largeur du panneau (~810 × 93 px).
 - Données des œuvres (`data/projets.json`) : en plus des anciens champs, `disciplines` (liste),
   `duree` (« 3:24 ») et, dans l'équipe, `roles` (liste) à côté de `role` (texte affiché).
   `admin/config.yml` a ces champs. Le site classique n'utilise que les anciens champs.

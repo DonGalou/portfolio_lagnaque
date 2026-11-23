@@ -31,7 +31,7 @@ const TEXTE_PRESENTATION = `
   à toute catégorie d'art.</p>
   <p>Cette richesse de diversité apporte à chaque membre l'occasion de
   collaborer avec les autres.</p>`;
-// Le contact du collectif, dans la fenêtre du guichet (clic sur la cabine).
+// Le contact du collectif, dans la fenêtre « Qui sommes-nous ? » (clic sur la cabine).
 // Laisser "" tant qu'il n'y en a pas : la ligne ne s'affiche pas.
 // Attention : ce qui est écrit ici sera visible par tout le monde (site et GitHub).
 const CONTACT_MAIL = "contact@lagnaque.fr";   // redirigé par Cloudflare Email Routing
@@ -360,7 +360,7 @@ document.addEventListener("keydown", e => {
 
 // le titre de la fenêtre : ton image (titre chromé) si elle existe, sinon le texte.
 //   images : une ou plusieurs images à essayer dans l'ordre, dans images/musee/interface/
-//            ex. "titre-salles.png"
+//            ex. "titre-plan.png"
 //            ou  [{ image: "titre-travaux-garl.png" },
 //                 { image: "titre-travaux.png", sousTitre: "Garl" }]
 //   sousTitre : petite ligne de texte sous l'image (ex. le nom du membre)
@@ -396,10 +396,8 @@ function remplirGrille(vignettes, siVide) {
 const MENU = [
   { nom: "Accueil",
     faire: () => { if (location.hash.length > 1) location.hash = ""; else toutFermer(); } },
-  { nom: "Le guichet", faire: () => ouvrirGuichet() },
   { nom: "Plan du musée", faire: () => ouvrirPlan() },
-  { nom: "Choisir une salle", faire: () => choisirSalle() },
-  { nom: "Qui sommes-nous ?", faire: () => ouvrirTexte("La Gnaque", TEXTE_PRESENTATION) },
+  { nom: "Qui sommes-nous ?", faire: () => ouvrirPresentation() },
   { nom: "Mode classique", lien: () => $("classique").href }   // la même page que la barre du haut
 ];
 // actif : le nom de l'entrée qui correspond à la fenêtre ouverte (mise en avant)
@@ -417,14 +415,6 @@ $("menu-fenetre").onclick = e => {
   e.preventDefault();
   MENU[a.dataset.menu].faire();
 };
-
-// fenêtre du pupitre : un titre + une grille de vignettes (sans filtres)
-function ouvrirListe(titre, vignettes, siVide, images) {
-  afficherTitre(titre, images);
-  afficherColonne(null, titre);
-  remplirGrille(vignettes, siVide);
-  ouvrir("fenetre-liste");
-}
 
 // ---------- La fenêtre "Ses travaux" : trier et filtrer dans la colonne ----------
 const TRIS = {
@@ -539,15 +529,13 @@ function ouvrirTexte(titre, html, actif = "Qui sommes-nous ?") {
   ouvrir("fenetre-liste");
 }
 
-// ---------- La fenêtre du guichet (clic sur la cabine de l'accueil) ----------
-// Trois rubriques : qui sommes-nous, le plan (les salles), nous écrire.
-// Titre : ton image images/musee/interface/titre-guichet.png si elle existe, sinon le texte.
-function ouvrirGuichet() {
+// ---------- « Qui sommes-nous ? » (clic sur la cabine de l'accueil, ou le menu) ----------
+// Deux rubriques : la présentation du collectif, puis nous écrire.
+// (L'ancien « guichet » y a été fondu le 23 novembre : le plan a sa propre fenêtre.)
+// Titre : ton image images/musee/interface/titre-presentation.png si elle existe, sinon le texte.
+function ouvrirPresentation() {
   const lienExterne = (url, texte) =>
     `<a href="${echapper(url)}" target="_blank" rel="noopener">${echapper(texte)}</a>`;
-
-  const salles = Object.values(membresParSlug).map(m =>
-    `<li><a href="#${m.slug}">Salle ${nn(m.numero)} — ${echapper(m.nom)}</a></li>`).join("");
 
   const collectif = [
     CONTACT_MAIL && `<li>Par mail : ${lienExterne("mailto:" + CONTACT_MAIL, CONTACT_MAIL)}</li>`,
@@ -560,20 +548,19 @@ function ouvrirGuichet() {
     return liens ? `<li>${echapper(m.nom)} : ${liens}</li>` : "";
   }).join("");
 
-  afficherTitre("Le guichet", "titre-guichet.png");
-  afficherColonne(null, "Le guichet");
-  $("grille-liste").className = "texte guichet";
-  $("grille-liste").innerHTML = `
-    <h3>Qui sommes-nous ?</h3>
-    ${TEXTE_PRESENTATION}
-    <h3>Le plan du musée</h3>
-    <p><a href="#" data-plan>Voir le plan du musée</a></p>
-    <ul>${salles}</ul>
+  const nousEcrire = collectif || membres ? `
     <h3>Nous écrire</h3>
     ${collectif ? `<ul>${collectif}</ul>` : ""}
     ${membres ? `<p>${collectif ? "Ou directement aux membres" : "Directement aux membres"} :</p>
-                 <ul>${membres}</ul>` : ""}`;
-  $("grille-liste").querySelector("[data-plan]").onclick = e => { e.preventDefault(); ouvrirPlan(); };
+                 <ul>${membres}</ul>` : ""}` : "";
+
+  afficherTitre("La Gnaque", "titre-presentation.png");
+  afficherColonne(null, "Qui sommes-nous ?");
+  $("grille-liste").className = "texte presentation";
+  $("grille-liste").innerHTML = `
+    <h3>Qui sommes-nous ?</h3>
+    ${TEXTE_PRESENTATION}
+    ${nousEcrire}`;
   ouvrir("fenetre-liste");
 }
 
@@ -639,15 +626,6 @@ function ouvrirOeuvre(oeuvre) {
 // 3. Les trois sortes de lieux
 //    Chacun renvoie : sa scène, son en-tête, sa plaque, ses actions de zones
 // ============================================================
-function choisirSalle() {
-  ouvrirListe("Choisir une salle", Object.values(membresParSlug).map(m => ({
-    lien: "#" + m.slug,
-    image: "../" + m.photo,
-    titre: `Salle ${nn(m.numero)} — ${m.nom}`,
-    lignes: [m.role]
-  })), "", "titre-salles.png");
-}
-
 function lieuAccueil() {
   const oeuvre = oeuvres.find(o => o.titre === TITRE_OEUVRE_ACCUEIL) || oeuvres[0];
   return {
@@ -660,13 +638,13 @@ function lieuAccueil() {
     calques: CALQUES_HALL.map(c => ({ ...c, fichier: DOSSIER_HALL + c.fichier })),
     cadrage: CADRAGE_HALL,
     actions: {
-      Accueil: { etiquette: "Le guichet", faire: ouvrirGuichet },
+      Accueil: { etiquette: "Qui sommes-nous ?", faire: ouvrirPresentation },
       Boutique: { etiquette: "La boutique",
                   faire: () => ouvrirTexte("La boutique", TEXTE_BOUTIQUE, null) },
-      Pupitre: { etiquette: "Choisir une salle", faire: choisirSalle },
+      // (l'ancienne fenêtre « Choisir une salle » est retirée le 23 novembre : le plan la remplace)
+      Pupitre: { etiquette: "Plan du musée", faire: ouvrirPlan },
       Plan:    { etiquette: "Plan du musée", faire: ouvrirPlan },
-      Presentation: { etiquette: "Qui sommes-nous ?",
-                      faire: () => ouvrirTexte("La Gnaque", TEXTE_PRESENTATION) },
+      Presentation: { etiquette: "Qui sommes-nous ?", faire: ouvrirPresentation },
       Ecran:   { etiquette: "Regarder", oeuvre, faire: () => ouvrirOeuvre(oeuvre) }
     }
   };

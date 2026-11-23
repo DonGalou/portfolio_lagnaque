@@ -100,7 +100,8 @@ Tant qu'une salle n'a pas de rendu, le musée affiche la salle modèle à la pla
 
 | Titre | Nom du fichier |
 |---|---|
-| choisir une salle | `titre-salles.png` |
+| qui sommes-nous (titre « La Gnaque ») | `titre-presentation.png` |
+| plan du musée | `titre-plan.png` |
 | travaux de garl | `titre-travaux-garl.png` |
 | ses travaux (secours pour un nouveau membre) | `titre-travaux.png` |
 

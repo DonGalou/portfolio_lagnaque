@@ -48,8 +48,8 @@ Scènes : `salle-hall` (accueil), `salle-<slug du membre>` (ex. `salle-vieille-b
   salles) ; à gauche un **portant à t-shirts** (`Tshirt N`) = zone `Boutique` (optionnel).
   Soleil d'en haut + l'ampoule déplacée dans la cabine. Pupitre et écran rangés. N'efface que ses
   objets (`la_gnaque = "salle_hall"`). Vérifié en ligne de commande : Accueil ≈ 57-80 % en x,
-  Boutique ≈ 18-38 %. Côté site, `Boutique` n'a pas encore d'action et `Accueil` ouvre encore
-  « Choisir une salle ».
+  Boutique ≈ 18-38 %. Côté site, `Boutique` ouvre « Bientôt » et `Accueil` ouvre
+  « Qui sommes-nous ? » (23 novembre).
 - `mesurer_zones.py` mesure les objets de la collection « Zones cliquables » et écrit
   `data/musee/zones-<nom du .blend>.json` (le .blend doit être dans `travail/blender/`). Ne modifie pas la scène.
 - `titre_chrome.py` recadre et habille le titre de `travail/blender/titre.blend`.
