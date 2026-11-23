@@ -15,6 +15,24 @@
       "haut": 34.91,
       "largeur": 38.96,
       "hauteur": 65.09
+    },
+    "Tableau1": {
+      "gauche": 40.10,
+      "haut": 26.39,
+      "largeur": 9.58,
+      "hauteur": 22.41
+    },
+    "Tableau2": {
+      "gauche": 52.29,
+      "haut": 30.46,
+      "largeur": 10.21,
+      "hauteur": 22.41
+    },
+    "Tableau3": {
+      "gauche": 63.54,
+      "haut": 26.39,
+      "largeur": 16.15,
+      "hauteur": 17.50
     }
   }
 }

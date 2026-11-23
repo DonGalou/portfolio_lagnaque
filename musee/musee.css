@@ -193,6 +193,17 @@ body {
 /* texte de présentation (fenêtre "Qui sommes-nous ?") */
 .texte { max-width: 60ch; margin: 0 auto; line-height: 1.6; color: #ddd; }
 .texte p + p { margin-top: 12px; }
+/* un tableau du hall en grand (ouvrirTableau) */
+.texte .tableau-grand {
+  display: block;
+  max-width: 100%;
+  max-height: 65vh;
+  max-height: 65dvh;
+  margin: 0 auto 16px;
+  border: 1px solid #3434ff;
+}
+.texte .cartel { color: #999; font-size: 14px; }
+.texte .cartel strong { color: #ddd; }
 
 /* la fenêtre « Qui sommes-nous ? » : rubriques avec un petit titre jaune-orangé */
 .presentation h3 {

@@ -63,6 +63,9 @@ TUILE_SOL = 6.0          # une répétition de la texture du sol = 6 m (carreaux
 TUILE_MURS = 2.0         # une répétition de la texture des murs = 2 m
 
 # --- les tableaux du mur du fond ---
+# 23 novembre : les tableaux sont maintenant de vrais cadres photo posés en calques par le site
+# (travail/photoshop/hall-tableaux.psd). False = le mur du fond reste nu dans le rendu.
+AVEC_TABLEAUX = False
 # Comme des tableaux de jeu en pixels : la taille se compte en "blocs".
 # Conseil texture : 16 pixels par bloc (un tableau de 4 x 3 blocs = 64 x 48 px).
 BLOC = 1.2               # taille d'un bloc, en mètres
@@ -396,7 +399,7 @@ def zone(nom, taille, parent, centre_xy=(0, 0), z_bas=0.0):
 # ---------------------------------------------------------------
 # 5. Les tableaux du mur du fond
 # ---------------------------------------------------------------
-for i, (x, zc, bl, bh) in enumerate(TABLEAUX, start=1):
+for i, (x, zc, bl, bh) in enumerate(TABLEAUX if AVEC_TABLEAUX else [], start=1):
     tl, th = bl * BLOC, bh * BLOC
     tableau = racine(f"Tableau {i}", x, P)
     boite(f"Tableau {i} cadre", (tl + 0.24, 0.1, th + 0.24), (0, -0.05, zc), mat_bois, tableau)

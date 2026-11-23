@@ -57,9 +57,44 @@ const TEXTE_BOUTIQUE = `
 // zone = la zone cliquable qui va avec : au survol de la zone, le calque brille.
 const DOSSIER_HALL = "../images/musee/hall/";
 const CALQUES_HALL = [
+  // les tableaux d'abord : ils sont au fond, derrière le portant et la cabine
+  { fichier: "salle-hall-tableau-1.png", zone: "Tableau1" },
+  { fichier: "salle-hall-tableau-2.png", zone: "Tableau2" },
+  { fichier: "salle-hall-tableau-3.png", zone: "Tableau3" },
   { fichier: "salle-hall-portant.png", zone: "Boutique" },
   { fichier: "salle-hall-cabine.png",  zone: "Accueil" }
 ];
+// Les tableaux du hall (montage : travail/photoshop/hall-tableaux.psd, crédits :
+// travail/sources/tableaux/credits.txt). Au clic, le tableau en grand avec son cartel.
+// zone = la zone de zones-salle-hall.json ; image = images/musee/tableaux/<image>
+// false = les tableaux restent du décor (ni halo, ni clic) ; true = clic → le tableau en grand
+const TABLEAUX_CLIQUABLES = false;
+const TABLEAUX_HALL = {
+  Tableau1: {
+    titre: "Le sabbat",
+    image: "el-aquelarre.jpg",
+    cartel: "El aquelarre. Francisco de Goya, 1797-1798. Museo Lázaro Galdiano, Madrid.",
+    texte: `Les sorcières entourent le grand bouc, sous un croissant de lune, et lui offrent
+            des enfants. Goya ne croyait pas aux sorcières : il peint la superstition
+            pour s'en moquer.`
+  },
+  Tableau2: {
+    titre: "La lampe du diable",
+    image: "la-lampe-du-diable.jpg",
+    cartel: "El hechizado por fuerza. Francisco de Goya, 1798. National Gallery, Londres.",
+    texte: `Une scène de théâtre : un prêtre peureux, persuadé qu'on l'a ensorcelé, croit
+            qu'il mourra si sa lampe s'éteint. Terrifié, il y verse de l'huile pendant
+            que le diable la lui tend.`
+  },
+  Tableau3: {
+    titre: "L'Île des morts",
+    image: "l-ile-des-morts.jpg",
+    cartel: "Die Toteninsel. Arnold Böcklin, 1883, troisième des cinq versions. Alte Nationalgalerie, Berlin.",
+    texte: `Une barque mène une silhouette en blanc vers une île de rochers et de cyprès.
+            Le tableau a été reproduit à l'époque dans d'innombrables salons.`
+  }
+};
+
 // au téléphone, l'accueil s'ouvre calé sur la cabine (% de la largeur du rendu)
 const CADRAGE_HALL = 90;
 
@@ -622,6 +657,14 @@ function ouvrirOeuvre(oeuvre) {
   ouvrir("fenetre-video");
 }
 
+// un tableau du hall en grand, avec son cartel
+function ouvrirTableau(t) {
+  ouvrirTexte(t.titre, `
+    <img class="tableau-grand" src="../images/musee/tableaux/${echapper(t.image)}" alt="${echapper(t.titre)}">
+    <p class="cartel"><strong>${echapper(t.titre)}</strong><br>${echapper(t.cartel)}</p>
+    <p>${t.texte}</p>`, null);
+}
+
 // ============================================================
 // 3. Les trois sortes de lieux
 //    Chacun renvoie : sa scène, son en-tête, sa plaque, ses actions de zones
@@ -635,7 +678,8 @@ function lieuAccueil() {
     classique: "../index.html",
     plaque: null,
     principale: ["Accueil", "Pupitre", "Plan"],
-    calques: CALQUES_HALL.map(c => ({ ...c, fichier: DOSSIER_HALL + c.fichier })),
+    calques: CALQUES_HALL.map(c => ({ ...c, fichier: DOSSIER_HALL + c.fichier,
+      zone: !TABLEAUX_CLIQUABLES && c.zone?.startsWith("Tableau") ? null : c.zone })),
     cadrage: CADRAGE_HALL,
     actions: {
       Accueil: { etiquette: "Qui sommes-nous ?", faire: ouvrirPresentation },
@@ -645,7 +689,10 @@ function lieuAccueil() {
       Pupitre: { etiquette: "Plan du musée", faire: ouvrirPlan },
       Plan:    { etiquette: "Plan du musée", faire: ouvrirPlan },
       Presentation: { etiquette: "Qui sommes-nous ?", faire: ouvrirPresentation },
-      Ecran:   { etiquette: "Regarder", oeuvre, faire: () => ouvrirOeuvre(oeuvre) }
+      Ecran:   { etiquette: "Regarder", oeuvre, faire: () => ouvrirOeuvre(oeuvre) },
+      // les tableaux : Tableau1, Tableau2, Tableau3
+      ...Object.fromEntries(Object.entries(TABLEAUX_CLIQUABLES ? TABLEAUX_HALL : {}).map(([zone, t]) =>
+        [zone, { etiquette: t.titre, faire: () => ouvrirTableau(t) }]))
     }
   };
 }

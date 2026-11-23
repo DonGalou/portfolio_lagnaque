@@ -55,6 +55,16 @@ description: Code et données du site La Gnaque — musée en point and click (m
   opaques des PNG) : `mesurer_zones.py` dans Blender les **écraserait** (et la salle Blender est
   en 2880 de large) ; recalculer d'après les PNG si un calque change. `Boutique` ouvre pour
   l'instant `TEXTE_BOUTIQUE` (« Bientôt »), `Accueil` (la cabine) ouvre « Qui sommes-nous ? », `Plan` ouvre le plan.
+- **Tableaux du hall** (23 novembre) : vrais cadres photo (Rijksmuseum CC0 + Empty-frame) et
+  peintures du domaine public (Goya : *El aquelarre*, *La lampe du diable* ; Böcklin : *L'Île des
+  morts*), crédits dans `travail/sources/tableaux/credits.txt`. Montage
+  `travail/photoshop/hall-tableaux.psd` (groupes cadre + peinture en objets dynamiques, ombre
+  portée en style de calque), fait par `outils/photoshop/tableaux_hall.jsx`. Calques
+  `salle-hall-tableau-1/2/3.png` (1 = sabbat, **2 = lampe, 3 = île**), zones `Tableau1/2/3` écrites
+  à la main dans `zones-salle-hall.json`. **Pas cliquables pour l'instant** (son choix, `TABLEAUX_CLIQUABLES = false` : ni halo ni zone) ; si `true`, clic = `ouvrirTableau` : le tableau en grand
+  (`images/musee/tableaux/*.jpg`, réduits depuis les sources) + cartel, textes dans
+  `TABLEAUX_HALL`. Le rendu du hall n'a plus de tableaux gris (`AVEC_TABLEAUX = False` dans
+  `salle_hall.py`) ; le hall du site = centre exact 1920 du rendu 2880 (480 px coupés de chaque côté).
 - **Borne de la salle modèle** (22 novembre) : `RENDU_MODELE` = `salle-modele-sans-pupitre.png`
   + `CALQUES_MODELE` (borne détourée `images/musee/hall/salle-modele-borne.png`, 2880 × 1080,
   zone `Pupitre`, halo au survol), posée sur toute salle qui retombe sur le modèle. Zone
