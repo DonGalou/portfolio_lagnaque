@@ -60,9 +60,10 @@ Ces sons viennent des jeux **Myst / Uru (Cyan)**, trouvés via sounds.spriters-r
 le vrai site (« qqn les mettra dans le site »). Claude lui a dit honnêtement le risque, une fois
 et sans insister, et proposé de demander l'accord de Cyan par mail (aide à la rédaction possible)
 ou de trouver des équivalents CC0 (Freesound, filtre « Creative Commons 0 ») sous les mêmes
-noms de fichiers. En attendant, **`sons/musee/` et `travail/sources/sons/` sont dans
-`.gitignore`** : l'aperçu en ligne est donc muet. Les publier = retirer ces lignes, c'est sa
-décision ; ne pas les pousser soi-même sans son accord explicite pour cette action.
+noms de fichiers. **Le 24 novembre, à sa demande explicite, les `.mp3` de `sons/musee/` ont
+été commités et poussés** sur la branche d'essai (aperçu Cloudflare avec le son). Les `.wav`
+d'origine (`travail/sources/sons/`) restent hors de Git (lourds). Sujet clos : ne plus en reparler
+sauf s'il le demande ; rappel avant toute fusion dans `main` seulement s'il pose la question.
 
 ## Vérifier sans entendre
 

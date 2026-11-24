@@ -40,13 +40,14 @@ classique comme « mode classique ».
 - Branche **`essais/planche-style`**, 36 commits au-dessus de `main` (24 novembre : le son,
   puis moins d'overlay). `main` = site en ligne, intact (tag `site-simple`).
   **Branche poussée sur GitHub le 24 novembre, son et overlay compris** (aperçu Cloudflare
-  `essais-planche-style.portfolio-lagnaque.pages.dev` pour les testeurs, `main` intact ;
-  sans les fichiers son, donc muet).
+  `essais-planche-style.portfolio-lagnaque.pages.dev` pour les testeurs, `main` intact,
+  avec le son).
 - **Son du musée** (24 novembre, commité ; skill `musee-son`) : `musee/son.js`, ambiance de
   nuit en boucle, clics, porte qui s'ouvre en entrant / se ferme en sortant **dans le noir**
   puis 4 pas, détails surnaturels, « Son : oui / non » dans le menu. Sons tirés de **Myst / Uru**
   (droits de Cyan) : il veut les garder pour le vrai site ; risque dit une fois, ne pas
-  insister. En attendant, `sons/musee/` et `travail/sources/sons/` sont **hors Git** (aperçu muet).
+  insister. **Les `.mp3` (`sons/musee/`) sont en ligne sur l'aperçu** depuis le 24 novembre (sa
+  demande) ; les `.wav` d'origine (`travail/sources/sons/`) restent hors de Git.
 - **Moins d'overlay** (24 novembre, commité) : par-dessus la scène, seulement « ◀ Retour »
   et le cartel ; logo, nom du lieu en haut, Mode classique et Son retirés (les deux derniers
   sont dans le menu des fenêtres).
@@ -104,7 +105,7 @@ classique comme « mode classique ».
    Puis les salles des membres et la salle d'œuvre : **cadre ou télé pour les vidéos** (à
    proposer étape par étape : écran au mur, puis habillage de la fenêtre vidéo).
 6. Son : `fermer.mp3` (fermeture des fenêtres) et ambiances propres aux salles, si envie ;
-   décider de la publication des sons Myst (accord de Cyan, équivalents CC0 ou tels quels).
+   les sons Myst sont publiés sur l'aperçu (son choix).
 7. Alléger les images (c'est lui qui réexporte) et mettre en ligne : suivre `MISE-EN-LIGNE.md`.
 
 Questions ouvertes : esthétique de la fenêtre du pupitre, tri « Sélection », texte de présentation

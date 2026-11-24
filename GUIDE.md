@@ -163,7 +163,7 @@ n'est pas mise en ligne. D'ici là, demande à Claude d'ajouter le membre dans `
 - **« Son : oui / non »**, en bas du menu de gauche des fenêtres, coupe tout ; le navigateur
   s'en souvient.
 
-⚠️ Les sons ne sont pas dans Git (voir `.gitignore`) : en ligne, le musée est muet pour l'instant.
+Les `.mp3` de `sons/musee/` partent en ligne avec le site ; les originaux `.wav` restent sur ton ordinateur.
 
 ---
 

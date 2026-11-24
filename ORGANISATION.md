@@ -16,7 +16,7 @@
 | Fichier / dossier | Rôle |
 |---|---|
 | `musee/` | la page du musée (`index.html`, `musee.css`, `musee.js`, et `son.js` : le son, réglages en haut) |
-| `sons/musee/` | les sons du musée en `.mp3` (ambiance, clics, porte, pas…), **hors Git pour l'instant** |
+| `sons/musee/` | les sons du musée en `.mp3` (ambiance, clics, porte, pas…) |
 | `images/musee/salles/` | les rendus Blender des salles (`salle-modele.png`, `salle-hall.png`…) |
 | `images/musee/ciel/` | les calques du ciel (`ciel-fond.png`, `ciel-etoiles.png`…) |
 | `images/musee/interface/` | les visuels de la fenêtre du pupitre (titres, tuile, icônes) |
