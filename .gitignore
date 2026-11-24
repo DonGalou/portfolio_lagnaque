@@ -7,3 +7,6 @@ travail/blender/textures/sources/telechargements/
 # Réglages locaux de l'app Claude (sauf les skills, gardés dans Git)
 .claude/*
 !.claude/skills/
+
+# Photos originales (trop lourdes pour le site : copies allégées dans images/projets/vieille-branche-photos/)
+travail/sources/photos-vieille-branche/

@@ -14,9 +14,14 @@ Promise.all([chargerProjets(), chargerMembres()])
     document.getElementById("retour").href =
       `membre.html?id=${encodeURIComponent(idMembre || "")}`;
 
+    // une série photo : toutes les photos l'une sous l'autre
+    const photos = projet.photos || [];
     document.getElementById("media").innerHTML = projet.video
       ? `<iframe src="${projet.video}" title="${echapper(projet.titre)}" allowfullscreen></iframe>`
-      : `<img src="${echapper(projet.image)}" alt="${echapper(projet.titre)}">`;
+      : photos.length
+        ? photos.map((p, i) =>
+            `<img class="photo-serie" src="${echapper(p)}" alt="${echapper(projet.titre)}, photo ${i + 1}" loading="lazy">`).join("")
+        : `<img src="${echapper(projet.image)}" alt="${echapper(projet.titre)}">`;
 
     const equipe = Object.entries(projet.equipe)
       .filter(([id]) => membres[id])

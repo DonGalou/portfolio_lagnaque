@@ -23,7 +23,8 @@ description: Code et données du site La Gnaque — musée en point and click (m
   sombre décalé derrière, vignettes à fin cadre bleu en grille de 3, titres chromés en image.
   Fait le 17 novembre : tuile sur TOUTE la fenêtre, panneau noir posé dessus 32 px plus bas
   (colonne transparente), police Arial gras italique, écho des liens en `text-shadow`, cadres
-  `#3434ff` 1 px. Pas d'écho sur les petites lignes grises des vignettes (illisible).
+  `#3434ff` 1 px. Pas d'écho sur les petites lignes grises des vignettes (illisible). Depuis le 24 novembre,
+  l'écho est **seulement dans la colonne de gauche** (son choix) : pas sur les liens du panneau noir.
   **Menu** en haut de la colonne, dans toutes les fenêtres du pupitre (`MENU` dans `musee.js`) :
   Accueil, Plan du musée, Qui sommes-nous ?, Mode classique ; l'entrée de la fenêtre ouverte
   est en blanc. La colonne est donc toujours visible (160 px ; essai du 23 novembre à 192 px + contour noir : il préfère l'écho d'origine, plus proche de l'inspi) ; les filtres (`#filtres`) dessous, si besoin.

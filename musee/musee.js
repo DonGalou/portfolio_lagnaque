@@ -418,7 +418,7 @@ function remplirGrille(vignettes, siVide) {
   $("grille-liste").className = "grille";
   $("grille-liste").innerHTML = vignettes.length
     ? vignettes.map(v => `
-        <a class="vignette" href="${v.lien}">
+        <a class="vignette" href="${v.lien}"${v.serie ? ` data-serie="${echapper(v.serie)}"` : ""}>
           <img src="${echapper(v.image)}" alt="" loading="lazy" decoding="async">
           <span>${echapper(v.titre)}</span>
           ${v.lignes.filter(Boolean).map(l => `<small>${echapper(l)}</small>`).join("")}
@@ -524,6 +524,7 @@ function ouvrirTravaux(m, sesOeuvres) {
       lien: `#${m.slug}/${o.slug}`,
       image: "../" + o.image,
       titre: o.titre,
+      serie: o.photos?.length ? o.slug : null,   // une série photo ouvre sa mosaïque
       lignes: [[o.date, typeDe(o), o.duree].filter(Boolean).join(" — "), o.equipe[m.id]]
     })), sesOeuvres.length
       ? "Aucune œuvre ne correspond à ce choix."
@@ -545,6 +546,13 @@ function ouvrirTravaux(m, sesOeuvres) {
     });
     afficher();
   };
+  // une série photo : sa mosaïque dans la même fenêtre, au lieu de changer de salle
+  $("grille-liste").onclick = e => {
+    const a = e.target.closest("a[data-serie]");
+    if (!a) return;
+    e.preventDefault();
+    ouvrirMosaique(m, sesOeuvres, sesOeuvres.find(o => o.slug === a.dataset.serie));
+  };
 
   // d'abord le titre propre au membre (ex. titre-travaux-garl.png),
   // sinon le titre générique avec son nom dessous, sinon le texte
@@ -554,6 +562,40 @@ function ouvrirTravaux(m, sesOeuvres) {
   ]);
   afficher();
   ouvrir("fenetre-liste");
+}
+
+// ---------- La mosaïque d'une série photo (entre « Ses travaux » et le diaporama) ----------
+const MOSAIQUE_PAR_PAGE = 9;   // 3 × 3 par page
+function ouvrirMosaique(m, sesOeuvres, o, page = 0) {
+  const nbPages = Math.ceil(o.photos.length / MOSAIQUE_PAR_PAGE);
+  const debut = page * MOSAIQUE_PAR_PAGE;
+  const pages = nbPages < 2 ? "" : `
+    <p class="mosaique-pages">
+      ${page > 0 ? `<a href="#" data-page="${page - 1}" aria-label="Page précédente">◀</a>` : `<span>◀</span>`}
+      Page ${page + 1} / ${nbPages}
+      ${page < nbPages - 1 ? `<a href="#" data-page="${page + 1}" aria-label="Page suivante">▶</a>` : `<span>▶</span>`}
+    </p>`;
+  afficherTitre(o.titre);
+  afficherColonne(null);
+  $("grille-liste").className = "mosaique";
+  $("grille-liste").innerHTML = `
+    <p class="mosaique-retour"><a href="#" data-retour>◀ Les travaux de ${echapper(m.nom)}</a></p>
+    <div class="mosaique-photos">
+      ${o.photos.slice(debut, debut + MOSAIQUE_PAR_PAGE).map((p, i) => `
+        <a href="#" data-photo="${debut + i}" aria-label="Photo ${debut + i + 1} sur ${o.photos.length}">
+          <img src="../${echapper(p)}" alt="" loading="lazy" decoding="async">
+        </a>`).join("")}
+    </div>
+    ${pages}`;
+  $("grille-liste").onclick = e => {
+    const a = e.target.closest("a[data-photo], a[data-retour], a[data-page]");
+    if (!a) return;
+    e.preventDefault();
+    if (a.dataset.retour !== undefined) ouvrirTravaux(m, sesOeuvres);
+    else if (a.dataset.page !== undefined) ouvrirMosaique(m, sesOeuvres, o, Number(a.dataset.page));
+    else ouvrirSerie(o, Number(a.dataset.photo));
+  };
+  $("grille-liste").querySelector("a[data-photo]")?.focus();
 }
 
 function ouvrirTexte(titre, html, actif = "Qui sommes-nous ?") {
@@ -649,6 +691,7 @@ function ouvrirPlan() {
 // l'œuvre en grand : la vidéo avec le son, sinon l'image
 function ouvrirOeuvre(oeuvre) {
   $("titre-video").textContent = oeuvre.titre;
+  if (oeuvre.photos && oeuvre.photos.length) return ouvrirSerie(oeuvre);
   const id = (String(oeuvre.video).match(/embed\/([\w-]{11})/) || [])[1];
   $("lecteur").innerHTML = id
     ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0"
@@ -656,6 +699,46 @@ function ouvrirOeuvre(oeuvre) {
     : `<img src="../${echapper(oeuvre.image)}" alt="${echapper(oeuvre.titre)}">`;
   ouvrir("fenetre-video");
 }
+
+// une série photo : une photo à la fois, flèches ◀ ▶ (boutons, clavier, glisser du doigt)
+let serieAller = null;
+function ouvrirSerie(oeuvre, depart = 0) {
+  const photos = oeuvre.photos;
+  let n = depart;
+  $("titre-video").textContent = oeuvre.titre;
+  $("lecteur").innerHTML = `
+    <div class="serie">
+      <img alt="">
+      <button class="serie-fleche serie-avant" aria-label="Photo précédente">◀</button>
+      <button class="serie-fleche serie-apres" aria-label="Photo suivante">▶</button>
+      <span class="serie-compte" aria-live="polite"></span>
+    </div>`;
+  const img = $("lecteur").querySelector("img");
+  const compte = $("lecteur").querySelector(".serie-compte");
+  serieAller = pas => {
+    n = (n + pas + photos.length) % photos.length;
+    img.src = "../" + photos[n];
+    img.alt = `${oeuvre.titre}, photo ${n + 1} sur ${photos.length}`;
+    compte.textContent = `${n + 1} / ${photos.length}`;
+    new Image().src = "../" + photos[(n + 1) % photos.length];   // prépare la suivante
+  };
+  $("lecteur").querySelector(".serie-avant").onclick = () => serieAller(-1);
+  $("lecteur").querySelector(".serie-apres").onclick = () => serieAller(1);
+  let x0 = null;
+  img.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  img.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].clientX - x0;
+    if (x0 !== null && Math.abs(dx) > 40) serieAller(dx < 0 ? 1 : -1);
+    x0 = null;
+  });
+  serieAller(0);
+  ouvrir("fenetre-video");
+}
+document.addEventListener("keydown", e => {
+  if (!serieAller || $("fenetre-video").hidden || !$("lecteur").querySelector(".serie")) return;
+  if (e.key === "ArrowLeft") serieAller(-1);
+  if (e.key === "ArrowRight") serieAller(1);
+});
 
 // un tableau du hall en grand, avec son cartel
 function ouvrirTableau(t) {
@@ -733,7 +816,7 @@ function lieuOeuvre(m, o) {
              <ul>${equipe}</ul>`,
     principale: ["Ecran"],
     actions: {
-      Ecran: { etiquette: o.video ? "Regarder" : "Agrandir", oeuvre: o, faire: () => ouvrirOeuvre(o) }
+      Ecran: { etiquette: o.video ? "Regarder" : o.photos?.length ? "Voir les photos" : "Agrandir", oeuvre: o, faire: () => ouvrirOeuvre(o) }
     }
   };
 }

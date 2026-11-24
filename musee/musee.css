@@ -382,13 +382,14 @@ body {
 .fenetre-colonne { padding: 16px 12px; }
 .fenetre-colonne ul { list-style: none; display: grid; gap: 10px; }
 
-/* les liens : vert fluo, gras italique, avec un « écho » sombre décalé derrière */
+/* les liens : vert fluo, gras italique ; l'« écho » sombre décalé derrière
+   seulement dans la colonne de gauche (sur fond noir, il brouillait le texte) */
 .fenetre a {
   color: var(--vert);
   font-style: italic;
   font-weight: bold;
-  text-shadow: 1px 1px 0 #000, 5px 4px 0 #1a1a1a, 6px 5px 0 #4a4a4a;
 }
+.fenetre-colonne a { text-shadow: 1px 1px 0 #000, 5px 4px 0 #1a1a1a, 6px 5px 0 #4a4a4a; }
 .fenetre-colonne a::before { content: "☺ "; }   /* provisoire : tes petites icônes */
 
 /* le menu en haut de la colonne : gros liens, comme sur la page perso de l'inspi */
@@ -526,6 +527,34 @@ body {
 }
 .lecteur iframe { width: 100%; height: 100%; border: 0; display: block; }
 .lecteur img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+/* mosaïque d'une série photo : 3 colonnes de carrés serrés, même sur téléphone */
+.mosaique-retour { margin: 0 0 14px; }
+.mosaique-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.mosaique-photos a { display: block; }
+.mosaique-photos img {
+  width: 100%; aspect-ratio: 1; object-fit: cover; display: block;
+  border: 1px solid #3434ff;
+}
+.mosaique-photos a:hover img, .mosaique-photos a:focus-visible img { border-color: var(--vert); }
+.mosaique-pages { text-align: center; margin: 14px 0 0; color: #ccc; }
+.mosaique-pages a, .mosaique-pages span { display: inline-block; padding: 4px 12px; }
+.mosaique-pages span { color: #555; }
+
+/* série photo : flèches sur les côtés, compteur en bas */
+.serie { position: relative; width: 100%; height: 100%; }
+.serie-fleche {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.55); color: var(--vert); border: 1px solid #3434ff;
+  font-size: 22px; width: 44px; height: 56px; cursor: pointer;
+}
+.serie-fleche:hover, .serie-fleche:focus-visible { background: #000; color: #fff; }
+.serie-avant { left: 8px; }
+.serie-apres { right: 8px; }
+.serie-compte {
+  position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.6); color: #ccc; font-size: 13px; padding: 2px 8px;
+}
 
 .vide { color: #999; font-style: italic; text-align: center; padding: 24px 0; }
 

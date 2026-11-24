@@ -64,6 +64,11 @@ collections:
               - {label: "Date de tri (ex: 2026-05)", name: "dateTri", widget: "string"}
               - {label: "Description", name: "description", widget: "text"}
               - {label: "Image de couverture", name: "image", widget: "image"}
+              - label: "Photos de la série (séries photo seulement, dans l'ordre)"
+                name: "photos"
+                widget: "list"
+                required: false
+                field: {label: "Photo", name: "photo", widget: "image"}
               - {label: "Lien vidéo (YouTube embed)", name: "video", widget: "string", required: false}
               - label: "Équipe"
                 name: "equipe"

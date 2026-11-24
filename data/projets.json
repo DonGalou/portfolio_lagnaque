@@ -457,6 +457,40 @@
           ]
         }
       ]
+    },
+    {
+      "titre": "Photographies",
+      "type": "photo",
+      "disciplines": [
+        "Photo"
+      ],
+      "date": "2025",
+      "dateTri": "2025",
+      "description": "Courte description du projet.",
+      "image": "images/projets/projet17.jpg",
+      "photos": [
+        "images/projets/vieille-branche-photos/01.jpg",
+        "images/projets/vieille-branche-photos/02.jpg",
+        "images/projets/vieille-branche-photos/03.jpg",
+        "images/projets/vieille-branche-photos/04.jpg",
+        "images/projets/vieille-branche-photos/05.jpg",
+        "images/projets/vieille-branche-photos/06.jpg",
+        "images/projets/vieille-branche-photos/07.jpg",
+        "images/projets/vieille-branche-photos/08.jpg",
+        "images/projets/vieille-branche-photos/09.jpg",
+        "images/projets/vieille-branche-photos/10.jpg",
+        "images/projets/vieille-branche-photos/11.jpg"
+      ],
+      "video": "",
+      "equipe": [
+        {
+          "membre": "membre3",
+          "role": "Photographe",
+          "roles": [
+            "Photographie"
+          ]
+        }
+      ]
     }
   ]
 }
