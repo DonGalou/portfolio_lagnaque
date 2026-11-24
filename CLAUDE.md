@@ -37,16 +37,17 @@ classique comme « mode classique ».
 
 ## Où on en est
 
-- Branche **`essais/planche-style`**, 33 commits au-dessus de `main` (dernier le 24 novembre :
-  le son, `1775faf`, **pas poussé**). `main` = site en ligne, intact (tag `site-simple`).
-  Branche poussée sur GitHub le 24 novembre avant le son (aperçu Cloudflare
-  `essais-planche-style.portfolio-lagnaque.pages.dev` pour les testeurs, `main` intact).
+- Branche **`essais/planche-style`**, 36 commits au-dessus de `main` (24 novembre : le son,
+  puis moins d'overlay). `main` = site en ligne, intact (tag `site-simple`).
+  **Branche poussée sur GitHub le 24 novembre, son et overlay compris** (aperçu Cloudflare
+  `essais-planche-style.portfolio-lagnaque.pages.dev` pour les testeurs, `main` intact ;
+  sans les fichiers son, donc muet).
 - **Son du musée** (24 novembre, commité ; skill `musee-son`) : `musee/son.js`, ambiance de
   nuit en boucle, clics, porte qui s'ouvre en entrant / se ferme en sortant **dans le noir**
   puis 4 pas, détails surnaturels, « Son : oui / non » dans le menu. Sons tirés de **Myst / Uru**
   (droits de Cyan) : il veut les garder pour le vrai site ; risque dit une fois, ne pas
   insister. En attendant, `sons/musee/` et `travail/sources/sons/` sont **hors Git** (aperçu muet).
-- **Moins d'overlay** (24 novembre, pas commité) : par-dessus la scène, seulement « ◀ Retour »
+- **Moins d'overlay** (24 novembre, commité) : par-dessus la scène, seulement « ◀ Retour »
   et le cartel ; logo, nom du lieu en haut, Mode classique et Son retirés (les deux derniers
   sont dans le menu des fenêtres).
 - **Œuvres de Vieille Branche** (22-24 novembre, commité) : vidéos *Festival 2030* et *Grunt
