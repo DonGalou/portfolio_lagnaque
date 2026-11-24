@@ -15,7 +15,8 @@
 
 | Fichier / dossier | Rôle |
 |---|---|
-| `musee/` | la page du musée (`index.html`, `musee.css`, `musee.js`) |
+| `musee/` | la page du musée (`index.html`, `musee.css`, `musee.js`, et `son.js` : le son, réglages en haut) |
+| `sons/musee/` | les sons du musée en `.mp3` (ambiance, clics, porte, pas…), **hors Git pour l'instant** |
 | `images/musee/salles/` | les rendus Blender des salles (`salle-modele.png`, `salle-hall.png`…) |
 | `images/musee/ciel/` | les calques du ciel (`ciel-fond.png`, `ciel-etoiles.png`…) |
 | `images/musee/interface/` | les visuels de la fenêtre du pupitre (titres, tuile, icônes) |
@@ -38,6 +39,7 @@
 | `travail/sources/hall/` | photos d'origine du hall (cabine, portant, hall vide) et leurs crédits (`credits.txt`) |
 | `travail/sources/tableaux/` | les peintures et les cadres d'origine des tableaux du hall, et leurs crédits (`credits.txt`) |
 | `travail/sources/plan/pictos/` | les pictos ISO 7010 du plan et leurs crédits |
+| `travail/sources/sons/` | les sons d'origine (`.wav`), hors Git |
 | `travail/sources/inspi/` | croquis et images d'inspiration (hall, fenêtre) |
 | `travail/sources/photos/` | tes photos de balade et la liste à photographier |
 | `outils/blender/` | les scripts Blender (`salle_modele.py`, `salle_hall.py`, `mesurer_zones.py`, `titre_chrome.py`, `puce_etoile.py`) |

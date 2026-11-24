@@ -2,7 +2,7 @@
 
 Ce carnet remplace l'historique des discussions précédentes. Il est volontairement court : le
 détail est dans les **skills** (`.claude/skills/`), à charger selon le sujet (liste en bas).
-État au **22 novembre 2026**.
+État au **24 novembre 2026**.
 
 ## Le projet
 
@@ -37,10 +37,15 @@ classique comme « mode classique ».
 
 ## Où on en est
 
-- Branche **`essais/planche-style`**, 30 commits au-dessus de `main` (dernier le 23 novembre :
-  tableaux du hall, `32e6d8f`). `main` = site en ligne, intact (tag `site-simple`).
-  **Branche poussée sur GitHub le 24 novembre** (aperçu Cloudflare
+- Branche **`essais/planche-style`**, 33 commits au-dessus de `main` (dernier le 24 novembre :
+  le son, `1775faf`, **pas poussé**). `main` = site en ligne, intact (tag `site-simple`).
+  Branche poussée sur GitHub le 24 novembre avant le son (aperçu Cloudflare
   `essais-planche-style.portfolio-lagnaque.pages.dev` pour les testeurs, `main` intact).
+- **Son du musée** (24 novembre, commité ; skill `musee-son`) : `musee/son.js`, ambiance de
+  nuit en boucle, clics, porte qui s'ouvre en entrant / se ferme en sortant **dans le noir**
+  puis 4 pas, détails surnaturels, bouton « Son : oui / non ». Sons tirés de **Myst / Uru**
+  (droits de Cyan) : il veut les garder pour le vrai site ; risque dit une fois, ne pas
+  insister. En attendant, `sons/musee/` et `travail/sources/sons/` sont **hors Git** (aperçu muet).
 - **Œuvres de Vieille Branche** (22-24 novembre, commité) : vidéos *Festival 2030* et *Grunt
   Festival* (YouTube, rôles au masculin) + **série photo** « Photographies » (11 photos, titre et
   date 2025 provisoires) : champ `photos` dans `projets.json`, mosaïque 3 × 3 paginée dans « Ses
@@ -94,7 +99,9 @@ classique comme « mode classique ».
    l'instant un texte « Bientôt »). ~~Tableaux du fond~~ (faits le 23 novembre).
    Puis les salles des membres et la salle d'œuvre : **cadre ou télé pour les vidéos** (à
    proposer étape par étape : écran au mur, puis habillage de la fenêtre vidéo).
-6. Alléger les images (c'est lui qui réexporte) et mettre en ligne : suivre `MISE-EN-LIGNE.md`.
+6. Son : `fermer.mp3` (fermeture des fenêtres) et ambiances propres aux salles, si envie ;
+   décider de la publication des sons Myst (accord de Cyan, équivalents CC0 ou tels quels).
+7. Alléger les images (c'est lui qui réexporte) et mettre en ligne : suivre `MISE-EN-LIGNE.md`.
 
 Questions ouvertes : esthétique de la fenêtre du pupitre, tri « Sélection », texte de présentation
 (skill `musee-site`).
@@ -105,6 +112,7 @@ Questions ouvertes : esthétique de la fenêtre du pupitre, tri « Sélection »
 |---|---|
 | `musee-blender` | Blender, salles, rendus, zones, textures, titres chromés, Photoshop |
 | `musee-site` | code HTML/CSS/JS, données des œuvres et membres, `/admin`, serveur local |
+| `musee-son` | son, ambiance, bruits, pas, porte, bouton Son |
 | `mise-en-ligne` | commit, fusion, push, publication, poids des images |
 | `carnet` | fin d'étape, mise à jour de ce carnet, conseils de consommation |
 

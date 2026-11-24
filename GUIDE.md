@@ -152,6 +152,20 @@ n'est pas mise en ligne. D'ici là, demande à Claude d'ajouter le membre dans `
 
 ---
 
+## 7 bis. Le son du musée
+
+- **Régler** (volumes, nombre de pas, vitesse de marche, durée du noir à la porte…) : tout est
+  en haut de `musee/son.js`, avec une explication à côté de chaque chiffre. Change, enregistre,
+  recharge le musée (Ctrl + F5) et **clique une fois** : le son ne démarre qu'au premier clic.
+- **Ajouter ou changer un son** : dépose l'original dans `travail/sources/sons/` et dis à Claude
+  ce qu'il doit faire (porte, clic, ambiance d'une salle…) : il le convertit en `.mp3` dans
+  `sons/musee/`. Plusieurs fichiers pour un même rôle = le site en tire un au hasard.
+- Le bouton **« Son : oui / non »** en haut à droite coupe tout ; le navigateur s'en souvient.
+
+⚠️ Les sons ne sont pas dans Git (voir `.gitignore`) : en ligne, le musée est muet pour l'instant.
+
+---
+
 ## 8. Quand quelque chose ne marche pas
 
 | Ce que tu vois | La cause habituelle |

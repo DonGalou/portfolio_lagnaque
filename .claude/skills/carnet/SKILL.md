@@ -13,6 +13,7 @@ Le carnet remplace l'historique des discussions : une nouvelle discussion ne sai
 | `CLAUDE.md` | le projet, comment travailler avec l'utilisateur, les règles de sécurité, où on en est, à faire | toujours |
 | `.claude/skills/musee-blender/` | Blender : décisions visuelles, scripts, zones, pièges | à la demande |
 | `.claude/skills/musee-site/` | code, données, `/admin`, parcours, fenêtre du pupitre | à la demande |
+| `.claude/skills/musee-son/` | le son du musée : `son.js`, fichiers, droits des sons Myst | à la demande |
 | `.claude/skills/mise-en-ligne/` | Git, publication, `/admin` en ligne, poids des images | à la demande |
 | `.claude/skills/carnet/` | ce mode d'emploi | à la demande |
 
