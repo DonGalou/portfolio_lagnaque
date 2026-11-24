@@ -99,6 +99,27 @@ convertir en maillage). Pas de Python installé sur la machine en dehors de Blen
   E001 / F001 / F005 / E007, « Vous êtes ici » masqué). Noms en Arial gras 44 px, salles libres
   « ? ». Pictos et crédits (domaine public) : `travail/sources/plan/pictos/`.
 
+## Tableaux du hall (23 novembre)
+
+- `salle_hall.py` : `AVEC_TABLEAUX = False` → le mur du fond est nu (les tableaux sont des
+  calques). Le hall du site = **centre exact** du rendu 2880 (480 px coupés de chaque côté) :
+  on peut recadrer soi-même un nouveau rendu (`travail/sources/hall/hall-vide.png`) avec ffmpeg.
+- `outils/photoshop/tableaux_hall.jsx` (lancé par COM, cf. plus haut) : ouvre les cadres de
+  `travail/sources/tableaux/` (`cadre 1/2/3`), les détoure à la baguette (fond **et** intérieur ;
+  `Empty-frame.png` avait un fond et un intérieur blancs malgré sa catégorie « transparent »),
+  les **rallonge** au format de la peinture (coupe au milieu, écarte, comble avec une bande du
+  montant), glisse la peinture dessous, et crée `travail/photoshop/hall-tableaux.psd` (groupes
+  cadre + peinture en objets dynamiques). Ne remplace pas un `.psd` existant. Ombre = style
+  « Ombre portée » sur chaque groupe (angle 105°, 7 px, flou 5, brun foncé Produit 55 %), calée
+  sur l'ombre des anciens cadres Blender. Placement validé : centres alignés à y ≈ 400, dans le mur
+  libre entre portant (x ≈ 760) et cabine (x ≈ 1550).
+- Pièges du script : `Folder.getFiles` ne prend pas de RegExp (passer une fonction) ;
+  `duplicate()` vers un groupe d'un autre document → dupliquer vers le document puis `move` ;
+  Photoshop « occupé » (RPC_E_SERVERCALL_RETRYLATER) = une boîte de dialogue ouverte chez lui.
+- Commons : les cadres du **Rijksmuseum** sont CC0, photographiés de face sur fond gris
+  (catégorie *Gilded frames in the Rijksmuseum Amsterdam*). L'API répond « too many requests »
+  après une dizaine d'appels rapprochés : il télécharge lui-même.
+
 ## Images (repères, détails dans `GUIDE.md` section 2)
 
 Rendus de salle : PNG (transparence), alléger en 256 couleurs (*Image > Mode > Couleurs indexées*).

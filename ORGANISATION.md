@@ -19,6 +19,8 @@
 | `images/musee/salles/` | les rendus Blender des salles (`salle-modele.png`, `salle-hall.png`…) |
 | `images/musee/ciel/` | les calques du ciel (`ciel-fond.png`, `ciel-etoiles.png`…) |
 | `images/musee/interface/` | les visuels de la fenêtre du pupitre (titres, tuile, icônes) |
+| `images/musee/hall/` | les calques posés sur les salles : cabine, portant, tableaux du hall, borne de la salle modèle |
+| `images/musee/tableaux/` | les tableaux du hall en grand (pour le jour où ils seront cliquables) |
 | `images/musee/plan/` | le plan du musée affiché par le site (`plan.png`, export de `travail/photoshop/plan.psd`) |
 | `data/musee/` | les zones cliquables de chaque salle (`zones-<salle>.json`, créés par Blender) |
 
@@ -34,10 +36,12 @@
 | `travail/blender/textures/sources/` | les images d'origine (ambientCG) ; `telechargements/` = archives complètes, hors Git |
 | `travail/photoshop/` | tous les fichiers Photoshop (`.psd`) : ciel, hall, cabine, plan, fermer, petite case, bois, murs ; et `puce-grande.png` (grande étoile avant réduction) |
 | `travail/sources/hall/` | photos d'origine du hall (cabine, portant, hall vide) et leurs crédits (`credits.txt`) |
+| `travail/sources/tableaux/` | les peintures et les cadres d'origine des tableaux du hall, et leurs crédits (`credits.txt`) |
 | `travail/sources/plan/pictos/` | les pictos ISO 7010 du plan et leurs crédits |
 | `travail/sources/inspi/` | croquis et images d'inspiration (hall, fenêtre) |
 | `travail/sources/photos/` | tes photos de balade et la liste à photographier |
 | `outils/blender/` | les scripts Blender (`salle_modele.py`, `salle_hall.py`, `mesurer_zones.py`, `titre_chrome.py`, `puce_etoile.py`) |
+| `outils/photoshop/` | les scripts Photoshop (`tableaux_hall.jsx` : détoure et rallonge les cadres, pose les peintures sur le hall) |
 | `outils/serveur-local.js` | pour voir le site sur ton ordinateur : `node outils/serveur-local.js` |
 | `essais/` | les anciennes pages d'essai (planche de style, squelette) |
 

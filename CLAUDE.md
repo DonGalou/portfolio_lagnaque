@@ -37,9 +37,21 @@ classique comme « mode classique ».
 
 ## Où on en est
 
-- Branche **`essais/planche-style`**, 26 commits au-dessus de `main` (dernier le 22 novembre :
-  borne posée sur la salle modèle). `main` = site en ligne, intact (tag `site-simple`).
-  **Branche poussée sur GitHub le 22 novembre** (aperçu Cloudflare pour les testeurs, `main` intact).
+- Branche **`essais/planche-style`**, 30 commits au-dessus de `main` (dernier le 23 novembre :
+  tableaux du hall, `32e6d8f`). `main` = site en ligne, intact (tag `site-simple`).
+  **Branche poussée sur GitHub le 24 novembre** (aperçu Cloudflare
+  `essais-planche-style.portfolio-lagnaque.pages.dev` pour les testeurs, `main` intact).
+- **Œuvres de Vieille Branche** (22-24 novembre, commité) : vidéos *Festival 2030* et *Grunt
+  Festival* (YouTube, rôles au masculin) + **série photo** « Photographies » (11 photos, titre et
+  date 2025 provisoires) : champ `photos` dans `projets.json`, mosaïque 3 × 3 paginée dans « Ses
+  travaux », diaporama ◀ ▶ (skill `musee-site`). Copies JPG dans `images/projets/vieille-branche-photos/`,
+  originaux dans `travail/sources/photos-vieille-branche/` (ignorés par Git, trop lourds).
+- **Tableaux du hall** (23 novembre, commité) : vrais cadres photo détourés + peintures du
+  domaine public (Goya *El aquelarre*, *La lampe du diable* ; Böcklin *L'Île des morts*), calques
+  avec ombre portée, **pas cliquables pour l'instant** (son choix). Montage par script Photoshop,
+  détail : skills `musee-site` et `musee-blender`. Prochaine étape : la même idée (vrai cadre ou
+  télé) pour les vidéos des salles des membres, l'affichage actuel (écran au mur, YouTube en grand)
+  étant jugé moche.
 - **Plan du musée fini** (21-22 novembre) : plan d'évacuation absurde (aucune sortie, salles
   libres « ? », légende avec sortie de secours et point de rassemblement), dans sa propre
   fenêtre, salles cliquables, gommette « Vous êtes ici » qui clignote. Code : skill
@@ -71,8 +83,7 @@ classique comme « mode classique ».
    commités le 17 novembre (détail dans le skill `musee-site`).
 3. ~~Données~~ : durées et disciplines faites (Life et GLORIA = Clip), texte des rôles harmonisé
    au genré (« Réalisatrice, cadreuse… ») le 17 novembre. Rôles à faire confirmer par les membres.
-   Vieille Branche n'a encore aucune œuvre : une vidéo à ajouter, et des photos (question à part :
-   comment présenter des photos dans le musée).
+   ~~Œuvres de Vieille Branche~~ (24 novembre ; titre de la série photo à confirmer).
 4. Pupitre : **photo détourée** comme la cabine (22 novembre) = borne Internet d'aéroport, domaine
    public, `travail/sources/pupitre/` (+ `credits.txt`). **Écran pixellisé gardé tel quel** (il
    aime ce flou « censuré »). Pied coupé par le bas du cadre (pas
@@ -80,8 +91,9 @@ classique comme « mode classique ».
    couleurs + groupe « Ombre borne » (fait par script). **Posée sur le site le 22 novembre** (calque `CALQUES_MODELE`, halo, zone à la main ; skill `musee-site`). Porte gothique (après la balade photo).
 5. L'accueil : ~~hall, cabine, portant~~, ~~grain~~ (essayé, sans), ~~guichet~~ (fondu dans « Qui sommes-nous ? » le 23 novembre, fenêtre « Choisir une salle » retirée : le plan la remplace), ~~plan du
    musée~~ (faits les 21-22 novembre). Reste : clic portant = vraie boutique t-shirts (pour
-   l'instant un texte « Bientôt »), tableaux peints dans le fond (encore gris sur le site).
-   Puis les salles des membres et la salle d'œuvre.
+   l'instant un texte « Bientôt »). ~~Tableaux du fond~~ (faits le 23 novembre).
+   Puis les salles des membres et la salle d'œuvre : **cadre ou télé pour les vidéos** (à
+   proposer étape par étape : écran au mur, puis habillage de la fenêtre vidéo).
 6. Alléger les images (c'est lui qui réexporte) et mettre en ligne : suivre `MISE-EN-LIGNE.md`.
 
 Questions ouvertes : esthétique de la fenêtre du pupitre, tri « Sélection », texte de présentation
