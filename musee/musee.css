@@ -257,7 +257,10 @@ body {
   gap: 12px;
   pointer-events: none;
 }
-.barre a { pointer-events: auto; }
+.barre a, .barre button { pointer-events: auto; }
+/* le bouton du son : même allure que les liens de la barre */
+.barre-son { border: 0; font-family: inherit; cursor: pointer; }
+.barre-son[aria-pressed="false"] { color: #888; }
 .barre-logo img { width: 90px; display: block; }
 /* où l'on est : "Le hall", "Salle 01 — Garl"… */
 .barre-lieu {

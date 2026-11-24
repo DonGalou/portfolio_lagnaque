@@ -8,5 +8,10 @@ travail/blender/textures/sources/telechargements/
 .claude/*
 !.claude/skills/
 
+# Sons du musée (extraits des jeux Myst / Uru, de Cyan) : gardés hors de Git en attendant
+# de décider comment les publier. Retirer ces lignes le jour où ils doivent partir en ligne.
+sons/musee/
+travail/sources/sons/
+
 # Photos originales (trop lourdes pour le site : copies allégées dans images/projets/vieille-branche-photos/)
 travail/sources/photos-vieille-branche/

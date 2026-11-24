@@ -369,7 +369,7 @@ function figerArrierePlan(fige) {
 
 function ouvrir(id) {
   // si la fenêtre est déjà ouverte (clic dans son menu), on garde ce qui l'avait ouverte
-  if ($(id).hidden) declencheur = document.activeElement;
+  if ($(id).hidden) { declencheur = document.activeElement; Son.jouer("ouvrir"); }
   $(id).hidden = false;
   figerArrierePlan(true);
   $(id).querySelector(".fermer").focus();
@@ -378,7 +378,11 @@ function ouvrir(id) {
 function fermer(fond, rendreFocus = true) {
   if (fond.hidden) return;
   fond.hidden = true;
-  if (fond.id === "fenetre-video") $("lecteur").innerHTML = "";   // coupe le son
+  if (rendreFocus) Son.jouer("fermer");      // (pas quand on change de lieu : on entend les pas)
+  if (fond.id === "fenetre-video") {
+    $("lecteur").innerHTML = "";             // coupe le son de la vidéo
+    Son.baisser(false);                      // et l'ambiance revient
+  }
   if (!document.querySelector(".fenetre-fond:not([hidden])")) figerArrierePlan(false);
   if (rendreFocus && declencheur && document.contains(declencheur)) declencheur.focus();
 }
@@ -697,6 +701,7 @@ function ouvrirOeuvre(oeuvre) {
     ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0"
          title="${echapper(oeuvre.titre)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`
     : `<img src="../${echapper(oeuvre.image)}" alt="${echapper(oeuvre.titre)}">`;
+  if (id) Son.baisser(true);   // la vidéo a son propre son : l'ambiance s'efface
   ouvrir("fenetre-video");
 }
 
@@ -825,6 +830,7 @@ function lieuOeuvre(m, o) {
 // 4. Naviguer : lire l'adresse (#…) et changer de lieu, avec un fondu
 // ============================================================
 let premierAffichage = true;
+let profondeurPrecedente = 0;   // pour savoir si on entre ou si on sort (bruit de porte)
 
 async function aller() {
   const [sm, so] = decodeURIComponent(location.hash.slice(1)).split("/").filter(Boolean);
@@ -833,10 +839,19 @@ async function aller() {
   const l = o ? lieuOeuvre(m, o) : m ? lieuMembre(m) : lieuAccueil();
 
   toutFermer();
+  Son.lieu(l.scene);                  // l'ambiance du lieu (son.js)
   const voile = $("voile");
+  // avec le son, l'écran reste un moment noir le temps que la porte s'ouvre (PORTE.noir dans son.js)
+  // on entre (plus loin : hall 0 → salle 1 → œuvre 2, ou salle à salle) ou on sort (retour en arrière)
+  const profondeur = o ? 2 : m ? 1 : 0;
+  const sens = profondeur < profondeurPrecedente ? "sortir" : "entrer";
+  profondeurPrecedente = profondeur;
+  let finDuNoir = 0;
   if (!premierAffichage) {
+    Son.marcher(sens);                // la porte et quelques pas, pendant le fondu au noir
     voile.classList.add("noir");
     await new Promise(r => setTimeout(r, 250));
+    finDuNoir = performance.now() + Son.noir(sens) * 1000;
   }
 
   const renduPropre = await afficherRendu(l.scene);
@@ -854,6 +869,9 @@ async function aller() {
   afficherPlaque(l.plaque);
   document.title = l.lieu + " — La Gnaque";
 
+  // (la nouvelle salle se prépare pendant le noir ; on attend juste ce qui reste)
+  const reste = finDuNoir - performance.now();
+  if (reste > 0) await new Promise(r => setTimeout(r, reste));
   voile.classList.remove("noir");
   // au clavier : si le focus s'est perdu (le lien cliqué a disparu), on le pose
   // sur la première zone du nouveau lieu, pour ne pas repartir du haut de la page

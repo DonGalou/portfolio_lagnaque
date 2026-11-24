@@ -57,6 +57,8 @@
     <span class="barre-lieu" id="lieu" aria-live="polite"></span>
     <a href="#" class="barre-lien" id="retour" hidden>◀ Retour</a>
     <a href="../index.html" class="barre-lien" id="classique">Mode classique</a>
+    <!-- couper / remettre le son (son.js), mémorisé d'une visite à l'autre -->
+    <button class="barre-lien barre-son" id="bouton-son" aria-pressed="true">Son : oui</button>
   </nav>
 
   <!-- téléphone tenu droit : on peut faire glisser la salle (musee.js, "Glisser du doigt") -->
@@ -96,6 +98,7 @@
   <div class="grain" id="grain" aria-hidden="true"></div>
 
   <script src="../donnees.js"></script>
+  <script src="son.js"></script>
   <script src="musee.js"></script>
 </body>
 </html>
