@@ -342,11 +342,12 @@ scene.addEventListener("focusin", e => {
 });
 addEventListener("resize", () => { poserDecalage(decalage); montrerIndiceGlisser(); });
 
+let lienClassique = "../index.html";   // la page du site classique qui correspond au lieu (menu)
 function afficherBarre(lieu, retour, classique) {
   $("lieu").textContent = lieu;
   $("retour").hidden = retour === null;
   if (retour !== null) $("retour").href = retour;
-  $("classique").href = classique;
+  lienClassique = classique;
 }
 
 function afficherPlaque(html) {
@@ -437,11 +438,15 @@ const MENU = [
     faire: () => { if (location.hash.length > 1) location.hash = ""; else toutFermer(); } },
   { nom: "Plan du musée", faire: () => ouvrirPlan() },
   { nom: "Qui sommes-nous ?", faire: () => ouvrirPresentation() },
-  { nom: "Mode classique", lien: () => $("classique").href }   // la même page que la barre du haut
+  { nom: "Mode classique", lien: () => lienClassique },   // la page classique du lieu actuel
+  // couper / remettre le son (son.js) ; le nom change avec l'état
+  { nom: () => Son.etiquette(), son: true,
+    faire: a => { Son.basculer(); a.textContent = Son.etiquette(); } }
 ];
 // actif : le nom de l'entrée qui correspond à la fenêtre ouverte (mise en avant)
 function afficherMenu(actif) {
   $("menu-fenetre").innerHTML = MENU.map((e, i) => {
+    if (e.son) return `<li><a href="#" role="button" data-menu="${i}">${echapper(e.nom())}</a></li>`;
     const courant = e.nom === actif ? ` class="actif" aria-current="page"` : "";
     return e.lien
       ? `<li><a href="${echapper(e.lien())}"${courant}>${echapper(e.nom)}</a></li>`
@@ -452,7 +457,7 @@ $("menu-fenetre").onclick = e => {
   const a = e.target.closest("a[data-menu]");
   if (!a) return;
   e.preventDefault();
-  MENU[a.dataset.menu].faire();
+  MENU[a.dataset.menu].faire(a);
 };
 
 // ---------- La fenêtre "Ses travaux" : trier et filtrer dans la colonne ----------

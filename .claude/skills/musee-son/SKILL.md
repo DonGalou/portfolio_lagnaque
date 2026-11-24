@@ -32,8 +32,10 @@ Fait le 24 novembre 2026, commité (`1775faf`, branche `essais/planche-style`).
   jusqu'à `finDuNoir`, la salle se prépare dessous. Son coupé : fondu normal de 0,25 s.
 - **Surnaturel** : un son au hasard toutes les 30 à 90 s, très bas, un peu à gauche ou à
   droite (`StereoPanner`), jamais pendant une vidéo ni onglet caché.
-- **Bouton « Son : oui / Son : non »** (`#bouton-son` dans la barre, gris quand coupé),
-  mémorisé dans `localStorage` (`musee-son`). Onglet caché = moteur suspendu.
+- **« Son : oui / Son : non »** : dernière entrée du menu des fenêtres (`MENU` dans `musee.js`,
+  `Son.basculer()` / `Son.etiquette()`) ; plus de bouton dans la barre depuis le 24 novembre
+  (le moins possible par-dessus la scène). Mémorisé dans `localStorage` (`musee-son`).
+  Onglet caché = moteur suspendu.
 
 ## Les fichiers
 

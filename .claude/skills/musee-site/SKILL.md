@@ -16,7 +16,11 @@ description: Code et données du site La Gnaque — musée en point and click (m
   premier glisser. Pas de 2e rendu « bigo ».
 - Une œuvre à plusieurs membres apparaît chez chacun ; une seule salle d'œuvre ; Retour se
   souvient d'où l'on vient ; noms de l'équipe cliquables sur le cartel.
-- Le site classique reste disponible comme « mode classique » (lien dans la barre du musée).
+- Le site classique reste disponible comme « mode classique » (entrée du menu des fenêtres).
+- **Le moins possible par-dessus la scène** (24 novembre, son choix) : la barre n'a plus que
+  « ◀ Retour » (hors du hall). Logo retiré ; nom du lieu gardé seulement pour les lecteurs
+  d'écran (`.barre-lieu` invisible) : c'est le **cartel** (`#plaque`) qui le montre ; Mode
+  classique (`lienClassique`) et « Son : oui / non » sont dans `MENU`.
 - **Fenêtre du pupitre** inspirée d'une page perso « gallery » (capture : `travail/sources/inspi/inspi-fenetre.jpg`) :
   fond noir, colonne et bandeau du haut en pavés violet-gris biseautés (tuile), puces = smiley
   jaune-vert dans un petit bouton gris biseauté, liens vert fluo gras italique avec un « écho »

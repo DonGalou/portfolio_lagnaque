@@ -43,9 +43,12 @@ classique comme « mode classique ».
   `essais-planche-style.portfolio-lagnaque.pages.dev` pour les testeurs, `main` intact).
 - **Son du musée** (24 novembre, commité ; skill `musee-son`) : `musee/son.js`, ambiance de
   nuit en boucle, clics, porte qui s'ouvre en entrant / se ferme en sortant **dans le noir**
-  puis 4 pas, détails surnaturels, bouton « Son : oui / non ». Sons tirés de **Myst / Uru**
+  puis 4 pas, détails surnaturels, « Son : oui / non » dans le menu. Sons tirés de **Myst / Uru**
   (droits de Cyan) : il veut les garder pour le vrai site ; risque dit une fois, ne pas
   insister. En attendant, `sons/musee/` et `travail/sources/sons/` sont **hors Git** (aperçu muet).
+- **Moins d'overlay** (24 novembre, pas commité) : par-dessus la scène, seulement « ◀ Retour »
+  et le cartel ; logo, nom du lieu en haut, Mode classique et Son retirés (les deux derniers
+  sont dans le menu des fenêtres).
 - **Œuvres de Vieille Branche** (22-24 novembre, commité) : vidéos *Festival 2030* et *Grunt
   Festival* (YouTube, rôles au masculin) + **série photo** « Photographies » (11 photos, titre et
   date 2025 provisoires) : champ `photos` dans `projets.json`, mosaïque 3 × 3 paginée dans « Ses

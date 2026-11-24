@@ -257,22 +257,16 @@ body {
   gap: 12px;
   pointer-events: none;
 }
-.barre a, .barre button { pointer-events: auto; }
-/* le bouton du son : même allure que les liens de la barre */
-.barre-son { border: 0; font-family: inherit; cursor: pointer; }
-.barre-son[aria-pressed="false"] { color: #888; }
-.barre-logo img { width: 90px; display: block; }
-/* où l'on est : "Le hall", "Salle 01 — Garl"… */
+.barre a { pointer-events: auto; }
+/* où l'on est ("L'accueil", "Salle 01 — Garl"…) : invisible, seulement lu par les lecteurs
+   d'écran (le cartel le montre déjà, et on veut le moins possible par-dessus la scène) */
 .barre-lieu {
-  flex: 1;
-  color: #fff;
-  font-size: 13px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  text-shadow: 1px 1px 0 #000;
-  white-space: nowrap;
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
-  text-overflow: ellipsis;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .barre-lien {
   color: var(--vert);
@@ -577,11 +571,8 @@ body {
   .filtre .filtres-titre { margin-top: 0; }
   .filtre-large { grid-column: 1 / -1; margin-top: 10px; }
   .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  .barre-logo img { width: 70px; }
-  .barre { flex-wrap: wrap; }
-  .barre-lieu { order: 3; flex-basis: 100%; }
-  /* la plaque passe en haut, dans le ciel, pour ne pas cacher le pupitre */
-  .plaque { top: 104px; bottom: auto; right: 16px; max-width: none; font-size: 12px; padding: 8px 12px; }
+  /* la plaque passe en haut, dans le ciel, sous « Retour », pour ne pas cacher le pupitre */
+  .plaque { top: 52px; bottom: auto; right: 16px; max-width: none; font-size: 12px; padding: 8px 12px; }
   .plaque strong { font-size: 14px; }
 }
 
@@ -589,5 +580,4 @@ body {
 @media (max-height: 450px) {
   .plaque { max-width: 240px; font-size: 11px; padding: 6px 10px; }
   .plaque strong { font-size: 13px; }
-  .barre-logo img { width: 60px; }
 }

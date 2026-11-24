@@ -238,7 +238,7 @@ const Son = (() => {
     busAmbiance.gain.linearRampToValueAtTime(oui ? 0 : 1, t + (oui ? 0.6 : 2));
   }
 
-  // le bouton de la barre
+  // l'entrée « Son : oui / non » du menu des fenêtres (MENU dans musee.js)
   function basculer() {
     actif = !actif;
     try { localStorage.setItem("musee-son", actif ? "oui" : "coupe"); } catch (e) {}
@@ -248,16 +248,8 @@ const Son = (() => {
       general.gain.setValueAtTime(general.gain.value, t);
       general.gain.linearRampToValueAtTime(actif ? 1 : 0, t + 0.3);
     }
-    afficherBouton();
   }
-  function afficherBouton() {
-    const b = document.getElementById("bouton-son");
-    if (!b) return;
-    b.textContent = actif ? "Son : oui" : "Son : non";
-    b.setAttribute("aria-pressed", String(actif));
-  }
-  document.getElementById("bouton-son")?.addEventListener("click", basculer);
-  afficherBouton();
+  const etiquette = () => actif ? "Son : oui" : "Son : non";
 
   // onglet caché : silence ; de retour : ça reprend
   document.addEventListener("visibilitychange", () => {
@@ -270,5 +262,5 @@ const Son = (() => {
     if (e.target.closest(".zone-bouton, .fenetre a, .fenetre button:not(.fermer), .fenetre select, .barre a")) jouer("clic");
   });
 
-  return { lieu, marcher, noir, jouer, baisser };
+  return { lieu, marcher, noir, jouer, baisser, basculer, etiquette };
 })();

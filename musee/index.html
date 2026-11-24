@@ -51,14 +51,12 @@
   <!-- la plaque du lieu (nom de la salle, ou cartel de l'œuvre) -->
   <aside class="plaque" id="plaque" hidden></aside>
 
-  <!-- petite barre toujours visible -->
+  <!-- la barre : le moins possible par-dessus la scène (24 novembre). Seul « Retour » se voit ;
+       le nom du lieu est seulement lu par les lecteurs d'écran (le cartel le montre déjà).
+       Mode classique et Son sont dans le menu des fenêtres (MENU dans musee.js). -->
   <nav class="barre">
-    <a href="#" class="barre-logo"><img src="../images/logo.png" alt="La Gnaque — retour au hall"></a>
     <span class="barre-lieu" id="lieu" aria-live="polite"></span>
     <a href="#" class="barre-lien" id="retour" hidden>◀ Retour</a>
-    <a href="../index.html" class="barre-lien" id="classique">Mode classique</a>
-    <!-- couper / remettre le son (son.js), mémorisé d'une visite à l'autre -->
-    <button class="barre-lien barre-son" id="bouton-son" aria-pressed="true">Son : oui</button>
   </nav>
 
   <!-- téléphone tenu droit : on peut faire glisser la salle (musee.js, "Glisser du doigt") -->
