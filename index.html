@@ -15,7 +15,13 @@
     <header class="header-accueil">
          <h1 class="cache">La Gnaque</h1>
          <img src="images/logo.png" alt="Logo La Gnaque" class="logo">
-         <a href="musee/" class="bouton-musee">Entrez dans le musée</a>
+         <a href="musee/" class="bouton-musee" id="bouton-musee">Entrez dans le musée</a>
+         <!-- l'entrée du musée : le boîtier de CD-ROM qui tourne (intro.js) ; il remplace
+              le bouton dès que sa vidéo joue -->
+         <a href="musee/" class="boitier-musee" id="boitier-musee" hidden>
+           <span class="boitier-fenetre"></span>
+           <span class="boitier-legende">Entrez dans le musée</span>
+         </a>
     </header>
     <!-- les cartes des membres : créées d'après data/membres.json (modifié via /admin) -->
     <main class="membres" id="cartes"></main>
@@ -27,7 +33,14 @@
       <circle id="cable-point" r="6"></circle>
       </svg>
 
+    <!-- le boîtier en grand, qui s'ouvre (intro.js) -->
+    <div class="intro-plein" id="intro-plein" hidden>
+      <div class="intro-cadre"></div>
+      <button class="intro-passer">Passer ▶▶</button>
+    </div>
+
     <script src="donnees.js"></script>
+    <script src="intro.js"></script>
     <script>
       // une carte par membre, puis l'animation du câble (qui a besoin des cartes)
       chargerMembres().then(membres => {

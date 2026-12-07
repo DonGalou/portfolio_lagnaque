@@ -2,7 +2,7 @@
 
 Ce carnet remplace l'historique des discussions précédentes. Il est volontairement court : le
 détail est dans les **skills** (`.claude/skills/`), à charger selon le sujet (liste en bas).
-État au **24 novembre 2026**.
+État au **7 décembre 2026**.
 
 ## Le projet
 
@@ -37,8 +37,58 @@ classique comme « mode classique ».
 
 ## Où on en est
 
-- Branche **`essais/planche-style`**, 36 commits au-dessus de `main` (24 novembre : le son,
-  puis moins d'overlay). `main` = site en ligne, intact (tag `site-simple`).
+- **Intro CD-ROM** (décidée le 25 novembre) : à l'entrée, un boîtier de CD-ROM 3D qui tourne
+  (vidéo pré-rendue) ; au clic il s'ouvre, le CD part dans le lecteur, chargement, puis le hall
+  (bouton « Passer », intro à la 1re visite seulement, le clic lance aussi le son). Modèle
+  BlendKit « Sublime Cd + Case » ; images de la jaquette dans `E:\Projet_La Gnaque\Site\teaser\sources\`.
+  **Jaquette (7 décembre, retenu)** : le **logo en métal « pendentif »** (une pièce fondue aux
+  bords ronds, `FORME = "pendentif"`, `MATIERE = "metal"`) **sur le ciel du musée** :
+  `teaser/logo-chrome.png` → `teaser/travail/photoshop/jaquette-etoiles.psd` (calques Ciel,
+  Étoiles, Logo ; fait par script Photoshop). **Habillage posé le 7 décembre** (groupe
+  « Habillage CD-ROM », par script) : titre « THE MUSEUM » doré (Garamond gras, styles de calque ;
+  variantes chrome B et C masquées, bande rouge masquée car « infâme »), pastille jaune bombée
+  « UN MONDE À EXPLORER ! » (masquée ensuite : « pas très beau »), logo « PC CD-ROM SOFTWARE » et PEGI 3 (téléchargés par lui,
+  `teaser/JACQUETTE/`, PEGI avec liseré blanc), « PC Windows 95 · Macintosh » au centre en bas.
+  Copie d'avant : `jaquette-etoiles-avant-habillage.psd`. Reste : poussières sous la mâchoire.
+  **Jaquette sur le boîtier 3D (7 décembre)** : export `teaser/JACQUETTE/jaquette-etoiles.png`
+  (1500 × 1446) à poser sur `book.015` par *Image > Replace*, dans un fichier neuf conseillé
+  `teaser/travail/blender/boitier-cd.blend` (le boîtier n'était que dans le cache BlendKit).
+  Caméra + 3 lumières par `outils/blender/boitier_camera.py` (passe en **Cycles** : sous EEVEE
+  le plastique sort noir). Il trouve ça « très bien » ; capture de sa jaquette posée à venir.
+  **Dos du boîtier (7 décembre)** : choix « années 90 » ; `teaser/travail/photoshop/dos.psd`
+  mis en page par script, captures prises par Claude (sa demande). **Concept du musée** (dit le
+  7 décembre) : un musée qui **était dingue** autrefois, que **le temps a rendu fade et vide** ;
+  mais **la pochette date de l'époque où c'était bien : elle vend du rêve** sans ironie (comme
+  worlds.com / Worlds Chat en 1995), on découvre le déclin en entrant. Textes du dos **choisis
+  par lui, un par un** : accroche « UN MUSÉE ENTIER SUR UN SEUL CD-ROM ! », présentation
+  « Imaginez un musée… », 5 puces **sans chiffres** (le nombre d'œuvres, de salles et
+  d'artistes va grandir), configuration requise d'époque, vrai EAN-13 (`2 025000 019959`) ; essais : `dos-textes-v1/-v2.psd`.
+  **Exporté le 7 décembre** en `teaser/JACQUETTE/dos.png` (1800 × 1440) et posé par lui avec
+  `outils/blender/boitier_dos.py` (détails : skill `musee-blender`). Intérieur de la carte (la
+  bande bleue/rouge vue de face) = ciel étoilé, `teaser/JACQUETTE/interieur.png`, posé par le
+  même script (à relancer). **Rond du CD (7 décembre)** : piste « ciel imprimé + argent nu »
+  choisie ; `teaser/travail/photoshop/cd.psd` (1200 × 1200, gabarit, ciel, anneau d'argent) et
+  `outils/blender/boitier_cd.py` (encre là où c'est peint, argent irisé là où c'est transparent)
+  faits, **crocs du logo en réserve** (non imprimés, argent nu, sans les lettres) en grand autour du trou ; reste les textes du
+  disque, choisis par lui, puis l'animation. **Posé sur le boîtier par lui** avec
+  `boitier_cd.py` + `boitier_studio.py` (reflets de studio) : argent qui brille enfin.
+  **Animation de l'intro (7 décembre, codée, rendu à faire par lui)** : `outils/blender/boitier_animation.py`
+  (tour 1-72, ouverture + CD qui sort 73-125, CD en boucle 126-173, sortie `teaser/travail/blender/rendus/intro/`)
+  → `outils/intro_videos.ps1` → `images/musee/intro/*.webm/.mp4` → `intro.js` : **sur l'accueil du site
+  classique**, le boîtier qui tourne remplace le bouton du musée ; au clic il s'ouvre en grand, puis `musee/` (skill `musee-site`).
+  **Rendu par lui et vidéos faites le 7 décembre** (1920, ~1,9 Mo en .webm), testé sur l'accueil : marche. Pas commité.
+  Essais abandonnés le 7 décembre (il en a eu assez, « ça me fane ») : gueule de chien avec le
+  musée (Hubert Robert) dans la gorge (`teaser/travail/photoshop/jaquette-chien.psd`, « fait
+  photomontage »), vitrine sur socle (réglages `VITRINE`, `RETRO`, `DECOR` du script, éteints).
+  Avant : blanc simple, chrome à bandes, hall vu d'en haut, *Anything Goes*, île à la Böcklin.
+  Leçon : une image qui mélange photo floue, tableau et rendu 3D fait montage. Détails : skill `musee-blender`.
+- **Pas commité** (sessions précédentes et 26 novembre) : `musee.css` / `musee.js` modifiés et
+  fichiers « télé » de la salle modèle (`zones-salle-modele-tele.json`, `salle-modele-tele.png/.psd`,
+  `salle-modele-sans-ecran.png`), `logo_chrome.py` et `travail/blender/logo-chrome.blend`,
+  `travail/sources/tableaux/hubert-robert-grande-galerie.jpg` (26 Mo, domaine public). Restes
+  d'essais à supprimer s'il veut : `travail/blender/musee-logo.blend`, `salle-hall-jaquette.blend`.
+- Branche **`essais/planche-style`**, 37 commits au-dessus de `main` (24 novembre : le son,
+  puis moins d'overlay, puis les `.mp3`). `main` = site en ligne, intact (tag `site-simple`).
   **Branche poussée sur GitHub le 24 novembre, son et overlay compris** (aperçu Cloudflare
   `essais-planche-style.portfolio-lagnaque.pages.dev` pour les testeurs, `main` intact,
   avec le son).
@@ -104,9 +154,12 @@ classique comme « mode classique ».
    l'instant un texte « Bientôt »). ~~Tableaux du fond~~ (faits le 23 novembre).
    Puis les salles des membres et la salle d'œuvre : **cadre ou télé pour les vidéos** (à
    proposer étape par étape : écran au mur, puis habillage de la fenêtre vidéo).
-6. Son : `fermer.mp3` (fermeture des fenêtres) et ambiances propres aux salles, si envie ;
+6. Intro CD-ROM : ~~jaquette avant~~ (7 décembre, reste à gommer les poussières), ~~rond du CD, dos du boîtier~~,
+   ~~animation, rendu et vidéos~~ (7 décembre) ; plus tard peut-être un écran de chargement entre le CD et le musée (à décider). Pistes gardées pour le dos ou le rond : galerie d'Hubert
+   Robert (pleine / en ruines, domaine public), portrait façon *Xplora1* sur fond vert.
+7. Son : `fermer.mp3` (fermeture des fenêtres) et ambiances propres aux salles, si envie ;
    les sons Myst sont publiés sur l'aperçu (son choix).
-7. Alléger les images (c'est lui qui réexporte) et mettre en ligne : suivre `MISE-EN-LIGNE.md`.
+8. Alléger les images (c'est lui qui réexporte) et mettre en ligne : suivre `MISE-EN-LIGNE.md`.
 
 Questions ouvertes : esthétique de la fenêtre du pupitre, tri « Sélection », texte de présentation
 (skill `musee-site`).
@@ -115,7 +168,7 @@ Questions ouvertes : esthétique de la fenêtre du pupitre, tri « Sélection »
 
 | Skill (`.claude/skills/`) | Quand le charger |
 |---|---|
-| `musee-blender` | Blender, salles, rendus, zones, textures, titres chromés, Photoshop |
+| `musee-blender` | Blender, salles, rendus, zones, textures, titres et logo chromés, jaquette du CD-ROM, Photoshop |
 | `musee-site` | code HTML/CSS/JS, données des œuvres et membres, `/admin`, serveur local |
 | `musee-son` | son, ambiance, bruits, pas, porte, bouton Son |
 | `mise-en-ligne` | commit, fusion, push, publication, poids des images |

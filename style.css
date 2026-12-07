@@ -85,6 +85,88 @@ header:not(.header-accueil) .logo {
   color: #000;
 }
 
+/* accueil : l'entrée du musée = le boîtier de CD-ROM qui tourne (intro.js), à la place du
+   bouton. La fenêtre ne montre que le milieu de la vidéo (16:9), là où est le boîtier :
+   x de 30 à 70 %, y de 20 à 80 % de l'image. */
+.boitier-musee {
+  position: absolute;
+  top: 12px;
+  right: 40px;
+  width: 150px;
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+}
+.boitier-musee[hidden] { display: none; }
+.boitier-fenetre {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 6.4 / 5.4;
+  overflow: hidden;
+}
+.boitier-fenetre .intro-video {
+  position: absolute;
+  width: 250%;
+  left: -75%;
+  top: -33.333%;
+}
+.boitier-legende {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.boitier-musee:hover .boitier-legende,
+.boitier-musee:focus-visible .boitier-legende { text-decoration: underline; }
+.boitier-musee.parti { visibility: hidden; }   /* la grande vidéo a pris le relais */
+
+/* le boîtier en grand : il s'ouvre, le CD sort et tourne */
+.intro-plein {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0);
+  transition: background-color 1s;
+}
+.intro-plein.sombre { background: #000; }
+.intro-cadre {
+  position: fixed;
+  aspect-ratio: 16 / 9;
+}
+.intro-cadre .intro-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.intro-cadre .intro-video.visible { opacity: 1; }
+.intro-passer {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  color: #fff;
+  font: 0.8rem "Outfit", sans-serif;
+  letter-spacing: 2px;
+  background: none;
+  border: 1px solid #fff;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+/* le noir de la fin, avant la page du musée */
+.intro-plein::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .5s;
+}
+.intro-plein.noir::after { opacity: 1; }
+
 /* écrans étroits : le bouton passe sous le logo */
 @media (max-width: 700px) {
   .header-accueil {
@@ -92,7 +174,8 @@ header:not(.header-accueil) .logo {
     align-items: center;
   }
 
-  .bouton-musee {
+  .bouton-musee,
+  .boitier-musee {
     position: static;
   }
 }

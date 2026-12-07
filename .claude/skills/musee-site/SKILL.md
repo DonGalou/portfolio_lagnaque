@@ -114,6 +114,16 @@ description: Code et données du site La Gnaque — musée en point and click (m
 - `/admin` : Sveltia CMS chargé depuis unpkg, backend GitHub sur `main` ; il écrit directement
   sur GitHub. Voir le skill `mise-en-ligne` avant d'y toucher.
 
+- **Entrée du musée = boîtier de CD-ROM** (7 décembre, sur l'accueil du **site classique** :
+  `intro.js` à la racine, réglages `INTRO`, style dans `style.css` sous `.bouton-musee`). Le
+  boîtier tourne en haut à droite (sous le logo sur téléphone) à la place du bouton « Entrez dans
+  le musée » (gardé si la vidéo manque). Clic : le tour finit ×4, la vidéo grandit jusqu'à remplir
+  l'écran sur fond qui passe au noir, `boite-ouvre` puis `cd-tourne` (2 tours ou un clic), noir, `musee/`.
+  Vidéos à fond transparent dans `images/musee/intro/` (`.webm` VP9 alpha + `.mp4` sur noir),
+  faites par `outils/intro_videos.ps1` (numéros d'images = calendrier de `boitier_animation.py`).
+  Petite fenêtre = x 30-70 %, y 20-80 % de la vidéo. Retour arrière : tout se remet (`pageshow`).
+  (Un 1er essai dans la page du musée a été retiré : il voulait l'entrée sur le site classique.)
+
 ## Voir le site
 
 `node outils/serveur-local.js` puis http://localhost:5500/musee/ (site classique : http://localhost:5500/).
