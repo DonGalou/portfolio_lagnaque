@@ -76,19 +76,18 @@ classique comme « mode classique ».
   (tour 1-72, ouverture + CD qui sort 73-125, CD en boucle 126-173, sortie `teaser/travail/blender/rendus/intro/`)
   → `outils/intro_videos.ps1` → `images/musee/intro/*.webm/.mp4` → `intro.js` : **sur l'accueil du site
   classique**, le boîtier qui tourne remplace le bouton du musée ; au clic il s'ouvre en grand, puis `musee/` (skill `musee-site`).
-  **Rendu par lui et vidéos faites le 7 décembre** (1920, ~1,9 Mo en .webm), testé sur l'accueil : marche. Pas commité.
+  **Rendu par lui et vidéos faites le 7 décembre** (1920, ~1,9 Mo en .webm), testé sur l'accueil : marche. **Commité le 7 décembre.**
   Essais abandonnés le 7 décembre (il en a eu assez, « ça me fane ») : gueule de chien avec le
   musée (Hubert Robert) dans la gorge (`teaser/travail/photoshop/jaquette-chien.psd`, « fait
   photomontage »), vitrine sur socle (réglages `VITRINE`, `RETRO`, `DECOR` du script, éteints).
   Avant : blanc simple, chrome à bandes, hall vu d'en haut, *Anything Goes*, île à la Böcklin.
   Leçon : une image qui mélange photo floue, tableau et rendu 3D fait montage. Détails : skill `musee-blender`.
-- **Pas commité** (sessions précédentes et 26 novembre) : `musee.css` / `musee.js` modifiés et
-  fichiers « télé » de la salle modèle (`zones-salle-modele-tele.json`, `salle-modele-tele.png/.psd`,
-  `salle-modele-sans-ecran.png`), `logo_chrome.py` et `travail/blender/logo-chrome.blend`,
-  `travail/sources/tableaux/hubert-robert-grande-galerie.jpg` (26 Mo, domaine public). Restes
-  d'essais à supprimer s'il veut : `travail/blender/musee-logo.blend`, `salle-hall-jaquette.blend`.
-- Branche **`essais/planche-style`**, 37 commits au-dessus de `main` (24 novembre : le son,
-  puis moins d'overlay, puis les `.mp3`). `main` = site en ligne, intact (tag `site-simple`).
+- **Commité le 7 décembre** : l'entrée en CD-ROM (scripts du boîtier, vidéos, `intro.js`) et la télé
+  Komet de la salle d'une œuvre. **Restent hors de Git** (trop lourds pour le dépôt public) :
+  `travail/sources/Nouveau dossier/` (205 Mo, photos de la Komet), `hubert-robert-grande-galerie.jpg`
+  (26 Mo). Restes d'essais à supprimer s'il veut : `travail/blender/musee-logo.blend`, `salle-hall-jaquette.blend`.
+- Branche **`essais/planche-style`**, 40 commits au-dessus de `main` (7 décembre : l'entrée en CD-ROM
+  et la télé ; **pas poussés**, l'aperçu en ligne date du 24 novembre). `main` = site en ligne, intact (tag `site-simple`).
   **Branche poussée sur GitHub le 24 novembre, son et overlay compris** (aperçu Cloudflare
   `essais-planche-style.portfolio-lagnaque.pages.dev` pour les testeurs, `main` intact,
   avec le son).
