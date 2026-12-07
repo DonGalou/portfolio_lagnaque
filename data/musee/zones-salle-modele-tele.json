@@ -1,0 +1,20 @@
+{
+  "image": {
+    "largeur": 2880,
+    "hauteur": 1080
+  },
+  "zones": {
+    "Ecran": {
+      "gauche": 50.56,
+      "haut": 51.02,
+      "largeur": 5.8,
+      "hauteur": 12.41
+    },
+    "Tele": {
+      "gauche": 35.9,
+      "haut": 31.2,
+      "largeur": 28.16,
+      "hauteur": 54.35
+    }
+  }
+}

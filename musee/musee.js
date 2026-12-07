@@ -25,6 +25,15 @@ const CALQUES_MODELE = [
   { fichier: "../images/musee/hall/salle-modele-borne.png", zone: "Pupitre" }
 ];
 const ZONES_MODELE = "salle-modele";
+// La salle d'une œuvre (tant qu'elle n'a pas son rendu) : la salle modèle sans écran au mur,
+// avec la Komet (photo détourée, travail/photoshop/salle-modele-tele.psd, 2880 × 1080).
+// L'écran de la télé est vide dans le PNG : l'image de l'œuvre (zone Ecran) passe dessous.
+// Zone Tele = toute la Komet (clic + halo). Zones écrites à la main d'après le PNG.
+const MODELE_OEUVRE = {
+  rendu: "salle-modele-sans-ecran.png",
+  calques: [{ fichier: "../images/musee/hall/salle-modele-tele.png", zone: "Tele" }],
+  zones: "salle-modele-tele"
+};
 const TITRE_OEUVRE_ACCUEIL = "LA GNAQUE";      // l'image sur l'écran de l'accueil, s'il y en a un
 const TEXTE_PRESENTATION = `
   <p>Créé en 2025 à Toulouse, La Gnaque est un collectif de créatifs ouvert
@@ -162,7 +171,7 @@ const imageScene = $("image-scene");
 
 // affiche le rendu de la scène ; s'il n'existe pas encore, la salle modèle.
 // Renvoie true si c'est bien le rendu propre à la scène.
-function afficherRendu(nomScene) {
+function afficherRendu(nomScene, renduModele = RENDU_MODELE) {
   return new Promise(resolve => {
     let propre = true;
     imageScene.onload = () => {
@@ -172,7 +181,7 @@ function afficherRendu(nomScene) {
     imageScene.onerror = () => {
       imageScene.onerror = null;
       propre = false;
-      imageScene.src = DOSSIER_RENDUS + RENDU_MODELE;
+      imageScene.src = DOSSIER_RENDUS + renduModele;
     };
     imageScene.src = DOSSIER_RENDUS + nomScene + ".png";
   });
@@ -246,11 +255,13 @@ function construireZones(zones, actions, principale) {
   conteneur.innerHTML = "";
   const presents = Object.keys(zones).map(typeZone);
   const indice = principale.find(t => presents.includes(t) && actions[t]);
+  // une télé (zone Tele) : c'est elle qu'on clique, l'écran ne porte que l'image
+  const avecTele = presents.includes("Tele");
 
   Object.entries(zones).forEach(([nom, z]) => {
     const type = typeZone(nom);
-    const a = actions[type];
-    if (!a || (type === "Ecran" && !a.oeuvre)) return;
+    const a = actions[type === "Tele" ? "Ecran" : type];
+    if (!a || ((type === "Ecran" || type === "Tele") && !a.oeuvre)) return;
 
     const div = document.createElement("div");
     div.className = "zone zone-" + type.toLowerCase();
@@ -270,6 +281,7 @@ function construireZones(zones, actions, principale) {
     if (type === indice) {
       div.insertAdjacentHTML("beforeend", `<span class="indice" aria-hidden="true">▼</span>`);
     }
+    if (type === "Ecran" && avecTele) { conteneur.append(div); return; }
 
     const bouton = document.createElement("button");
     bouton.className = "zone-bouton";
@@ -825,6 +837,7 @@ function lieuOeuvre(m, o) {
              <span>${echapper(o.date)} — ${echapper(typeDe(o))}</span>
              <ul>${equipe}</ul>`,
     principale: ["Ecran"],
+    modele: MODELE_OEUVRE,
     actions: {
       Ecran: { etiquette: o.video ? "Regarder" : o.photos?.length ? "Voir les photos" : "Agrandir", oeuvre: o, faire: () => ouvrirOeuvre(o) }
     }
@@ -859,11 +872,13 @@ async function aller() {
     finDuNoir = performance.now() + Son.noir(sens) * 1000;
   }
 
-  const renduPropre = await afficherRendu(l.scene);
-  // les calques du lieu vont avec son rendu propre ; sur la salle modèle, la borne
-  await afficherCalques(renduPropre ? l.calques || [] : CALQUES_MODELE);
+  // la salle modèle du lieu (salle d'œuvre : la Komet ; sinon : la borne)
+  const modele = l.modele || { rendu: RENDU_MODELE, calques: CALQUES_MODELE, zones: ZONES_MODELE };
+  const renduPropre = await afficherRendu(l.scene, modele.rendu);
+  // les calques du lieu vont avec son rendu propre ; sur la salle modèle, ceux du modèle
+  await afficherCalques(renduPropre ? l.calques || [] : modele.calques);
   // zones de la scène si son rendu existe, sinon celles de la salle modèle
-  const zones = await chargerZones(renduPropre ? [l.scene, ZONES_MODELE] : [ZONES_MODELE]);
+  const zones = await chargerZones(renduPropre ? [l.scene, modele.zones] : [modele.zones]);
   construireZones(zones, l.actions, l.principale);
   // chaque lieu commence centré ; sur écran tactile, calé sur son point d'intérêt
   // (cadrage, en %), puisqu'on peut ensuite glisser du doigt pour voir le reste
