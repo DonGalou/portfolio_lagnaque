@@ -172,6 +172,8 @@ Questions ouvertes : esthétique de la fenêtre du pupitre, tri « Sélection »
 | `musee-son` | son, ambiance, bruits, pas, porte, bouton Son |
 | `mise-en-ligne` | commit, fusion, push, publication, poids des images |
 | `carnet` | fin d'étape, mise à jour de ce carnet, conseils de consommation |
+| `grill-me` / `grilling` | quand **il** dit « grill-me sur… » : questions par séries, avec mon avis, avant de rien faire (installé le 8 décembre, de `mattpocock/skills`) |
+| `frontend-design` | refaire la mise en page, les polices, les couleurs, surtout du **site classique** à améliorer (installé le 8 décembre, d'Anthropic, adapté : ses goûts décident) |
 
 Pour l'utilisateur : `GUIDE.md` (gestes courants, à tenir à jour), `ORGANISATION.md` (plan du
 dossier), `MISE-EN-LIGNE.md` (plan de publication).
