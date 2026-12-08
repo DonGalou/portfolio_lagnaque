@@ -180,6 +180,8 @@ Questions ouvertes : esthétique de la fenêtre du pupitre, tri « Sélection »
 | `mise-en-ligne` | commit, fusion, push, publication, poids des images |
 | `carnet` | fin d'étape, mise à jour de ce carnet, conseils de consommation |
 | `grill-me` / `grilling` | quand **il** dit « grill-me sur… » : questions par séries, avec mon avis, avant de rien faire (installé le 8 décembre, de `mattpocock/skills`) |
+| `karpathy-guidelines` | en codant : 4 règles de prudence (réfléchir avant, simple, retouches ciblées, vérifier) ; de `forrestchang/andrej-karpathy-skills`, installé le 8 décembre |
+| `claude-api` | seulement pour un programme qui appelle Claude par l'API ; installé le 8 décembre (`.agents/skills/`, doublon du skill intégré, sa demande) |
 | `frontend-design` | refaire la mise en page, les polices, les couleurs, surtout du **site classique** à améliorer (installé le 8 décembre, d'Anthropic, adapté : ses goûts décident) |
 
 Pour l'utilisateur : `GUIDE.md` (gestes courants, à tenir à jour), `ORGANISATION.md` (plan du

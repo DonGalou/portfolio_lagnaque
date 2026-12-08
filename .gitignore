@@ -13,3 +13,6 @@ travail/sources/sons/
 
 # Photos originales (trop lourdes pour le site : copies allégées dans images/projets/vieille-branche-photos/)
 travail/sources/photos-vieille-branche/
+
+# Raccourci vers .agents/skills/claude-api (créé par npx skills)
+.claude/skills/claude-api
