@@ -161,7 +161,7 @@ classique comme « mode classique ».
 8. Alléger les images (c'est lui qui réexporte) et mettre en ligne : suivre `MISE-EN-LIGNE.md`.
 
 9. **Refonte du site classique** (décidée le 8 décembre, détail : skill `musee-site`) : ~~page
-   d'essai~~ (choisi : titres Cormorant italique + texte Jost, accent beige `#C8B48A`) → ~~application~~ (8 décembre) → pied de page → page projet.
+   d'essai~~ (choisi : titres Cormorant italique + texte Jost, accent beige `#C8B48A`) → ~~application~~ → ~~pied de page~~ → ~~page projet~~ (8 décembre).
 
 Questions ouvertes : esthétique de la fenêtre du pupitre, tri « Sélection », texte de présentation
 (skill `musee-site`).

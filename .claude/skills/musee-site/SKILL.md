@@ -146,7 +146,13 @@ description: Code et données du site La Gnaque — musée en point and click (m
 - **Pied de page posé le 8 décembre** (`footer.pied`, copié dans les 4 pages, style « PIED DE PAGE » de `style.css`) : contact@lagnaque.fr, Instagram du collectif, lien vers `mentions.html` (éditeur, responsable de publication **Garl** (son choix, 8 décembre), hébergeur Cloudflare, droits, données, crédits Commons + polices). Prévu au départ : mail, réseaux, mentions légales (responsable de publication = un membre,
   hébergeur Cloudflare) et crédits (cabine CC BY-SA). Ne rien inventer : emplacements vides
   tant qu'il n'a pas donné le mail, les comptes, le nom.
-- **Page projet** : plus aérée (titre en grand, infos et équipe à côté), « projet précédent / suivant ».
+- **Page projet refaite le 8 décembre** (`projet.html`, `projet.js`, section 5 de `style.css`) :
+  vidéo ou photos à gauche (1,7 fr), à droite titre Cormorant 4,5 rem + ligne beige
+  « disciplines · année · durée » + description + équipe (nom souligné beige, rôle dessous),
+  colonne collante pendant le défilement des photos. En bas, « projet précédent / suivant »
+  parmi les projets du membre d'où l'on vient, du plus récent au plus ancien (sans boucle).
+  Sous 900 px : une colonne, **infos au-dessus** du média (sinon une série photo les repousse
+  tout en bas). Le titre n'est plus dans l'en-tête.
 - Texte de présentation de l'accueil : **écrit par eux**, on ne propose que la forme.
 - Ordre : page d'essai (`essais/`) → son choix → application → pied de page → page projet.
 

@@ -12,13 +12,20 @@
 <body>
   <header>
     <a href="index.html"><img src="images/logo.png" alt="Logo La Gnaque" class="logo"></a>
-    <h1 id="titre"></h1>
   </header>
 
+  <!-- image ou vidéo à gauche, titre et infos à droite, puis projet précédent / suivant
+       (tout est rempli par projet.js) -->
   <main class="projet-page">
     <a href="index.html" id="retour">← Retour</a>
-    <div id="media"></div>
-    <div id="details"></div>
+    <div class="projet-grille">
+      <div id="media"></div>
+      <div class="projet-infos">
+        <h1 id="titre"></h1>
+        <div id="details"></div>
+      </div>
+    </div>
+    <nav class="projet-nav" id="projet-nav" aria-label="Autres projets"></nav>
   </main>
 
   <!-- pied de page (le même sur toutes les pages du site classique) -->

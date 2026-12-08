@@ -404,68 +404,89 @@ header:not(.header-accueil) .logo {
 
 /* 5. PAGE PROJET ----------------------------------------------------------- */
 
+/* refonte du 8 décembre : plus d'air, l'image ou la vidéo à gauche,
+   le titre en grand et les infos à droite, puis projet précédent / suivant */
 .projet-page {
-  max-width: 1000px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 40px;
+  padding: 20px 60px 40px;
+}
+
+.projet-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: start;
 }
 
 .projet-page iframe {
+  display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   border: 0;
 }
 
 .projet-page img {
+  display: block;
   width: 100%;
 }
 
 #retour {
   display: inline-block;
-  margin-bottom: 24px;
-  color: #fff;
-  font-size: 0.8rem;
+  margin-bottom: 32px;
+  color: #999;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 3px;
   text-decoration: none;
+  transition: color 0.3s;
 }
 
 #retour:hover {
   color: var(--accent);
 }
 
-#media {
-  margin-bottom: 40px;
-}
-
 #media .photo-serie {
-  display: block;
   margin-bottom: 24px;
 }
 
-#details p {
-  margin: 0 0 20px;
-  max-width: 65ch;
-  line-height: 1.7;
-  color: #ccc;
+/* la colonne des infos reste à l'écran pendant qu'on fait défiler les photos */
+.projet-infos {
+  position: sticky;
+  top: 40px;
 }
 
-#details p:first-child {
+.projet-infos h1 {
+  margin: -0.15em 0 24px;
+  font-size: 4.5rem;
+  text-align: left;
+  overflow-wrap: break-word;
+}
+
+.projet-meta {
+  margin: 0 0 32px;
   color: var(--accent);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 400;
   letter-spacing: 3px;
   text-transform: uppercase;
 }
 
+.projet-texte {
+  margin: 0 0 40px;
+  line-height: 1.8;
+  color: #bbb;
+}
+
 .equipe {
   list-style: none;
-  padding: 0;
+  margin: 0;
+  padding: 24px 0 0;
+  border-top: 1px solid #222;
 }
 
 .equipe li {
-  margin-bottom: 10px;
-  color: #ccc;
+  margin-bottom: 18px;
 }
 
 .equipe a {
@@ -481,6 +502,50 @@ header:not(.header-accueil) .logo {
 
 .equipe a:hover {
   color: var(--accent);
+}
+
+.equipe span {
+  display: block;
+  margin-top: 6px;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+/* projet précédent / suivant */
+.projet-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  margin-top: 80px;
+}
+
+.projet-nav a {
+  color: #fff;
+  font-family: var(--police-titre);
+  font-size: 1.8rem;
+  font-style: italic;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.projet-nav a:hover {
+  color: var(--accent);
+}
+
+.projet-nav small {
+  display: block;
+  margin-bottom: 6px;
+  color: #888;
+  font-family: var(--police-texte);
+  font-size: 0.7rem;
+  font-style: normal;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.projet-nav .suivant {
+  margin-left: auto;
+  text-align: right;
 }
 
 
@@ -716,6 +781,26 @@ button:focus-visible {
   .logo {
     height: 120px;
   }
+
+  /* page projet : tout en une colonne, le titre et les infos au-dessus
+     (sinon, pour une série photo, ils arriveraient après toutes les photos) */
+  .projet-page {
+    padding: 20px 40px 40px;
+  }
+
+  .projet-grille {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .projet-infos {
+    position: static;
+    order: -1;
+  }
+
+  .projet-infos h1 {
+    font-size: 3.2rem;
+  }
 }
 
 @media (max-width: 700px) {
@@ -766,5 +851,17 @@ button:focus-visible {
 
   .projet-page {
     padding: 20px;
+  }
+
+  .projet-infos h1 {
+    font-size: 2.6rem;
+  }
+
+  .projet-nav {
+    margin-top: 56px;
+  }
+
+  .projet-nav a {
+    font-size: 1.3rem;
   }
 }
