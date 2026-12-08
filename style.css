@@ -13,19 +13,31 @@
 
 /* 1. BASE ------------------------------------------------------------------ */
 
+/* refonte du 8 décembre (version 4 de essais/classique-polices.html) :
+   titres et noms en Cormorant Garamond fin et italique, tout le reste en Jost fin,
+   une seule couleur d'accent, le beige du dos du boîtier */
+:root {
+  --accent: #C8B48A;
+  --police-titre: "Cormorant Garamond", serif;
+  --police-texte: "Jost", sans-serif;
+}
+
 body {
   margin: 0;
-  font-family: "Outfit", sans-serif;
+  font-family: var(--police-texte);
+  font-weight: 300;
   background-color: #000;
   color: #fff;
 }
 
 h1 {
   margin: 0;
-  font-size: 2rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 6px;
+  font-family: var(--police-titre);
+  font-size: 3rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1;
+  text-align: center;
 }
 
 /* texte lu par les moteurs de recherche, invisible à l'écran */
@@ -49,7 +61,7 @@ header {
 }
 
 .logo {
-  height: 300px;
+  height: 150px;
   margin-right: 20px;
 }
 
@@ -70,19 +82,18 @@ header:not(.header-accueil) .logo {
   position: absolute;
   top: 24px;
   right: 40px;
-  padding: 10px 18px;
-  border: 1px solid #fff;
+  padding: 0 0 4px;
+  border-bottom: 1px solid var(--accent);
   color: #fff;
   text-decoration: none;
   text-transform: uppercase;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   letter-spacing: 3px;
-  transition: background-color 0.3s, color 0.3s;
+  transition: color 0.3s;
 }
 
 .bouton-musee:hover {
-  background-color: #fff;
-  color: #000;
+  color: var(--accent);
 }
 
 /* accueil : l'entrée du musée = le boîtier de CD-ROM qui tourne (intro.js), à la place du
@@ -119,7 +130,7 @@ header:not(.header-accueil) .logo {
   text-transform: uppercase;
 }
 .boitier-musee:hover .boitier-legende,
-.boitier-musee:focus-visible .boitier-legende { text-decoration: underline; }
+.boitier-musee:focus-visible .boitier-legende { color: var(--accent); }
 .boitier-musee.parti { visibility: hidden; }   /* la grande vidéo a pris le relais */
 
 /* le boîtier en grand : il s'ouvre, le CD sort et tourne */
@@ -148,7 +159,8 @@ header:not(.header-accueil) .logo {
   right: 16px;
   bottom: 14px;
   color: #fff;
-  font: 0.8rem "Outfit", sans-serif;
+  font: 300 0.8rem var(--police-texte);
+  text-transform: uppercase;
   letter-spacing: 2px;
   background: none;
   border: 1px solid #fff;
@@ -222,10 +234,11 @@ header:not(.header-accueil) .logo {
   opacity: 0;
   transition: opacity 0.4s;
   text-align: center;
+  color: var(--accent);
+  font-size: 1.5rem;
+  font-weight: 500;
   text-transform: uppercase;
-  font-size: 1.6rem;
-  font-weight: 700;
-  letter-spacing: 8px;
+  letter-spacing: 9px;
 }
 
 .carte:hover p {
@@ -242,10 +255,9 @@ header:not(.header-accueil) .logo {
 
 .intro p {
   margin: 0 0 20px;
-  font-size: 1.2rem;
-  font-weight: 200;
+  font-size: 1.1rem;
   line-height: 1.8;
-  color: #ddd;
+  color: #bbb;
 }
 
 /* 4. PAGE MEMBRE ----------------------------------------------------------- */
@@ -277,9 +289,9 @@ header:not(.header-accueil) .logo {
 }
 
 #infos .role {
-  color: #fff;
+  color: var(--accent);
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 3px;
 }
@@ -300,7 +312,12 @@ header:not(.header-accueil) .logo {
   text-transform: uppercase;
   letter-spacing: 2px;
   text-decoration: none;
-  border-bottom: 1px solid #fff;
+  border-bottom: 1px solid var(--accent);
+  transition: color 0.3s;
+}
+
+.liens a:hover {
+  color: var(--accent);
 }
 
 /* boutons de tri des projets */
@@ -325,10 +342,13 @@ header:not(.header-accueil) .logo {
   transition: color 0.3s, border-color 0.3s;
 }
 
-.tri button:hover,
+.tri button:hover {
+  color: #fff;
+}
+
 .tri button.actif {
   color: #fff;
-  border-bottom-color: #fff;
+  border-bottom-color: var(--accent);
 }
 
 /* grille des projets */
@@ -367,10 +387,12 @@ header:not(.header-accueil) .logo {
   justify-content: center;
   padding: 20px;
   text-align: center;
-  text-transform: uppercase;
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: 4px;
+  color: var(--accent);
+  font-family: var(--police-titre);
+  font-size: 2rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.1;
   opacity: 0;
   transition: opacity 0.4s;
 }
@@ -409,7 +431,7 @@ header:not(.header-accueil) .logo {
 }
 
 #retour:hover {
-  text-decoration: underline;
+  color: var(--accent);
 }
 
 #media {
@@ -429,10 +451,11 @@ header:not(.header-accueil) .logo {
 }
 
 #details p:first-child {
-  color: #fff;
-  font-size: 0.8rem;
-  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 400;
   letter-spacing: 3px;
+  text-transform: uppercase;
 }
 
 .equipe {
@@ -448,11 +471,16 @@ header:not(.header-accueil) .logo {
 .equipe a {
   color: #fff;
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 2px;
   text-decoration: none;
-  border-bottom: 1px solid #fff;
+  border-bottom: 1px solid var(--accent);
+  transition: color 0.3s;
+}
+
+.equipe a:hover {
+  color: var(--accent);
 }
 
 
@@ -551,7 +579,7 @@ body::after {
 /* navigation au clavier : contour visible */
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid #fff;
+  outline: 1px solid var(--accent);
   outline-offset: 4px;
 }
 
@@ -608,7 +636,7 @@ button:focus-visible {
   }
 
   .logo {
-    height: 160px;
+    height: 120px;
   }
 }
 
@@ -621,13 +649,11 @@ button:focus-visible {
   }
 
   h1 {
-    font-size: 1.3rem;
-    letter-spacing: 4px;
-    text-align: center;
+    font-size: 2.2rem;
   }
 
   .logo {
-    height: 140px;
+    height: 110px;
     margin-right: 0;
   }
 
@@ -644,8 +670,8 @@ button:focus-visible {
   }
 
   .carte p {
-    font-size: 1.3rem;
-    letter-spacing: 4px;
+    font-size: 1.2rem;
+    letter-spacing: 6px;
   }
 
   .fiche {
@@ -657,8 +683,7 @@ button:focus-visible {
   }
 
   .projet span {
-    font-size: 1rem;
-    letter-spacing: 3px;
+    font-size: 1.4rem;
   }
 
   .projet-page {

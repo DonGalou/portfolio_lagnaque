@@ -124,6 +124,32 @@ description: Code et données du site La Gnaque — musée en point and click (m
   Petite fenêtre = x 30-70 %, y 20-80 % de la vidéo. Retour arrière : tout se remet (`pageshow`).
   (Un 1er essai dans la page du musée a été retiré : il voulait l'entrée sur le site classique.)
 
+## Refonte du site classique (décidée le 8 décembre 2026, « grill-me »)
+
+- **Rôle** : vitrine rapide et soignée (pros, festivals, téléphone) ; le musée fait le spectacle.
+- **Garder** : fond noir, câble animé, cartes des membres (cartes **inchangées** pour l'instant,
+  pas de disciplines dessous : « on verra plus tard »). Le problème est **esthétique**.
+- **Pas de look années 90** sur le classique : sobre, contemporain ; le boîtier CD fait le pont.
+- **Ses références** : affiches de *DJ Mehdi : Made in France*, *Perfect Days*, *Voyages en Italie*
+  → cinéma d'auteur : lettrage fin, aéré, discret, les projets prennent la place.
+- **Polices refusées** : affiche de concert (Anton/Bebas), galerie chic (Fraunces/Playfair),
+  mono (Space Mono). **À essayer** : Outfit très fin et grand (filet de sécurité), Jost, Cormorant.
+- **Une seule couleur d'accent**, choisie sur pièce le 8 décembre : **beige du dos `#C8B48A`**
+  (contre l'or `#CEA84E` et l'argent `#A9B0BD`).
+- Page d'essai : `essais/classique-polices.html`. **Il adore les grands titres en Cormorant
+  Garamond 300 italique** (« Life » de la version 3), mais **pas Cormorant pour le texte** :
+  versions 4 (texte en Jost) et 5 (texte en Outfit fin) ajoutées pour départager.
+  **Choix final (8 décembre) : version 4** = titres et noms des cartes en Cormorant Garamond 300
+  italique, tout le reste (présentation, boutons, infos, précédent/suivant) en Jost 300,
+  majuscules espacées pour les petits libellés. **Appliquée le 8 décembre** à `style.css` (variables `--accent`, `--police-titre`, `--police-texte` en tête ; titres des projets au survol et nom en haut des pages aussi en Cormorant ; **noms des cartes de l'accueil finalement en Jost majuscules espacées beige** (Cormorant « un peu nul » dessus, son avis) ; liens soulignés en beige ; logo de l'accueil 150 px) et aux polices des 3 pages.
+- Logo de l'accueil réduit (~moitié de 300 px). Dire « projet », pas « œuvre », sur le classique.
+- **Pied de page** : mail, réseaux, mentions légales (responsable de publication = un membre,
+  hébergeur Cloudflare) et crédits (cabine CC BY-SA). Ne rien inventer : emplacements vides
+  tant qu'il n'a pas donné le mail, les comptes, le nom.
+- **Page projet** : plus aérée (titre en grand, infos et équipe à côté), « projet précédent / suivant ».
+- Texte de présentation de l'accueil : **écrit par eux**, on ne propose que la forme.
+- Ordre : page d'essai (`essais/`) → son choix → application → pied de page → page projet.
+
 ## Voir le site
 
 `node outils/serveur-local.js` puis http://localhost:5500/musee/ (site classique : http://localhost:5500/).

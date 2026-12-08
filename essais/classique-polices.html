@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Essai — polices et couleur du site classique</title>
+<!-- page d'essai (8 décembre 2026) : 3 polices × 3 couleurs d'accent, pour choisir sur pièce.
+     Ne touche pas au vrai site. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;400&family=Jost:ital,wght@0,200;0,300;0,400;1,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root { --accent: #C8B48A; }
+  body { margin: 0; background: #000; color: #fff; font-family: "Outfit", sans-serif; }
+
+  /* barre de choix */
+  .choix {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; gap: 24px; align-items: center; justify-content: center; flex-wrap: wrap;
+    padding: 12px 20px; background: rgba(0,0,0,.9); border-bottom: 1px solid #222;
+    font: 300 .8rem "Outfit", sans-serif; letter-spacing: 2px; text-transform: uppercase; color: #888;
+  }
+  .choix button {
+    margin-left: 6px; padding: 6px 12px; cursor: pointer;
+    background: none; color: #ccc; border: 1px solid #444;
+    font: inherit; letter-spacing: inherit; text-transform: inherit;
+  }
+  .choix button .pastille { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; vertical-align: middle; }
+  .choix button.actif { border-color: var(--accent); color: #fff; }
+
+  /* une version = une maquette d'accueil + un titre de projet */
+  .version { padding: 70px 6vw 110px; border-bottom: 1px solid #1a1a1a; }
+  .etiquette { margin: 0 0 50px; font: 300 .75rem "Outfit", sans-serif; letter-spacing: 3px; text-transform: uppercase; color: #666; }
+  .etiquette b { color: var(--accent); font-weight: 400; }
+
+  .tete { position: relative; display: flex; justify-content: center; }
+  .tete img { height: 150px; }
+  .tete a { position: absolute; top: 10px; right: 0; color: #fff; text-decoration: none; font-size: .85rem; padding-bottom: 4px; border-bottom: 1px solid var(--accent); }
+
+  .cartes { display: flex; justify-content: center; gap: 32px; margin: 50px 0 40px; flex-wrap: wrap; }
+  .carte { position: relative; width: 240px; overflow: hidden; color: #fff; text-decoration: none; }
+  .carte img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; transition: filter .4s, transform .6s; }
+  .carte:hover img { filter: grayscale(1) brightness(.4); transform: scale(1.05); }
+  .carte p { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .4s; color: var(--accent); }
+  .carte:hover p { opacity: 1; }
+
+  .presentation { max-width: 56ch; margin: 0 auto 90px; text-align: center; color: #bbb; line-height: 1.8; }
+
+  .projet { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: end; max-width: 1100px; margin: 0 auto; }
+  .projet .image { aspect-ratio: 16/9; background: #111 url("../images/membre2.png") center/cover; }
+  .projet h2 { margin: 0 0 18px; font-weight: inherit; }
+  .projet .meta { margin: 0 0 6px; color: #999; }
+  .projet .meta span { color: var(--accent); }
+  .projet nav { display: flex; justify-content: space-between; margin-top: 36px; font-size: .9rem; }
+  .projet nav a { color: #ccc; text-decoration: none; }
+  .projet nav a:hover { color: var(--accent); }
+
+  /* 1 — Outfit très fin et très grand */
+  .v1 { font-family: "Outfit", sans-serif; }
+  .v1 .carte p { font-size: 1.7rem; font-weight: 100; letter-spacing: 10px; text-transform: uppercase; }
+  .v1 .tete a { font-weight: 200; letter-spacing: 4px; text-transform: uppercase; }
+  .v1 .presentation { font-weight: 200; font-size: 1.15rem; }
+  .v1 .projet h2 { font-size: 4.2rem; font-weight: 100; letter-spacing: 6px; text-transform: uppercase; line-height: 1; }
+  .v1 .projet .meta, .v1 .projet nav { font-weight: 200; letter-spacing: 2px; }
+
+  /* 2 — Jost, façon Futura des génériques */
+  .v2 { font-family: "Jost", sans-serif; }
+  .v2 .carte p { font-size: 1.5rem; font-weight: 300; letter-spacing: 9px; text-transform: uppercase; }
+  .v2 .tete a { font-weight: 300; letter-spacing: 5px; text-transform: uppercase; }
+  .v2 .presentation { font-weight: 300; font-size: 1.1rem; }
+  .v2 .projet h2 { font-size: 3.6rem; font-weight: 200; letter-spacing: 12px; text-transform: uppercase; line-height: 1.1; }
+  .v2 .projet .meta { font-weight: 300; letter-spacing: 3px; text-transform: uppercase; font-size: .85rem; }
+  .v2 .projet nav { font-weight: 300; letter-spacing: 3px; text-transform: uppercase; font-size: .8rem; }
+
+  /* 3 — Cormorant, fin et en italique, façon titre de film */
+  .v3 { font-family: "Cormorant Garamond", serif; }
+  .v3 .carte p { font-size: 2.2rem; font-weight: 300; font-style: italic; letter-spacing: 1px; }
+  .v3 .tete a { font-size: 1.05rem; font-weight: 400; font-style: italic; letter-spacing: 1px; }
+  .v3 .presentation { font-weight: 300; font-size: 1.35rem; }
+  .v3 .projet h2 { font-size: 5rem; font-weight: 300; font-style: italic; line-height: 1; }
+  .v3 .projet .meta { font-size: 1.2rem; font-weight: 300; }
+  .v3 .projet nav { font-size: 1.15rem; font-style: italic; }
+
+  /* 4 et 5 — mélanges : titres en Cormorant italique, texte dans une police simple */
+  .v4, .v5 { font-family: "Cormorant Garamond", serif; }
+  .v4 .carte p, .v5 .carte p { font-size: 2.2rem; font-weight: 300; font-style: italic; letter-spacing: 1px; }
+  .v4 .projet h2, .v5 .projet h2 { font-size: 5rem; font-weight: 300; font-style: italic; line-height: 1; }
+  .v4 .presentation, .v4 .tete a, .v4 .projet .meta, .v4 .projet nav { font-family: "Jost", sans-serif; font-weight: 300; }
+  .v5 .presentation, .v5 .tete a, .v5 .projet .meta, .v5 .projet nav { font-family: "Outfit", sans-serif; font-weight: 200; }
+  .v4 .presentation, .v5 .presentation { font-size: 1.1rem; }
+  .v4 .tete a, .v5 .tete a, .v4 .projet nav, .v5 .projet nav { letter-spacing: 3px; text-transform: uppercase; font-size: .8rem; }
+  .v4 .projet .meta, .v5 .projet .meta { letter-spacing: 2px; text-transform: uppercase; font-size: .85rem; }
+
+  @media (max-width: 800px) {
+    .projet { grid-template-columns: 1fr; }
+    .v1 .projet h2, .v2 .projet h2 { font-size: 2.4rem; }
+    .v3 .projet h2 { font-size: 3.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="choix">
+  <span>Couleur d'accent :
+    <button data-couleur="#CEA84E"><i class="pastille" style="background:#CEA84E"></i>Or du titre</button>
+    <button data-couleur="#A9B0BD"><i class="pastille" style="background:#A9B0BD"></i>Argent du logo</button>
+    <button data-couleur="#C8B48A" class="actif"><i class="pastille" style="background:#C8B48A"></i>Beige du dos</button>
+  </span>
+</div>
+
+<template id="maquette">
+  <div class="tete">
+    <img src="../images/logo.png" alt="Logo La Gnaque">
+    <a href="#">Entrez dans le musée</a>
+  </div>
+  <div class="cartes">
+    <a class="carte" href="#"><img src="../images/membre1.png" alt=""><p>Garl</p></a>
+    <a class="carte" href="#"><img src="../images/membre2.png" alt=""><p>Niemar</p></a>
+    <a class="carte" href="#"><img src="../images/membre3.png" alt=""><p>Vieille Branche</p></a>
+  </div>
+  <p class="presentation">Ici, votre texte de présentation, en deux ou trois phrases.<br>(Passez la souris sur les cartes et les liens pour voir la couleur d'accent.)</p>
+  <div class="projet">
+    <div class="image"></div>
+    <div>
+      <h2>Life</h2>
+      <p class="meta"><span>Clip</span> · année, durée</p>
+      <p class="meta">Page d'un projet</p>
+      <nav><a href="#">← Projet précédent</a><a href="#">Projet suivant →</a></nav>
+    </div>
+  </div>
+</template>
+
+<section class="version v4"><p class="etiquette"><b>4</b> — Titres en Cormorant italique, texte en Jost</p></section>
+<section class="version v5"><p class="etiquette"><b>5</b> — Titres en Cormorant italique, texte en Outfit fin</p></section>
+<section class="version v1"><p class="etiquette"><b>1</b> — Outfit très fin et très grand (la police actuelle, autrement)</p></section>
+<section class="version v2"><p class="etiquette"><b>2</b> — Jost (cousine gratuite de Futura)</p></section>
+<section class="version v3"><p class="etiquette"><b>3</b> — Cormorant, fin et en italique</p></section>
+
+<script>
+  const modele = document.getElementById("maquette");
+  document.querySelectorAll(".version").forEach(v => v.appendChild(modele.content.cloneNode(true)));
+  document.querySelectorAll("[data-couleur]").forEach(b => b.addEventListener("click", () => {
+    document.documentElement.style.setProperty("--accent", b.dataset.couleur);
+    document.querySelectorAll("[data-couleur]").forEach(x => x.classList.toggle("actif", x === b));
+  }));
+</script>
+</body>
+</html>
