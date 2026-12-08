@@ -143,7 +143,7 @@ description: Code et données du site La Gnaque — musée en point and click (m
   italique, tout le reste (présentation, boutons, infos, précédent/suivant) en Jost 300,
   majuscules espacées pour les petits libellés. **Appliquée le 8 décembre** à `style.css` (variables `--accent`, `--police-titre`, `--police-texte` en tête ; titres des projets au survol et nom en haut des pages aussi en Cormorant ; **noms des cartes de l'accueil finalement en Jost majuscules espacées beige** (Cormorant « un peu nul » dessus, son avis) ; liens soulignés en beige ; logo de l'accueil 150 px) et aux polices des 3 pages.
 - Logo de l'accueil réduit (~moitié de 300 px). Dire « projet », pas « œuvre », sur le classique.
-- **Pied de page** : mail, réseaux, mentions légales (responsable de publication = un membre,
+- **Pied de page posé le 8 décembre** (`footer.pied`, copié dans les 4 pages, style « PIED DE PAGE » de `style.css`) : contact@lagnaque.fr, Instagram du collectif, lien vers `mentions.html` (éditeur, responsable de publication **Garl** (son choix, 8 décembre), hébergeur Cloudflare, droits, données, crédits Commons + polices). Prévu au départ : mail, réseaux, mentions légales (responsable de publication = un membre,
   hébergeur Cloudflare) et crédits (cabine CC BY-SA). Ne rien inventer : emplacements vides
   tant qu'il n'a pas donné le mail, les comptes, le nom.
 - **Page projet** : plus aérée (titre en grand, infos et équipe à côté), « projet précédent / suivant ».

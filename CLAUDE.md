@@ -87,7 +87,7 @@ classique comme « mode classique ».
   `travail/sources/Nouveau dossier/` (205 Mo, photos de la Komet), `hubert-robert-grande-galerie.jpg`
   (26 Mo). Restes d'essais à supprimer s'il veut : `travail/blender/musee-logo.blend`, `salle-hall-jaquette.blend`.
 - Branche **`essais/planche-style`**, 40 commits au-dessus de `main` (7 décembre : l'entrée en CD-ROM
-  et la télé ; **pas poussés**, l'aperçu en ligne date du 24 novembre). `main` = site en ligne, intact (tag `site-simple`).
+  et la télé ; 8 décembre : refonte du classique ; **tout poussé le 8 décembre**, aperçu en ligne à jour). `main` = site en ligne, intact (tag `site-simple`).
   **Branche poussée sur GitHub le 24 novembre, son et overlay compris** (aperçu Cloudflare
   `essais-planche-style.portfolio-lagnaque.pages.dev` pour les testeurs, `main` intact,
   avec le son).

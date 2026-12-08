@@ -484,6 +484,84 @@ header:not(.header-accueil) .logo {
 }
 
 
+/* PIED DE PAGE ET MENTIONS LÉGALES ----------------------------------------- */
+
+.pied {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 40px;
+  margin-top: 60px;
+  padding: 32px 40px 40px;
+  border-top: 1px solid #222;
+  color: #666;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.pied a {
+  color: #999;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.pied a:hover {
+  color: var(--accent);
+}
+
+/* le mail garde ses minuscules */
+.pied a[href^="mailto:"] {
+  text-transform: none;
+  letter-spacing: 2px;
+}
+
+.mentions {
+  max-width: 65ch;
+  margin: 0 auto;
+  padding: 20px 40px 40px;
+  line-height: 1.7;
+  color: #bbb;
+}
+
+.mentions h2 {
+  margin: 48px 0 12px;
+  color: #fff;
+  font-family: var(--police-titre);
+  font-size: 2rem;
+  font-weight: 300;
+  font-style: italic;
+}
+
+.mentions p,
+.mentions ul {
+  margin: 0 0 16px;
+}
+
+.mentions ul {
+  padding-left: 20px;
+}
+
+.mentions li {
+  margin-bottom: 10px;
+}
+
+.mentions a {
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+}
+
+.mentions a:hover {
+  color: var(--accent);
+}
+
+.mentions .a-completer {
+  color: var(--accent);
+  font-style: italic;
+}
+
+
 /* 6. CÂBLE ET ARRIVÉE SUR LA PAGE MEMBRE ----------------------------------- */
 
 /* le câble lumineux (accueil → page membre) */
