@@ -16,9 +16,9 @@ description: Git, branches et mise en ligne du site La Gnaque — commits, fusio
 
 ## État
 
-- Branche de travail **`essais/planche-style`** : 26 commits au-dessus de `main` (dernier le
-  22 novembre 2026). **Poussée sur GitHub le 22 novembre** pour l'aperçu Cloudflare (testeurs =
-  les 3 membres, sans `/admin`) ; `main` jamais poussé. Le 16 novembre, `main` local = `origin/main` = point de départ de la branche : la fusion
+- Branche de travail **`essais/planche-style`** : 44 commits au-dessus de `main` (dernier
+  `3bdc672`, le 8 décembre 2026). **Poussée sur GitHub le 8 décembre** pour l'aperçu Cloudflare
+  (testeurs = les 3 membres, sans `/admin`) ; `main` jamais poussé. Le 16 novembre, `main` local = `origin/main` = point de départ de la branche : la fusion
   serait une avance rapide (`git merge --ff-only`).
 - Hébergement de lagnaque.fr : **Cloudflare Pages, confirmé le 17 novembre** — projet
   `portfolio-lagnaque` (`portfolio-lagnaque.pages.dev` + lagnaque.fr), relié au dépôt GitHub.

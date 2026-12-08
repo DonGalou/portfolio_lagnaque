@@ -4,7 +4,8 @@
 
 | Fichier / dossier | Rôle |
 |---|---|
-| `index.html`, `membre.html`, `projet.html` | les pages du site |
+| `index.html`, `membre.html`, `projet.html`, `mentions.html` | les pages du site (accueil, membre, projet, mentions légales et crédits) |
+| `essais/` | pages d'essai (ex. choix des polices du 8 décembre), pas liées au site |
 | `style.css`, `*.js` à la racine | l'apparence et le fonctionnement du site |
 | `data/membres.json` | les membres (modifiés depuis `/admin`) |
 | `data/projets.json` | les œuvres (modifiées depuis `/admin`) |

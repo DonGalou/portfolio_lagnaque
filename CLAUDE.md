@@ -2,7 +2,7 @@
 
 Ce carnet remplace l'historique des discussions précédentes. Il est volontairement court : le
 détail est dans les **skills** (`.claude/skills/`), à charger selon le sujet (liste en bas).
-État au **7 décembre 2026**.
+État au **8 décembre 2026**.
 
 ## Le projet
 
@@ -86,11 +86,15 @@ classique comme « mode classique ».
   Komet de la salle d'une œuvre. **Restent hors de Git** (trop lourds pour le dépôt public) :
   `travail/sources/Nouveau dossier/` (205 Mo, photos de la Komet), `hubert-robert-grande-galerie.jpg`
   (26 Mo). Restes d'essais à supprimer s'il veut : `travail/blender/musee-logo.blend`, `salle-hall-jaquette.blend`.
-- Branche **`essais/planche-style`**, 40 commits au-dessus de `main` (7 décembre : l'entrée en CD-ROM
-  et la télé ; 8 décembre : refonte du classique ; **tout poussé le 8 décembre**, aperçu en ligne à jour). `main` = site en ligne, intact (tag `site-simple`).
-  **Branche poussée sur GitHub le 24 novembre, son et overlay compris** (aperçu Cloudflare
-  `essais-planche-style.portfolio-lagnaque.pages.dev` pour les testeurs, `main` intact,
-  avec le son).
+- Branche **`essais/planche-style`**, 44 commits au-dessus de `main` (dernier `3bdc672`, 8 décembre),
+  **tout poussé sur GitHub le 8 décembre** : l'aperçu Cloudflare
+  `essais-planche-style.portfolio-lagnaque.pages.dev` (pour les testeurs) a le son, l'entrée en CD-ROM,
+  la télé et la refonte du classique. `main` = site en ligne, intact (tag `site-simple`).
+- **Refonte du site classique finie le 8 décembre** (commitée et poussée ; skill `musee-site`) :
+  titres en Cormorant Garamond italique, texte en Jost, accent beige `#C8B48A` ; noms des cartes
+  de l'accueil en Jost 500 majuscules (Cormorant y était « un peu nul ») ; pied de page (mail,
+  Instagram, `mentions.html` avec **Garl** responsable de publication, pseudo : vrai nom
+  conseillé une fois, ne pas insister) ; page projet aérée avec précédent / suivant.
 - **Son du musée** (24 novembre, commité ; skill `musee-son`) : `musee/son.js`, ambiance de
   nuit en boucle, clics, porte qui s'ouvre en entrant / se ferme en sortant **dans le noir**
   puis 4 pas, détails surnaturels, « Son : oui / non » dans le menu. Sons tirés de **Myst / Uru**
@@ -160,8 +164,8 @@ classique comme « mode classique ».
    les sons Myst sont publiés sur l'aperçu (son choix).
 8. Alléger les images (c'est lui qui réexporte) et mettre en ligne : suivre `MISE-EN-LIGNE.md`.
 
-9. **Refonte du site classique** (décidée le 8 décembre, détail : skill `musee-site`) : ~~page
-   d'essai~~ (choisi : titres Cormorant italique + texte Jost, accent beige `#C8B48A`) → ~~application~~ → ~~pied de page~~ → ~~page projet~~ (8 décembre).
+9. ~~Refonte du site classique~~ (faite le 8 décembre). Restes : texte de présentation de l'accueil
+   (à écrire par eux), disciplines sous les cartes (« on verra plus tard »).
 
 Questions ouvertes : esthétique de la fenêtre du pupitre, tri « Sélection », texte de présentation
 (skill `musee-site`).

@@ -141,11 +141,17 @@ description: Code et données du site La Gnaque — musée en point and click (m
   versions 4 (texte en Jost) et 5 (texte en Outfit fin) ajoutées pour départager.
   **Choix final (8 décembre) : version 4** = titres et noms des cartes en Cormorant Garamond 300
   italique, tout le reste (présentation, boutons, infos, précédent/suivant) en Jost 300,
-  majuscules espacées pour les petits libellés. **Appliquée le 8 décembre** à `style.css` (variables `--accent`, `--police-titre`, `--police-texte` en tête ; titres des projets au survol et nom en haut des pages aussi en Cormorant ; **noms des cartes de l'accueil finalement en Jost majuscules espacées beige** (Cormorant « un peu nul » dessus, son avis) ; liens soulignés en beige ; logo de l'accueil 150 px) et aux polices des 3 pages.
+  majuscules espacées pour les petits libellés. **Appliquée le 8 décembre** à `style.css`
+  (variables `--accent`, `--police-titre`, `--police-texte` en tête ; titres des projets au
+  survol et nom en haut des pages aussi en Cormorant ; liens soulignés en beige ; logo de
+  l'accueil 150 px). **Noms des cartes de l'accueil en Jost 500 majuscules espacées beige**
+  (Cormorant « un peu nul » dessus, puis « plus épais » : graisse 500, chargée par Google Fonts
+  avec 300 et 400 dans le `<link>` de chaque page).
 - Logo de l'accueil réduit (~moitié de 300 px). Dire « projet », pas « œuvre », sur le classique.
-- **Pied de page posé le 8 décembre** (`footer.pied`, copié dans les 4 pages, style « PIED DE PAGE » de `style.css`) : contact@lagnaque.fr, Instagram du collectif, lien vers `mentions.html` (éditeur, responsable de publication **Garl** (son choix, 8 décembre), hébergeur Cloudflare, droits, données, crédits Commons + polices). Prévu au départ : mail, réseaux, mentions légales (responsable de publication = un membre,
-  hébergeur Cloudflare) et crédits (cabine CC BY-SA). Ne rien inventer : emplacements vides
-  tant qu'il n'a pas donné le mail, les comptes, le nom.
+- **Pied de page posé le 8 décembre** (`footer.pied`, copié dans les 4 pages, style « PIED DE PAGE » de `style.css`) : contact@lagnaque.fr, Instagram du collectif, lien vers `mentions.html` (éditeur, responsable de publication **Garl** (son choix, 8 décembre), hébergeur Cloudflare, droits, données, crédits Commons + polices). Garl est un pseudo : le vrai nom est en principe demandé par la
+  loi, dit une fois, ne pas insister. Adresse de Cloudflare (101 Townsend St., San Francisco) vérifiée le 8 décembre sur cloudflare.com.
+  Nouvelle page : copier le `<footer class="pied">` d'une autre page. Ne rien inventer dans
+  les mentions.
 - **Page projet refaite le 8 décembre** (`projet.html`, `projet.js`, section 5 de `style.css`) :
   vidéo ou photos à gauche (1,7 fr), à droite titre Cormorant 4,5 rem + ligne beige
   « disciplines · année · durée » + description + équipe (nom souligné beige, rôle dessous),
@@ -154,7 +160,8 @@ description: Code et données du site La Gnaque — musée en point and click (m
   Sous 900 px : une colonne, **infos au-dessus** du média (sinon une série photo les repousse
   tout en bas). Le titre n'est plus dans l'en-tête.
 - Texte de présentation de l'accueil : **écrit par eux**, on ne propose que la forme.
-- Ordre : page d'essai (`essais/`) → son choix → application → pied de page → page projet.
+- **Tout est fait** (8 décembre, commité et poussé) : page d'essai → choix → application →
+  pied de page → page projet. Restes possibles : disciplines sous les cartes, texte de présentation.
 
 ## Voir le site
 
