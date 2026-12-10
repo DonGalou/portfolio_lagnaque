@@ -6,12 +6,12 @@
 // Les adresses :
 //   musee/                        → l'accueil
 //   musee/#garl               → la salle de Garl
-//   musee/#garl/night-fever   → l'œuvre NIGHT FEVER, vue depuis la salle de Garl
+//   musee/#garl/night-fever   → la salle de Garl, la télé allumée sur NIGHT FEVER
+//   (depuis le 8 décembre, plus de salle d'œuvre : on zappe sur la télé de la salle)
 //
 // Chaque lieu a un nom de scène, qui sert pour SON rendu et SES zones :
 //   accueil  → images/musee/salles/salle-hall.png    + data/musee/zones-salle-hall.json
 //   Garl     → images/musee/salles/salle-garl.png    + data/musee/zones-salle-garl.json
-//   une œuvre→ images/musee/salles/salle-oeuvre.png  + data/musee/zones-salle-oeuvre.json
 // Tant qu'un rendu n'existe pas, on affiche la salle modèle et ses zones.
 // ============================================================
 
@@ -25,15 +25,21 @@ const CALQUES_MODELE = [
   { fichier: "../images/musee/hall/salle-modele-borne.png", zone: "Pupitre" }
 ];
 const ZONES_MODELE = "salle-modele";
-// La salle d'une œuvre (tant qu'elle n'a pas son rendu) : la salle modèle sans écran au mur,
+// La salle d'un membre (tant qu'elle n'a pas son rendu) : la salle modèle sans écran au mur,
 // avec la Komet (photo détourée, travail/photoshop/salle-modele-tele.psd, 2880 × 1080).
-// L'écran de la télé est vide dans le PNG : l'image de l'œuvre (zone Ecran) passe dessous.
-// Zone Tele = toute la Komet (clic + halo). Zones écrites à la main d'après le PNG.
-const MODELE_OEUVRE = {
+// L'écran de la télé est vide dans le PNG : l'image du projet (zone Ecran) passe dessous.
+// Zone Tele = toute la Komet (clic + halo), zone Telecommande = la télécommande posée
+// à côté. Zones écrites à la main d'après le PNG (data/musee/zones-salle-modele-tele.json).
+// (La borne, qui était ici, part dans le hall : un clic dessus ouvrira le plan.)
+const MODELE_MEMBRE = {
   rendu: "salle-modele-sans-ecran.png",
   calques: [{ fichier: "../images/musee/hall/salle-modele-tele.png", zone: "Tele" }],
   zones: "salle-modele-tele"
 };
+// En attendant la photo de la télécommande : une provisoire dessinée en CSS (musee.css,
+// .tc-provisoire). Quand ta photo détourée existe (PNG 2880 × 1080, comme la télé), on
+// l'ajoute aux calques ci-dessus avec zone: "Telecommande" et on passe ceci à false.
+const TELECOMMANDE_PROVISOIRE = true;
 const TITRE_OEUVRE_ACCUEIL = "LA GNAQUE";      // l'image sur l'écran de l'accueil, s'il y en a un
 const TEXTE_PRESENTATION = `
   <p>Créé en 2025 à Toulouse, La Gnaque est un collectif de créatifs ouvert
@@ -255,13 +261,10 @@ function construireZones(zones, actions, principale) {
   conteneur.innerHTML = "";
   const presents = Object.keys(zones).map(typeZone);
   const indice = principale.find(t => presents.includes(t) && actions[t]);
-  // une télé (zone Tele) : c'est elle qu'on clique, l'écran ne porte que l'image
-  const avecTele = presents.includes("Tele");
-
   Object.entries(zones).forEach(([nom, z]) => {
     const type = typeZone(nom);
-    const a = actions[type === "Tele" ? "Ecran" : type];
-    if (!a || ((type === "Ecran" || type === "Tele") && !a.oeuvre)) return;
+    const a = actions[type];
+    if (!a || (type === "Ecran" && !a.oeuvre && !a.tele)) return;
 
     const div = document.createElement("div");
     div.className = "zone zone-" + type.toLowerCase();
@@ -270,6 +273,20 @@ function construireZones(zones, actions, principale) {
     div.style.width = z.largeur + "%";
     div.style.height = z.hauteur + "%";
 
+    // l'écran de la Komet : il ne porte que l'image (c'est la télé entière qu'on clique),
+    // et il reste éteint tant qu'on n'a pas pris la télécommande (voir « La télé »)
+    if (type === "Ecran" && a.tele) {
+      div.classList.add("ecran", "tele-ecran", "eteinte");
+      div.id = "tele-ecran";
+      div.innerHTML = `<div class="tele-image"><img alt=""></div>
+        <div class="ecran-lignes"></div><span class="tele-osd" aria-hidden="true"></span>`;
+      conteneur.append(div);
+      return;
+    }
+    // la télécommande : tant que tu n'as pas fait sa photo, une provisoire dessinée en CSS
+    if (type === "Telecommande" && a.provisoire) {
+      div.insertAdjacentHTML("beforeend", `<span class="tc-provisoire" aria-hidden="true"></span>`);
+    }
     if (type === "Ecran") {
       div.classList.add("ecran");
       const img = document.createElement("img");
@@ -281,8 +298,6 @@ function construireZones(zones, actions, principale) {
     if (type === indice) {
       div.insertAdjacentHTML("beforeend", `<span class="indice" aria-hidden="true">▼</span>`);
     }
-    if (type === "Ecran" && avecTele) { conteneur.append(div); return; }
-
     const bouton = document.createElement("button");
     bouton.className = "zone-bouton";
     bouton.setAttribute("aria-label", a.oeuvre ? `${a.etiquette} : ${a.oeuvre.titre}` : a.etiquette);
@@ -374,7 +389,7 @@ let declencheur = null;
 
 // tant qu'une fenêtre est ouverte, le reste de la page est inactif ("inert") :
 // le clavier (Tab) et les lecteurs d'écran restent dans la fenêtre
-const arrierePlan = () => [scene, $("plaque"), document.querySelector(".barre"),
+const arrierePlan = () => [scene, $("plaque"), $("telecommande"), document.querySelector(".barre"),
                            document.querySelector(".ciel")];
 function figerArrierePlan(fige) {
   arrierePlan().forEach(el => { if (el) el.inert = fige; });
@@ -802,47 +817,129 @@ function lieuAccueil() {
   };
 }
 
-function lieuMembre(m) {
-  const sesOeuvres = oeuvresDe(m);
-  const vedette = sesOeuvres[0];       // l'écran montre son œuvre la plus récente
+// La salle d'un membre (8 décembre) : la Komet, éteinte en arrivant, et sa télécommande.
+// Chaque projet du membre est une chaîne (CH 01 = le plus récent) : ◀ ▶ zappent,
+// CHOISIR lance le projet en grand. La borne et la salle d'œuvre n'y sont plus.
+//   depart : le projet de l'adresse (#garl/night-fever) : la télé s'allume dessus en arrivant
+function lieuMembre(m, depart) {
+  const chaines = oeuvresDe(m);
   return {
     scene: "salle-" + m.slug,
     lieu: `Salle ${nn(m.numero)} — ${m.nom}`,
     retour: "#",
     classique: `../membre.html?id=${encodeURIComponent(m.id)}`,
-    plaque: `<strong>Salle ${nn(m.numero)}</strong>
-             <span class="plaque-nom">${echapper(m.nom)}</span>
-             <span>${echapper(m.role)}</span>`,
-    principale: ["Pupitre"],
-    actions: {
-      Ecran: { etiquette: "Voir l'œuvre", oeuvre: vedette,
-               faire: () => { location.hash = `${m.slug}/${vedette.slug}`; } },
-      Pupitre: { etiquette: "Ses travaux", faire: () => ouvrirTravaux(m, sesOeuvres) }
-    }
+    plaque: plaqueMembre(m),
+    principale: ["Telecommande"],
+    modele: MODELE_MEMBRE,
+    cadrage: 56,      // au téléphone : la vue s'ouvre entre la télé et la télécommande
+    // une salle sans projet : la télé reste éteinte, rien à cliquer
+    actions: chaines.length ? {
+      Tele: { etiquette: "Allumer",
+              faire: () => tele.n < 0 ? (zapper(1), montrerTelecommande()) : choisir() },
+      Ecran: { tele: true },
+      Telecommande: { etiquette: "La télécommande", provisoire: TELECOMMANDE_PROVISOIRE,
+                      faire: montrerTelecommande }
+    } : {},
+    apres: () => brancherTele(m, chaines, depart)
   };
 }
 
-function lieuOeuvre(m, o) {
+// le cartel de la salle ; quand la télé est allumée, le projet en dessous
+function plaqueMembre(m, o) {
+  const salle = `<strong>Salle ${nn(m.numero)}</strong>
+             <span class="plaque-nom">${echapper(m.nom)}</span>
+             <span>${echapper(m.role)}</span>`;
+  if (!o) return salle;
+  // l'équipe : les autres membres sont cliquables (on va dans leur salle)
   const equipe = Object.entries(o.equipe)
     .map(([id, role]) => [membreParId(id), role])
     .filter(([mb]) => mb)
-    .map(([mb, role]) => `<li><a href="#${mb.slug}">${echapper(mb.nom)}</a> — ${echapper(role)}</li>`)
+    .map(([mb, role]) => `<li>${mb === m ? echapper(mb.nom)
+      : `<a href="#${mb.slug}">${echapper(mb.nom)}</a>`} — ${echapper(role)}</li>`)
     .join("");
-  return {
-    scene: "salle-oeuvre",
-    lieu: `${m.nom} › ${o.titre}`,
-    retour: "#" + m.slug,
-    classique: `../projet.html?membre=${encodeURIComponent(m.id)}&projet=${encodeURIComponent(o.slug)}`,
-    plaque: `<strong>${echapper(o.titre)}</strong>
-             <span>${echapper(o.date)} — ${echapper(typeDe(o))}</span>
-             <ul>${equipe}</ul>`,
-    principale: ["Ecran"],
-    modele: MODELE_OEUVRE,
-    actions: {
-      Ecran: { etiquette: o.video ? "Regarder" : o.photos?.length ? "Voir les photos" : "Agrandir", oeuvre: o, faire: () => ouvrirOeuvre(o) }
-    }
-  };
+  return salle + `
+    <div class="plaque-oeuvre">
+      <strong>${echapper(o.titre)}</strong>
+      <span>${[o.date, typeDe(o), o.duree].filter(Boolean).map(echapper).join(" — ")}</span>
+      <ul>${equipe}</ul>
+    </div>`;
 }
+
+// ------------------------------------------------------------
+// La télé (la Komet) et la télécommande
+// ------------------------------------------------------------
+const tele = { m: null, chaines: [], n: -1 };     // n : la chaîne allumée (-1 = éteinte)
+const etiquetteDe = o => o.video ? "Regarder" : o.photos?.length ? "Voir les photos" : "Agrandir";
+
+function brancherTele(m, chaines, depart) {
+  Object.assign(tele, { m, chaines, n: -1 });
+  const n = chaines.indexOf(depart);
+  if (n >= 0) allumerChaine(n, "allume");
+}
+
+// effet : "allume" (le trait de lumière qui s'ouvre, comme un vieux tube)
+//      ou "zappe"  (un noir très bref entre deux chaînes)
+function allumerChaine(n, effet) {
+  const ecran = $("tele-ecran");
+  const o = tele.chaines[n];
+  if (!ecran || !o) return;
+  tele.n = n;
+  const img = ecran.querySelector("img");
+  img.classList.remove("prete");
+  img.onload = () => img.classList.add("prete");
+  img.src = "../" + (o.imageEcran || o.image);
+  ecran.classList.remove("eteinte", "allume", "zappe");
+  void ecran.offsetWidth;                          // pour rejouer l'animation
+  ecran.classList.add(effet);
+  ecran.querySelector(".tele-osd").textContent = "CH " + nn(n + 1);
+  // le cartel, l'étiquette de la télé, ce que lit un lecteur d'écran
+  afficherPlaque(plaqueMembre(tele.m, o));
+  const bouton = document.querySelector(".zone-tele .zone-bouton");
+  if (bouton) {
+    bouton.querySelector(".etiquette").textContent = etiquetteDe(o);
+    bouton.setAttribute("aria-label", `${etiquetteDe(o)} : ${o.titre}`);
+  }
+  $("tc-info").textContent = `Chaîne ${n + 1} : ${o.titre}`;
+  // l'adresse suit la chaîne (sans ajouter de page à l'historique : Retour = le hall)
+  history.replaceState(null, "", `#${tele.m.slug}/${o.slug}`);
+  lienClassique = `../projet.html?membre=${encodeURIComponent(tele.m.id)}&projet=${encodeURIComponent(o.slug)}`;
+}
+
+function zapper(pas) {
+  const nb = tele.chaines.length;
+  if (!nb) return;
+  if (tele.n < 0) return allumerChaine(pas < 0 ? nb - 1 : 0, "allume");
+  allumerChaine((tele.n + pas + nb) % nb, "zappe");
+}
+
+// CHOISIR : télé éteinte, on l'allume ; allumée, on regarde le projet en grand
+function choisir() {
+  if (tele.n < 0) return zapper(1);
+  ouvrirOeuvre(tele.chaines[tele.n]);
+}
+
+// la télécommande en gros plan, en bas de l'écran (la télé reste visible au-dessus)
+function montrerTelecommande() {
+  $("telecommande").hidden = false;
+  $("tc-choisir").focus({ preventScroll: true });
+}
+function rangerTelecommande() { $("telecommande").hidden = true; }
+
+$("tc-choisir").addEventListener("click", choisir);
+$("tc-avant").addEventListener("click", () => zapper(-1));
+$("tc-apres").addEventListener("click", () => zapper(1));
+$("tc-ranger").addEventListener("click", () => {
+  rangerTelecommande();
+  document.querySelector(".zone-telecommande .zone-bouton")?.focus({ preventScroll: true });
+});
+// au clavier : ◀ ▶ zappent, Échap repose la télécommande (pas quand une fenêtre est ouverte :
+// « true » = on passe avant les autres raccourcis, quand la fenêtre est encore là)
+document.addEventListener("keydown", e => {
+  if ($("telecommande").hidden || document.querySelector(".fenetre-fond:not([hidden])")) return;
+  if (e.key === "ArrowLeft") zapper(-1);
+  else if (e.key === "ArrowRight") zapper(1);
+  else if (e.key === "Escape") rangerTelecommande();
+}, true);
 
 // ============================================================
 // 4. Naviguer : lire l'adresse (#…) et changer de lieu, avec un fondu
@@ -854,14 +951,15 @@ async function aller() {
   const [sm, so] = decodeURIComponent(location.hash.slice(1)).split("/").filter(Boolean);
   const m = membresParSlug[sm];
   const o = m && so && oeuvres.find(x => x.slug === so);
-  const l = o ? lieuOeuvre(m, o) : m ? lieuMembre(m) : lieuAccueil();
+  const l = m ? lieuMembre(m, o) : lieuAccueil();
 
   toutFermer();
+  rangerTelecommande();
   Son.lieu(l.scene);                  // l'ambiance du lieu (son.js)
   const voile = $("voile");
   // avec le son, l'écran reste un moment noir le temps que la porte s'ouvre (PORTE.noir dans son.js)
-  // on entre (plus loin : hall 0 → salle 1 → œuvre 2, ou salle à salle) ou on sort (retour en arrière)
-  const profondeur = o ? 2 : m ? 1 : 0;
+  // on entre (plus loin : hall 0 → salle 1, ou salle à salle) ou on sort (retour en arrière)
+  const profondeur = m ? 1 : 0;
   const sens = profondeur < profondeurPrecedente ? "sortir" : "entrer";
   profondeurPrecedente = profondeur;
   let finDuNoir = 0;
@@ -872,7 +970,7 @@ async function aller() {
     finDuNoir = performance.now() + Son.noir(sens) * 1000;
   }
 
-  // la salle modèle du lieu (salle d'œuvre : la Komet ; sinon : la borne)
+  // la salle modèle du lieu (salle d'un membre : la Komet ; sinon : la borne)
   const modele = l.modele || { rendu: RENDU_MODELE, calques: CALQUES_MODELE, zones: ZONES_MODELE };
   const renduPropre = await afficherRendu(l.scene, modele.rendu);
   // les calques du lieu vont avec son rendu propre ; sur la salle modèle, ceux du modèle
@@ -888,6 +986,7 @@ async function aller() {
   afficherBarre(l.lieu, l.retour, l.classique);
   afficherPlaque(l.plaque);
   document.title = l.lieu + " — La Gnaque";
+  l.apres?.();                        // (salle d'un membre : brancher la télé)
 
   // (la nouvelle salle se prépare pendant le noir ; on attend juste ce qui reste)
   const reste = finDuNoir - performance.now();

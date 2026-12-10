@@ -3,8 +3,8 @@
   LE MUSÉE — La Gnaque
   Page à part du site classique. Le parcours complet :
     L'ACCUEIL          (musee/)                     accueil / pupitre = choisir une salle
-    LA SALLE D'UN MEMBRE (musee/#garl)          pupitre = ses travaux
-    LA SALLE D'UNE ŒUVRE (musee/#garl/night-fever)  écran = la vidéo
+    LA SALLE D'UN MEMBRE (musee/#garl)          la télé : télécommande = zapper, CHOISIR = la vidéo
+                         (musee/#garl/night-fever : la télé allumée sur ce projet)
   Rendus : images/musee/salles/ — zones : data/musee/ (voir musee.js, en haut).
 -->
 <html lang="fr">
@@ -58,6 +58,18 @@
     <span class="barre-lieu" id="lieu" aria-live="polite"></span>
     <a href="#" class="barre-lien" id="retour" hidden>◀ Retour</a>
   </nav>
+
+  <!-- la télécommande en gros plan (salle d'un membre) : CHOISIR, et ◀ ▶ pour zapper.
+       Provisoire en CSS, en attendant ton image (musee.css, « La télécommande ») -->
+  <div class="telecommande" id="telecommande" role="group" aria-label="Télécommande" hidden>
+    <button class="tc-ranger" id="tc-ranger" aria-label="Reposer la télécommande">×</button>
+    <button class="tc-choisir" id="tc-choisir">CHOISIR</button>
+    <div class="tc-fleches">
+      <button class="tc-fleche" id="tc-avant" aria-label="Chaîne précédente">◀</button>
+      <button class="tc-fleche" id="tc-apres" aria-label="Chaîne suivante">▶</button>
+    </div>
+    <p class="tc-info" id="tc-info" aria-live="polite"></p>
+  </div>
 
   <!-- téléphone tenu droit : on peut faire glisser la salle (musee.js, "Glisser du doigt") -->
   <div class="glisser" id="glisser" aria-hidden="true" hidden>◀ glisse pour regarder autour ▶</div>

@@ -15,6 +15,12 @@
       "haut": 31.2,
       "largeur": 28.16,
       "hauteur": 54.35
+    },
+    "Telecommande": {
+      "gauche": 62.5,
+      "haut": 80.5,
+      "largeur": 3.2,
+      "hauteur": 3.6
     }
   }
 }
