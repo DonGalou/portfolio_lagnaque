@@ -260,6 +260,156 @@ header:not(.header-accueil) .logo {
   color: #bbb;
 }
 
+/* derniers projets sous les cartes (10 décembre, d'après son croquis) :
+   une ligne par projet, l'image à gauche, titre / type, date / description à droite */
+.derniers {
+  max-width: 920px;          /* la largeur des trois cartes */
+  margin: 40px auto 80px;
+  padding: 0 40px;
+}
+
+.derniers h2 {
+  margin: 0 0 40px;
+  font-family: var(--police-titre);
+  font-size: 2rem;
+  font-weight: 300;
+  font-style: italic;
+  text-align: center;
+}
+
+/* carrousel : les projets empilés au même endroit, un seul visible (fondu) */
+.carrousel {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+}
+
+.carrousel-liste {
+  display: grid;
+}
+
+.carrousel-fleche {
+  background: none;
+  border: 0;
+  padding: 10px;
+  color: #666;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.carrousel-fleche:hover {
+  color: var(--accent);
+}
+
+.carrousel-points {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.carrousel-points button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 1px solid #666;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.carrousel-points button.actif {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.dernier {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  align-items: center;
+  color: #fff;
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s, visibility 0.5s;
+}
+
+.dernier.actif {
+  opacity: 1;
+  visibility: visible;
+}
+
+.dernier img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: filter 0.4s;
+}
+
+.dernier:hover img {
+  filter: grayscale(1) brightness(0.45);
+}
+
+.dernier h3 {
+  margin: 0 0 10px;
+  font-family: var(--police-titre);
+  font-size: 2rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.1;
+  transition: color 0.4s;
+}
+
+.dernier:hover h3 {
+  color: var(--accent);
+}
+
+.dernier-meta {
+  margin: 0 0 16px;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.dernier-texte {
+  margin: 0;
+  color: #bbb;
+  line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+  .derniers {
+    padding: 0 20px;
+  }
+
+  .dernier {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* sur téléphone : on glisse du doigt (ou on touche les points), pas de flèches */
+  .carrousel {
+    grid-template-columns: 1fr;
+  }
+
+  .carrousel-fleche {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dernier,
+  .dernier img,
+  .dernier h3 {
+    transition: none;
+  }
+}
+
+
 /* 4. PAGE MEMBRE ----------------------------------------------------------- */
 
 .fiche {

@@ -25,6 +25,16 @@
     </header>
     <!-- les cartes des membres : créées d'après data/membres.json (modifié via /admin) -->
     <main class="membres" id="cartes"></main>
+    <!-- les derniers projets, les plus récents d'abord (d'après data/projets.json) -->
+    <section class="derniers" id="derniers" hidden>
+      <h2>Derniers projets</h2>
+      <div class="carrousel">
+        <button class="carrousel-fleche" id="derniers-avant" aria-label="Projet précédent">◀</button>
+        <div id="derniers-liste" class="carrousel-liste"></div>
+        <button class="carrousel-fleche" id="derniers-apres" aria-label="Projet suivant">▶</button>
+      </div>
+      <div class="carrousel-points" id="derniers-points"></div>
+    </section>
         <section class="intro">
         <p>Écris ici ton texte de description.</p>
         </section>
@@ -61,6 +71,79 @@
         s.src = "transition.js";
         document.body.appendChild(s);
       });
+
+      // les derniers projets : combien en montrer
+      const NB_DERNIERS = 6;
+      chargerProjets().then(projets => {
+        const liste = Object.entries(projets)
+          .sort((a, b) => String(b[1].dateTri || b[1].date || "")
+            .localeCompare(String(a[1].dateTri || a[1].date || "")))
+          .slice(0, NB_DERNIERS);
+        if (!liste.length) return;
+        document.getElementById("derniers-liste").innerHTML = liste.map(([id, p]) => {
+          const membre = Object.keys(p.equipe)[0] || "";
+          const meta = [(p.disciplines || []).join(", "), p.date].filter(Boolean).join(", ");
+          return `
+          <a href="projet.html?membre=${encodeURIComponent(membre)}&projet=${encodeURIComponent(id)}" class="dernier">
+            <img src="${echapper(p.image)}" alt="">
+            <div>
+              <h3>${echapper(p.titre)}</h3>
+              ${meta ? `<p class="dernier-meta">${echapper(meta)}</p>` : ""}
+              ${p.description ? `<p class="dernier-texte">${echapper(p.description)}</p>` : ""}
+            </div>
+          </a>`;
+        }).join("");
+        document.getElementById("derniers").hidden = false;
+
+        // carrousel : un projet à la fois, flèches, points, glisser du doigt
+        const diapos = [...document.querySelectorAll(".dernier")];
+        const points = document.getElementById("derniers-points");
+        points.innerHTML = diapos.map((_, i) =>
+          `<button aria-label="Projet ${i + 1}"></button>`).join("");
+        let actuel = 0;
+        function montrer(i) {
+          actuel = (i + diapos.length) % diapos.length;
+          diapos.forEach((d, j) => {
+            d.classList.toggle("actif", j === actuel);
+            d.tabIndex = j === actuel ? 0 : -1;
+          });
+          [...points.children].forEach((p, j) => p.classList.toggle("actif", j === actuel));
+          relancer();
+        }
+
+        // défilement automatique : un projet toutes les DUREE_DIAPO ms ; le compte repart
+        // à zéro après chaque clic, en pause quand la souris est dessus ou au clavier ;
+        // éteint pour les personnes qui demandent moins d'animations
+        const DUREE_DIAPO = 6000;
+        const section = document.getElementById("derniers");
+        const auto = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let minuteur = null, enPause = false;
+        function relancer() {
+          clearTimeout(minuteur);
+          if (auto && !enPause) minuteur = setTimeout(() => montrer(actuel + 1), DUREE_DIAPO);
+        }
+        function pause(oui) { enPause = oui; relancer(); }
+        section.addEventListener("mouseenter", () => pause(true));
+        section.addEventListener("mouseleave", () => pause(false));
+        // au clavier : pause seulement si le focus vient du clavier (pas d'un clic)
+        section.addEventListener("focusin", () => {
+          if (section.querySelector(":focus-visible")) pause(true);
+        });
+        section.addEventListener("focusout", () => pause(false));
+        document.getElementById("derniers-avant").onclick = () => montrer(actuel - 1);
+        document.getElementById("derniers-apres").onclick = () => montrer(actuel + 1);
+        [...points.children].forEach((p, j) => p.onclick = () => montrer(j));
+        let departX = null;
+        const zone = document.getElementById("derniers-liste");
+        zone.addEventListener("touchstart", e => { departX = e.touches[0].clientX; }, { passive: true });
+        zone.addEventListener("touchend", e => {
+          if (departX === null) return;
+          const ecart = e.changedTouches[0].clientX - departX;
+          if (Math.abs(ecart) > 50) montrer(actuel + (ecart < 0 ? 1 : -1));
+          departX = null;
+        });
+        montrer(0);
+      }).catch(() => {});
     </script>
 </body>
 
