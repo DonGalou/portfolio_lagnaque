@@ -201,77 +201,72 @@ body {
 .tele-ecran.zappe .tele-osd { animation: tele-osd 2.4s steps(1); }
 @keyframes tele-osd { 0% { opacity: 1; } 100% { opacity: 0; } }
 
-/* la télécommande dans la salle, PROVISOIRE (en attendant ta photo détourée) */
-.tc-provisoire {
-  position: absolute;
-  inset: 0;
-  border-radius: 6px;
-  transform: rotate(-12deg) skewX(25deg);
-  background:
-    radial-gradient(circle at 18% 50%, #c33 0 9%, transparent 10%),
-    radial-gradient(circle at 40% 50%, #888 0 7%, transparent 8%),
-    radial-gradient(circle at 58% 50%, #888 0 7%, transparent 8%),
-    linear-gradient(#333, #151515);
-  box-shadow: 2px 3px 3px rgba(0,0,0,.55);
-  pointer-events: none;
-}
 
-/* la télécommande en gros plan, en bas de l'écran, coupée par le bord comme si on la tenait.
-   PROVISOIRE : quand ton image existe, elle remplacera le fond et les boutons deviendront
-   des zones transparentes posées sur ses touches. */
+/* la télécommande en gros plan : la main en vue subjective, en bas à droite, devant le mur de
+   droite (place choisie par lui le 14 décembre, à côté de la télé et pas devant), coupée par le
+   bas de l'écran. Image 600 × 580 = un morceau du rendu 1920 × 1080 (x 1080-1680, y 500-1080).
+   --h = hauteur affichée (54 % de l'écran, moins si l'écran est étroit).
+   DECALAGE = où commence l'image, après le milieu de l'écran (en hauteurs d'image) ; le min()
+   l'empêche de dépasser le bord droit. */
 .telecommande {
+  --h: min(54vh, 92vw);
+  --decalage: .56;
   position: fixed;
-  left: 50%;
-  bottom: -40px;
-  transform: translateX(-50%);
+  bottom: 0;
+  left: min(calc(50% + var(--h) * var(--decalage)), calc(100% - var(--h) * 1.0345));
   z-index: 6;
-  width: 190px;
-  padding: 22px 22px 70px;
-  display: grid;
-  gap: 16px;
-  justify-items: center;
-  background: linear-gradient(100deg, #2a2a2a, #3c3c3c 45%, #1b1b1b);
-  border-radius: 38px 38px 0 0;
-  box-shadow: 0 0 0 2px #0c0c0c, 6px 0 18px rgba(0,0,0,.6);
+  width: calc(var(--h) * 600 / 580);
+  height: var(--h);
+  pointer-events: none;          /* le vide autour de la main laisse cliquer la salle */
   animation: tc-monte .25s ease-out;
 }
 .telecommande[hidden] { display: none; }
-@keyframes tc-monte { from { transform: translate(-50%, 60%); } }
-.telecommande button { font: bold 14px Arial, sans-serif; cursor: pointer; }
-.tc-choisir {
-  width: 118px;
-  height: 118px;
-  border-radius: 50%;
-  border: 0;
-  color: #fff;
-  letter-spacing: 1px;
-  background: radial-gradient(circle at 40% 35%, #e8503a, #a51d12 70%);
-  box-shadow: inset 0 -5px 8px rgba(0,0,0,.45), 0 4px 0 #3a0a06;
-  text-shadow: 1px 1px 0 #000;
-}
-.tc-choisir:active { transform: translateY(3px); box-shadow: inset 0 -3px 6px rgba(0,0,0,.45), 0 1px 0 #3a0a06; }
-.tc-fleches { display: flex; gap: 26px; }
-.tc-fleche {
-  width: 54px;
-  height: 38px;
-  border: 0;
-  border-radius: 10px;
-  color: #ddd;
-  background: linear-gradient(#777, #4a4a4a);
-  box-shadow: inset 0 -3px 4px rgba(0,0,0,.4), 0 3px 0 #111;
-}
-.tc-fleche:active { transform: translateY(2px); box-shadow: 0 1px 0 #111; }
-.tc-ranger {
+@keyframes tc-monte { from { transform: translateY(60%); } }
+.tc-image {
   position: absolute;
-  top: 10px;
-  right: 14px;
-  width: 26px;
-  height: 26px;
-  border: 0;
-  border-radius: 50%;
-  color: #bbb;
-  background: #111;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  -webkit-user-drag: none;
+  user-select: none;
 }
+/* pour qu'on voie que c'est cliquable : la touche survolée s'allume (une lueur posée dessus,
+   penchée comme les touches), son étiquette au-dessus, et le ▼ qui clignote sur OK tant
+   qu'on n'a appuyé sur rien (sa demande : la lueur par touche, pas sur toute l'image) */
+.tc-zone::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 4px;
+  background: rgba(255, 238, 190, .45);
+  box-shadow: 0 0 10px 3px rgba(255, 230, 160, .65);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity .15s;
+  pointer-events: none;
+}
+.tc-zone:hover::before, .tc-zone:focus-visible::before { opacity: 1; }
+.tc-zone .etiquette { font-size: 13px; }
+.tc-zone:hover .etiquette, .tc-zone:focus-visible .etiquette { opacity: 1; }
+.tc-zone .indice { top: -24px; }
+.tc-zone:hover .indice, .telecommande.utilisee .indice { visibility: hidden; }
+.telecommande button { pointer-events: auto; cursor: pointer; }
+/* les touches : zones transparentes posées sur l'image (en % de l'image 600 × 580), de la
+   taille des touches (les rangées sont serrées : plus grand, elles se chevaucheraient) */
+.tc-zone {
+  position: absolute;
+  width: 9%;
+  height: 8%;
+  transform: translate(-50%, -50%) rotate(-6deg);   /* les touches montent vers la droite */
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.tc-avant   { left: 26.7%; top: 46.2%; }   /* ◀ */
+.tc-choisir { left: 35.8%; top: 45.5%; }   /* OK */
+.tc-apres   { left: 45.3%; top: 44.1%; }   /* ▶ */
+.tc-chiffre { width: 8.5%; height: 7%; }    /* 1 à 9 : placées par musee.js (PLACE_CHIFFRES) */
 .telecommande button:focus-visible { outline: 2px dashed var(--vert); outline-offset: 3px; }
 /* lu par les lecteurs d'écran seulement (« Chaîne 2 : NIGHT FEVER ») */
 .tc-info { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

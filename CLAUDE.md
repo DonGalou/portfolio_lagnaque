@@ -2,7 +2,7 @@
 
 Ce carnet remplace l'historique des discussions précédentes. Il est volontairement court : le
 détail est dans les **skills** (`.claude/skills/`), à charger selon le sujet (liste en bas).
-État au **8 décembre 2026**.
+État au **14 décembre 2026**.
 
 ## Le projet
 
@@ -86,8 +86,9 @@ classique comme « mode classique ».
   Komet de la salle d'une œuvre. **Restent hors de Git** (trop lourds pour le dépôt public) :
   `travail/sources/Nouveau dossier/` (205 Mo, photos de la Komet), `hubert-robert-grande-galerie.jpg`
   (26 Mo). Restes d'essais à supprimer s'il veut : `travail/blender/musee-logo.blend`, `salle-hall-jaquette.blend`.
-- Branche **`essais/planche-style`**, 44 commits au-dessus de `main` (dernier `3bdc672`, 8 décembre),
-  **tout poussé sur GitHub le 8 décembre** : l'aperçu Cloudflare
+- Branche **`essais/planche-style`**, 48 commits au-dessus de `main` (dernier `cc085fd`, 10 décembre).
+  **Poussé sur GitHub jusqu'au 8 décembre** ; les commits du 10 décembre (carrousel de l'accueil,
+  télécommande du musée, main 3D du 14) **ne sont pas poussés**. L'aperçu Cloudflare
   `essais-planche-style.portfolio-lagnaque.pages.dev` (pour les testeurs) a le son, l'entrée en CD-ROM,
   la télé et la refonte du classique. `main` = site en ligne, intact (tag `site-simple`).
 - **Refonte du site classique finie le 8 décembre** (commitée et poussée ; skill `musee-site`) :
@@ -164,8 +165,17 @@ classique comme « mode classique ».
    les sons Myst sont publiés sur l'aperçu (son choix).
 8. Alléger les images (c'est lui qui réexporte) et mettre en ligne : suivre `MISE-EN-LIGNE.md`.
 
-9. ~~Refonte du site classique~~ (faite le 8 décembre). Restes : texte de présentation de l'accueil
-   (à écrire par eux), disciplines sous les cartes (« on verra plus tard »).
+9. ~~Refonte du site classique~~ (faite le 8 décembre). ~~Carrousel des derniers projets sur
+   l'accueil~~ (10 décembre, commité). Restes : texte de présentation de l'accueil (à écrire par
+   eux), disciplines sous les cartes (« on verra plus tard »). Le classique reste **sobre et sans
+   rapport avec le musée** (son choix, 10 décembre).
+10. ~~Musée, salle d'un membre : télécommande~~ (**finie le 10 décembre, commitée le 14**) :
+   la télé Komet se zappe avec une **main 3D qui tient une télécommande façon Magnavox en ronce
+   de noyer** (vue subjective, 4 images fixes du pouce), **toujours à l'écran** dans la salle d'un membre (pas de bouton ni de croix, en bas à droite devant le mur, 14 décembre). **14 décembre** : tramage abandonné (jurait avec les photos détourées) ; lumière chaude de la salle (`telecommande_lumiere.py`, rendue) et aspect **vidéo FMV** dans After Effects (flou, Lumetri, bavure, S_JpegDamage ; export `travail/after effects/main 2/main 4_*`). `telecommande_peau.py` écrit, pas encore utilisé. Branchée
+   dans `musee.js` (`appuyer()`). Scripts `outils/blender/telecommande_main/_en_main/_prise.py`,
+   fichier `travail/blender/télécommande-main.blend`. Détails : skill `musee-blender`.
+   Reste éventuel : la photo détourée de la télé (PNG 2880 × 1080, skill `musee-site`).
+   À supprimer s'il veut : anciens essais `telecommande_ajuster_main.py`, `telecommande_pouce.py`.
 
 Questions ouvertes : esthétique de la fenêtre du pupitre, tri « Sélection », texte de présentation
 (skill `musee-site`).

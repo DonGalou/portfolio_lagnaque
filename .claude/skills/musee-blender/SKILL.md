@@ -245,6 +245,64 @@ convertir en maillage). Pas de Python installé sur la machine en dehors de Blen
   transformation de la Grande Galerie* (8472 px) et *Vue de la Grande Galerie du Louvre en ruine*,
   Panini, Zoffany. MobyGames bloque le navigateur (anti-robot) : passer par Wikipédia / Commons.
 
+## Télécommande tenue en main (finie le 10 décembre, commitée le 14)
+
+But : remplacer la télécommande CSS provisoire de la salle d'un membre par une image en vue
+subjective (main qui tient la télécommande et appuie), style tramé / pixelisé comme sa référence
+(image de jeu teintée bleu-vert). 4 images : 1 pouce en l'air, 2 sur OK, 3 sur ◀, 4 sur ▶.
+**Rendus faits le 10 décembre** (`rendus/telecommande/main-0001..0004.png`). **Tramage dans After
+Effects** (sa préférence, AE 2026 en français) : séquence PNG + Mosaïque 480 × 270 (« Couleur
+centrale ») + Couleur Lumetri (tons foncés vers cyan, main chaude) ; au-dessus un solide gris 808080
+avec Damier largeur 4, calque en Incrustation ~15-25 %, case T ; tout en haut un calque d'effets
+Postérisation 7. *S_JPEGDamage* (Sapphire) : refusé le 10 décembre, puis **permis « si besoin »** le 14 (piste FMV : compression Cinepak légère). **14 décembre, traitement « FMV » à la place du tramage** : Flou gaussien 1,5 + Lumetri (contraste -15, tons clairs -10, noirs +12, saturation 85) + copie en mode Couleur avec Flou directionnel 90° / 4 (case T) + calque d'effets avec S_JpegDamage ; S_BlurChroma essayé : **il préfère S_JpegDamage**. Export : séquence PNG RVB + Alpha
+(il a exporté dans `travail/after effects/main-/main-_00000..3.png`). **Branché sur le site le
+10 décembre** : recadrées en 600 × 580 (x 1080-1680, y 500-1080 du rendu) →
+`images/musee/telecommande/main-1..4.png` ; zones des touches d'après les « Cible » projetées
+(Cible Gauche 1242,762 · Choisir 1298,755 · Droite 1355,748 dans le 1920 × 1080). Code : `musee.css`
+« la télécommande », `appuyer()` dans `musee.js` (`APPUI_MS = 500`).
+**Images fixes, pas d'images intermédiaires** (son choix, 10 décembre) : la lenteur du geste se
+règle sur le site (chaque pose tenue ~½ s avant de revenir à l'image 1), façon FMV.
+Choix faits : **tout en 3D** (il a refusé la photo de sa main et la génération d'image) ;
+télécommande **façon Magnavox Star System, ronce de noyer** (validée « c bien »).
+Fichier : `travail/blender/télécommande-main.blend` (accent dans le nom). Scripts, dans l'ordre :
+1. `telecommande_main.py` (fichier neuf) : la télécommande (Empty « Télécommande », 6,2 × 15 ×
+   2,6 cm, flancs chromés, pente chromée en bas `BISEAU`, KOMET / COSMOS dorés, touche OK
+   rouge `COULEUR_CHOISIR`, sphères « Cible Choisir/Gauche/Droite »), caméra « Yeux », lueur
+   bleu-vert + contre-jour, Cycles 1920 × 1080 transparent, sortie `rendus/telecommande/main-####`.
+   **Le relancer efface et recrée tout** (puis relancer les deux suivants).
+2. `telecommande_en_main.py` : humain **MPFB** (extension gratuite, squelette « Default »,
+   `Human.rig` / `Human`), caméra aux yeux, télécommande placée (`PRISE`), IK du bras vers
+   l'Empty « Main (orientation) », IK du pouce vers « Pouce » (animé 4 images), masque « Seulement
+   le bras », peau simple (la peau MPFB ne s'était pas posée), supprime la lampe de 1000 W.
+   **Remet toute la pose à zéro.**
+3. `telecommande_prise.py` : la prise « comme un téléphone » (paume sous la télécommande,
+   doigts sur le flanc gauche par IK vers « Bout doigt N », pouce sur les touches). Réglages :
+   `PAUME_CENTRE`, `PAUME_VERS`, `PLIAGE_MAX` (poignet ≤ 25°, torsion corrigée par `pole_angle`),
+   `BOUTS`, `DOIGTS` (`"a_la_main"` fige les doigts pour les plier soi-même), `CADRER_LA_MAIN`,
+   `ANTI_TRAVERSEE` (petite recherche), `CONTACT` (Shrinkwrap « Outside » : il a trouvé ça
+   **pire**, laissé à False). `telecommande_ajuster_main.py` et `telecommande_pouce.py` = anciens
+   essais, remplacés par celui-ci (à supprimer).
+Ce qu'il a validé : cadrage de la télécommande (partie 1), poignet droit et paume sous la
+télécommande (« parfait »). **Pente réglée (10 décembre)** : ce n'était pas l'os du pouce mais la
+**peau entre pouce et index** (pondérée sur `finger1-2.R`) tendue à travers le coin ; fix =
+`PAUME_CENTRE` x de -0.012 à **+0.012** (le bord droit tombe dans le creux). Un pole target du
+pouce et une main reculée n'aidaient pas. Reste ~10 mm caché dans la main à l'image 3 (◀).
+Attention MPFB : `metacarpal1.R` = l'index, le pouce part du poignet (`finger1-1.R`). Mesurer
+sans le modificateur Mask (sinon les index de points ne correspondent plus aux groupes).
+**Index réglé (10 décembre)** : visé trop haut sur le flanc, il se tendait en ligne droite à
+travers le coin du bas ; fix = `BOUT_INDEX` (-0.040, -0.018). Les 3 autres : `BOUTS` (-0.040,
+0.004), choisi par lui (bouts plus lisibles ; plus bas = « trois boules »), majeur ~8 mm dedans, caché. **Reste** : puis doigts un par un, rendu des 4
+images, script Photoshop de tramage, branchement sur le site (remplacer `.telecommande` CSS).
+Méthode qui a marché : régler **partie par partie** (sa demande), et vérifier sur une copie du
+.blend dans le scratchpad avec des rendus de contrôle (vue caméra + vues de côté) et une mesure
+des points de peau dans le boîtier (BVHTree `find_nearest` + normale). Pistes non essayées pour
+la pente : `BISEAU = 0` (bout plat) ou pente en plastique noir mat.
+Pièges : Blender garde l'ancienne version d'un script ouvert (**Text > Reload / Alt + R**, sinon
+*Unlink* puis *Open*) ; il oublie Ctrl + S (vérifier l'heure du .blend avant d'analyser) ; le
+fichier neuf contient un cube (enferme la caméra) et une lampe de 1000 W (brûle tout) ; le chrome
+reflète la main (ressemble à une traversée) ; mains BlendKit payantes, scan Sketchfab non
+téléchargeable (version riggée payante sur Fab, doigts peu pliables).
+
 ## Images (repères, détails dans `GUIDE.md` section 2)
 
 Rendus de salle : PNG (transparence), alléger en 256 couleurs (*Image > Mode > Couleurs indexées*).

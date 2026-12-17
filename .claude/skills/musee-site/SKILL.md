@@ -162,6 +162,19 @@ description: Code et données du site La Gnaque — musée en point and click (m
 - Texte de présentation de l'accueil : **écrit par eux**, on ne propose que la forme.
 - **Tout est fait** (8 décembre, commité et poussé) : page d'essai → choix → application →
   pied de page → page projet. Restes possibles : disciplines sous les cartes, texte de présentation.
+- **Carrousel « Derniers projets » (10 décembre, commité `05db153`)**, d'après son croquis :
+  sur l'accueil, entre les cartes et le texte de présentation (`section.derniers`, script en bas
+  de `index.html`, styles après `.intro` dans `style.css`). Un projet à la fois : image 16/9 à
+  gauche, titre Cormorant, « disciplines, année » en gris, description. Flèches ◀ ▶, points,
+  glisser du doigt (téléphone : pas de flèches), défilement auto `DUREE_DIAPO = 6000`
+  (remis à zéro au clic, pause au survol / focus clavier, éteint si moins d'animations),
+  `NB_DERNIERS = 6` triés par `dateTri`/`date`. Lien vers la page projet côté **premier membre
+  de l'équipe**. Survol = noir et blanc assombri comme les vignettes. Remarque faite : 4 des 6
+  sont des *CARNA* (pistes : moins de projets, ou un par série) ; pas tranché.
+- **Essais refusés le 10 décembre** (ne pas reproposer) : cartel de musée sous les vignettes ;
+  pistes liées au musée (livret de CD-ROM, catalogue d'expo, kitsch 90s) : il veut le classique
+  **sans rapport avec le musée** et **sobre** ; titres toujours visibles sous les vignettes des
+  pages membres (essayé puis retiré : **il préfère le titre au survol**).
 
 ## Voir le site
 

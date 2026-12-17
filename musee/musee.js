@@ -36,10 +36,6 @@ const MODELE_MEMBRE = {
   calques: [{ fichier: "../images/musee/hall/salle-modele-tele.png", zone: "Tele" }],
   zones: "salle-modele-tele"
 };
-// En attendant la photo de la télécommande : une provisoire dessinée en CSS (musee.css,
-// .tc-provisoire). Quand ta photo détourée existe (PNG 2880 × 1080, comme la télé), on
-// l'ajoute aux calques ci-dessus avec zone: "Telecommande" et on passe ceci à false.
-const TELECOMMANDE_PROVISOIRE = true;
 const TITRE_OEUVRE_ACCUEIL = "LA GNAQUE";      // l'image sur l'écran de l'accueil, s'il y en a un
 const TEXTE_PRESENTATION = `
   <p>Créé en 2025 à Toulouse, La Gnaque est un collectif de créatifs ouvert
@@ -282,10 +278,6 @@ function construireZones(zones, actions, principale) {
         <div class="ecran-lignes"></div><span class="tele-osd" aria-hidden="true"></span>`;
       conteneur.append(div);
       return;
-    }
-    // la télécommande : tant que tu n'as pas fait sa photo, une provisoire dessinée en CSS
-    if (type === "Telecommande" && a.provisoire) {
-      div.insertAdjacentHTML("beforeend", `<span class="tc-provisoire" aria-hidden="true"></span>`);
     }
     if (type === "Ecran") {
       div.classList.add("ecran");
@@ -829,18 +821,18 @@ function lieuMembre(m, depart) {
     retour: "#",
     classique: `../membre.html?id=${encodeURIComponent(m.id)}`,
     plaque: plaqueMembre(m),
-    principale: ["Telecommande"],
+    principale: [],   // pas de ▼ : la main qui tient la télécommande suffit
     modele: MODELE_MEMBRE,
     cadrage: 56,      // au téléphone : la vue s'ouvre entre la télé et la télécommande
     // une salle sans projet : la télé reste éteinte, rien à cliquer
+    // (la télécommande posée dans la salle n'est plus cliquable : on l'a déjà en main)
     actions: chaines.length ? {
-      Tele: { etiquette: "Allumer",
-              faire: () => tele.n < 0 ? (zapper(1), montrerTelecommande()) : choisir() },
-      Ecran: { tele: true },
-      Telecommande: { etiquette: "La télécommande", provisoire: TELECOMMANDE_PROVISOIRE,
-                      faire: montrerTelecommande }
+      // la télé est déjà allumée en entrant (sa demande, 14 déc.) : un clic dessus lit le projet
+      Tele: { etiquette: "Regarder", faire: choisir },
+      Ecran: { tele: true }
     } : {},
-    apres: () => brancherTele(m, chaines, depart)
+    // la main qui tient la télécommande est là dès l'entrée, tout le temps (sa demande, 14 déc.)
+    apres: () => { brancherTele(m, chaines, depart); montrerTelecommande(); }
   };
 }
 
@@ -871,10 +863,10 @@ function plaqueMembre(m, o) {
 const tele = { m: null, chaines: [], n: -1 };     // n : la chaîne allumée (-1 = éteinte)
 const etiquetteDe = o => o.video ? "Regarder" : o.photos?.length ? "Voir les photos" : "Agrandir";
 
+// la télé s'allume en entrant : sur le projet de l'adresse, sinon sur la chaîne 1 (le plus récent).
 function brancherTele(m, chaines, depart) {
   Object.assign(tele, { m, chaines, n: -1 });
-  const n = chaines.indexOf(depart);
-  if (n >= 0) allumerChaine(n, "allume");
+  if (chaines.length) allumerChaine(Math.max(0, chaines.indexOf(depart)), "allume");
 }
 
 // effet : "allume" (le trait de lumière qui s'ouvre, comme un vieux tube)
@@ -918,27 +910,72 @@ function choisir() {
   ouvrirOeuvre(tele.chaines[tele.n]);
 }
 
-// la télécommande en gros plan, en bas de l'écran (la télé reste visible au-dessus)
-function montrerTelecommande() {
-  $("telecommande").hidden = false;
-  $("tc-choisir").focus({ preventScroll: true });
-}
+// la télécommande en gros plan, en bas de l'écran (la télé reste visible au-dessus) ;
+// montrée en entrant dans la salle d'un membre, rangée seulement quand on en sort
+function montrerTelecommande() { $("telecommande").hidden = false; }
 function rangerTelecommande() { $("telecommande").hidden = true; }
 
-$("tc-choisir").addEventListener("click", choisir);
-$("tc-avant").addEventListener("click", () => zapper(-1));
-$("tc-apres").addEventListener("click", () => zapper(1));
-$("tc-ranger").addEventListener("click", () => {
-  rangerTelecommande();
-  document.querySelector(".zone-telecommande .zone-bouton")?.focus({ preventScroll: true });
+// le pouce : 4 images fixes (1 en l'air, 2 sur OK, 3 sur ◀, 4 sur ▶). À chaque appui, la pose
+// reste APPUI_MS millisecondes puis le pouce se relève (images fixes, façon FMV : son choix).
+// Images : rendus Blender (lumière de la salle) passés dans After Effects en « vidéo FMV »
+// (14 décembre), recadrés en 600 × 580.
+const imagePouce = n => `../images/musee/telecommande/main-${n}.png`;
+const APPUI_MS = 500;
+const POSES = { choisir: 2, avant: 3, apres: 4 };
+let minuteurPouce = 0;
+for (const n of [1, 2, 3, 4]) new Image().src = imagePouce(n);   // préchargées
+// (« utilisee » éteint le ▼ de OK après le premier appui)
+function poserPouce(n) { $("tc-image").src = imagePouce(n); }
+function appuyer(touche) {
+  clearTimeout(minuteurPouce);
+  $("telecommande").classList.add("utilisee");
+  poserPouce(POSES[touche]);
+  minuteurPouce = setTimeout(() => poserPouce(1), APPUI_MS);
+}
+
+$("tc-choisir").addEventListener("click", () => { appuyer("choisir"); choisir(); });
+$("tc-avant").addEventListener("click", () => { appuyer("avant"); zapper(-1); });
+$("tc-apres").addEventListener("click", () => { appuyer("apres"); zapper(1); });
+// les touches 1 à 9 : placées d'après les touches du modèle Blender (« Touche Chiffre N »
+// projetées dans la caméra Yeux, en % de l'image 600 × 580). Un clic sur n'importe lequel ouvre
+// la fenêtre « Les travaux de … » ; y choisir un projet le met sur la télé (sans changer de
+// salle), puis OK ou la télé le lisent (sa demande, 14 déc.). Pas d'image du pouce pour elles.
+const PLACE_CHIFFRES = [[17.9, 22.4], [26.8, 21.4], [35.5, 20.4], [20.5, 29.9], [29.5, 28.8],
+                        [38.5, 27.7], [23.2, 37.6], [32.4, 36.5], [41.5, 35.4]];
+function ouvrirTravauxTele() {
+  if (!tele.m) return;
+  $("telecommande").classList.add("utilisee");
+  ouvrirTravaux(tele.m, tele.chaines);
+  // un projet de la liste : sur la télé, au lieu d'aller à son adresse (la porte et les pas).
+  // Une série photo garde sa mosaïque (géré par ouvrirTravaux).
+  const serie = $("grille-liste").onclick;
+  $("grille-liste").onclick = e => {
+    const a = e.target.closest("a.vignette");
+    if (!a || a.dataset.serie) return serie(e);
+    const i = tele.chaines.findIndex(o => a.getAttribute("href") === `#${tele.m.slug}/${o.slug}`);
+    if (i < 0) return;
+    e.preventDefault();
+    fermer($("fenetre-liste"));
+    if (i !== tele.n) allumerChaine(i, "zappe");
+  };
+}
+PLACE_CHIFFRES.forEach(([x, y], i) => {
+  const b = document.createElement("button");
+  b.className = "tc-zone tc-chiffre";
+  b.setAttribute("aria-label", `${i + 1} : les travaux`);
+  b.style.left = x + "%";
+  b.style.top = y + "%";
+  b.innerHTML = `<span class="etiquette" aria-hidden="true">Les travaux</span>`;
+  b.addEventListener("click", ouvrirTravauxTele);
+  $("tc-info").before(b);
 });
-// au clavier : ◀ ▶ zappent, Échap repose la télécommande (pas quand une fenêtre est ouverte :
+// au clavier : ◀ ▶ zappent, 1 à 9 ouvrent les travaux (pas quand une fenêtre est ouverte :
 // « true » = on passe avant les autres raccourcis, quand la fenêtre est encore là)
 document.addEventListener("keydown", e => {
   if ($("telecommande").hidden || document.querySelector(".fenetre-fond:not([hidden])")) return;
-  if (e.key === "ArrowLeft") zapper(-1);
-  else if (e.key === "ArrowRight") zapper(1);
-  else if (e.key === "Escape") rangerTelecommande();
+  if (e.key === "ArrowLeft") { appuyer("avant"); zapper(-1); }
+  else if (e.key === "ArrowRight") { appuyer("apres"); zapper(1); }
+  else if (/^[1-9]$/.test(e.key)) ouvrirTravauxTele();
 }, true);
 
 // ============================================================

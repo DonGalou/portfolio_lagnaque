@@ -59,15 +59,18 @@
     <a href="#" class="barre-lien" id="retour" hidden>◀ Retour</a>
   </nav>
 
-  <!-- la télécommande en gros plan (salle d'un membre) : CHOISIR, et ◀ ▶ pour zapper.
-       Provisoire en CSS, en attendant ton image (musee.css, « La télécommande ») -->
+  <!-- la télécommande en gros plan (salle d'un membre) : la main tient la télécommande
+       (images/musee/telecommande/main-1..4.png, aspect vidéo FMV fait dans After Effects) ; les boutons sont
+       des zones transparentes posées sur les touches OK, ◀ et ▶ (musee.css, « La télécommande ») -->
   <div class="telecommande" id="telecommande" role="group" aria-label="Télécommande" hidden>
-    <button class="tc-ranger" id="tc-ranger" aria-label="Reposer la télécommande">×</button>
-    <button class="tc-choisir" id="tc-choisir">CHOISIR</button>
-    <div class="tc-fleches">
-      <button class="tc-fleche" id="tc-avant" aria-label="Chaîne précédente">◀</button>
-      <button class="tc-fleche" id="tc-apres" aria-label="Chaîne suivante">▶</button>
-    </div>
+    <img class="tc-image" id="tc-image" src="../images/musee/telecommande/main-1.png" alt="">
+    <button class="tc-zone tc-choisir" id="tc-choisir" aria-label="OK : choisir">
+      <span class="etiquette" aria-hidden="true">OK</span>
+      <span class="indice" id="tc-indice" aria-hidden="true">▼</span></button>
+    <button class="tc-zone tc-avant" id="tc-avant" aria-label="Chaîne précédente">
+      <span class="etiquette" aria-hidden="true">◀ Chaîne</span></button>
+    <button class="tc-zone tc-apres" id="tc-apres" aria-label="Chaîne suivante">
+      <span class="etiquette" aria-hidden="true">Chaîne ▶</span></button>
     <p class="tc-info" id="tc-info" aria-live="polite"></p>
   </div>
 
