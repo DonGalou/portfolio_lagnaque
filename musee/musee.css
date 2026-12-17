@@ -176,6 +176,67 @@ body {
 }
 .tele-image { position: absolute; inset: 0; }
 .tele-ecran.eteinte .tele-image { visibility: hidden; }
+/* l'image fondue dans le tube (18 décembre : « cheap » nette et plate) : un peu floue, délavée,
+   trop contrastée, comme une vieille télé ; agrandie un peu pour que le flou ne voie pas les bords.
+   Réglages : les variables ci-dessous. */
+.tele-ecran {
+  --tele-flou: .7px;
+  --tele-couleurs: .7;        /* saturation (1 = intacte) */
+  --tele-contraste: 1.2;
+  --tele-bords: .85;          /* noirceur de l'ombre du cadre sur le verre (0 = aucune) */
+  --tele-reflet: .16;         /* reflet du verre (0 = aucun) */
+}
+.tele-image img {
+  filter: blur(var(--tele-flou)) saturate(var(--tele-couleurs)) contrast(var(--tele-contraste));
+  transform: scale(1.04);
+}
+/* le verre bombé : un reflet en haut à gauche. Les bords qui s'assombrissent : .tele-verre,
+   l'ombre du cadre dessinée par musee.js à la forme exacte du tube (pas de coins arrondis en
+   CSS : le trou du PNG de la Komet donne déjà la forme) */
+.tele-verre {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: var(--tele-bords);
+}
+.tele-ecran::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 45% 35% at 28% 20%, rgba(255,255,255,var(--tele-reflet)), transparent);
+}
+/* des lignes plus fines et plus douces que sur l'écran du mur, et une bande claire qui descend
+   lentement, comme sur un tube mal réglé */
+.tele-ecran .ecran-lignes {
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,.2) 0 1px, transparent 1px 2px);
+}
+.tele-ecran .ecran-lignes::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 25%;
+  background: linear-gradient(transparent, rgba(255,255,255,.06), transparent);
+  animation: tele-roule 7s linear infinite;
+}
+.tele-ecran.eteinte .ecran-lignes::after { animation: none; display: none; }
+@keyframes tele-roule { from { top: -25%; } to { top: 100%; } }
+/* la neige du zapping (dessinée par musee.js) */
+.tele-neige {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: blur(.4px) contrast(1.3);
+  visibility: hidden;
+}
+.tele-ecran.neige .tele-neige { visibility: visible; }
 /* l'allumage : un trait de lumière qui s'ouvre en hauteur, comme un vieux tube */
 .tele-ecran.allume .tele-image { animation: tele-allume .45s ease-out; }
 @keyframes tele-allume {
@@ -183,12 +244,11 @@ body {
   45%  { transform: scale(1, 1);   filter: brightness(2); }
   100% { transform: none;          filter: none; }
 }
-/* le zapping : un noir très bref */
-.tele-ecran.zappe .tele-image { animation: tele-zappe .3s steps(1); }
-@keyframes tele-zappe { 0% { opacity: 0; } 50% { opacity: 1; } }
+/* le zapping : de la neige (voir .tele-neige), qui remplace le noir bref d'avant */
 /* « CH 01 » en vert dans le coin, qui s'efface au bout de 2 s */
 .tele-osd {
   position: absolute;
+  z-index: 3;
   top: 8%;
   right: 9%;
   color: #4f4;

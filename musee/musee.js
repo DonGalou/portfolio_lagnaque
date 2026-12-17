@@ -275,8 +275,11 @@ function construireZones(zones, actions, principale) {
       div.classList.add("ecran", "tele-ecran", "eteinte");
       div.id = "tele-ecran";
       div.innerHTML = `<div class="tele-image"><img alt=""></div>
-        <div class="ecran-lignes"></div><span class="tele-osd" aria-hidden="true"></span>`;
+        <canvas class="tele-neige" width="160" height="120"></canvas>
+        <div class="ecran-lignes"></div><canvas class="tele-verre"></canvas>
+        <span class="tele-osd" aria-hidden="true"></span>`;
       conteneur.append(div);
+      ombreDuCadre(div.querySelector(".tele-verre"), z, MODELE_MEMBRE.calques[0].fichier);
       return;
     }
     if (type === "Ecran") {
@@ -883,6 +886,7 @@ function allumerChaine(n, effet) {
   ecran.classList.remove("eteinte", "allume", "zappe");
   void ecran.offsetWidth;                          // pour rejouer l'animation
   ecran.classList.add(effet);
+  if (effet === "zappe") neige(ecran);
   ecran.querySelector(".tele-osd").textContent = "CH " + nn(n + 1);
   // le cartel, l'étiquette de la télé, ce que lit un lecteur d'écran
   afficherPlaque(plaqueMembre(tele.m, o));
@@ -895,6 +899,87 @@ function allumerChaine(n, effet) {
   // l'adresse suit la chaîne (sans ajouter de page à l'historique : Retour = le hall)
   history.replaceState(null, "", `#${tele.m.slug}/${o.slug}`);
   lienClassique = `../projet.html?membre=${encodeURIComponent(tele.m.id)}&projet=${encodeURIComponent(o.slug)}`;
+}
+
+// l'écran à la forme du tube : la zone Ecran couvre tout le cadre de la Komet, mais l'image ne
+// doit se voir que dans le trou du tube (bombé, aux coins ronds) laissé vide dans le PNG.
+// On lit ce trou dans le PNG (les pixels transparents reliés au centre de l'écran) et :
+//  - il devient le masque de l'écran (l'image ne déborde plus sur le cadre) ;
+//  - le reste, en noir et flouté, fait l'ombre du cadre sur le verre (bords sombres du tube).
+// (Navigateur sans « filter » sur les canvas, Safari ancien : pas d'ombre, rien de cassé.)
+const OMBRE_CADRE = .035;     // largeur du flou, en part de la largeur de l'écran
+function ombreDuCadre(toile, z, fichier) {
+  const ecran = toile.parentNode;
+  const photo = new Image();
+  photo.onload = () => {
+    const sx = z.gauche / 100 * photo.width, sy = z.haut / 100 * photo.height;
+    const sw = z.largeur / 100 * photo.width, sh = z.hauteur / 100 * photo.height;
+    const k = 2;                                    // un peu plus fin que la photo
+    const L = Math.round(sw * k), H = Math.round(sh * k);
+    const lire = document.createElement("canvas");
+    lire.width = L;
+    lire.height = H;
+    const l = lire.getContext("2d", { willReadFrequently: true });
+    l.drawImage(photo, sx, sy, sw, sh, 0, 0, L, H);
+    const px = l.getImageData(0, 0, L, H);
+    // le trou : remplissage depuis le centre, tant que le PNG est transparent
+    const trou = new Uint8Array(L * H);
+    const pile = [(H >> 1) * L + (L >> 1)];
+    while (pile.length) {
+      const i = pile.pop();
+      if (trou[i] || px.data[i * 4 + 3] > 128) continue;
+      trou[i] = 1;
+      const x = i % L;
+      if (x > 0) pile.push(i - 1);
+      if (x < L - 1) pile.push(i + 1);
+      if (i >= L) pile.push(i - L);
+      if (i < L * (H - 1)) pile.push(i + L);
+    }
+    // le masque : blanc dans le trou ; l'ombre : noir partout ailleurs
+    const masque = l.createImageData(L, H), ombre = l.createImageData(L, H);
+    for (let i = 0; i < trou.length; i++) {
+      masque.data[i * 4 + 3] = trou[i] ? 255 : 0;
+      ombre.data[i * 4 + 3] = trou[i] ? 0 : 255;
+    }
+    l.putImageData(masque, 0, 0);
+    const url = `url(${lire.toDataURL()})`;
+    ecran.style.webkitMaskImage = ecran.style.maskImage = url;
+    ecran.style.webkitMaskSize = ecran.style.maskSize = "100% 100%";
+    l.putImageData(ombre, 0, 0);
+    toile.width = L;
+    toile.height = H;
+    const ctx = toile.getContext("2d");
+    ctx.filter = `blur(${L * OMBRE_CADRE}px)`;   // une ombre large et douce,
+    ctx.drawImage(lire, 0, 0);
+    ctx.filter = `blur(${L * OMBRE_CADRE / 3}px)`; // puis une plus serrée au ras du cadre
+    ctx.drawImage(lire, 0, 0);
+  };
+  photo.src = fichier;
+}
+
+// la neige entre deux chaînes : du bruit gris redessiné à chaque image pendant NEIGE_MS
+// (un petit canvas de 160 × 120, étiré sur l'écran). Zapper pendant la neige la prolonge.
+const NEIGE_MS = 350;
+let neigeFin = 0;
+function neige(ecran) {
+  const enCours = performance.now() < neigeFin;
+  neigeFin = performance.now() + NEIGE_MS;
+  if (enCours) return;
+  const toile = ecran.querySelector(".tele-neige");
+  const ctx = toile.getContext("2d");
+  const bruit = ctx.createImageData(toile.width, toile.height);
+  const d = bruit.data;
+  ecran.classList.add("neige");
+  const dessiner = t => {
+    if (t >= neigeFin || !ecran.isConnected) return ecran.classList.remove("neige");
+    for (let i = 0; i < d.length; i += 4) {
+      d[i] = d[i + 1] = d[i + 2] = Math.random() * 255;
+      d[i + 3] = 255;
+    }
+    ctx.putImageData(bruit, 0, 0);
+    requestAnimationFrame(dessiner);
+  };
+  requestAnimationFrame(dessiner);
 }
 
 function zapper(pas) {
