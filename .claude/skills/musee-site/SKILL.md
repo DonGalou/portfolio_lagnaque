@@ -58,8 +58,8 @@ description: Code et données du site La Gnaque — musée en point and click (m
   validé (« c parfait »). Les calques ne s'affichent que sur le rendu propre du lieu.
 - **Zones du hall écrites à la main** (`data/musee/zones-salle-hall.json`, d'après les contours
   opaques des PNG) : `mesurer_zones.py` dans Blender les **écraserait** (et la salle Blender est
-  en 2880 de large) ; recalculer d'après les PNG si un calque change. `Boutique` ouvre pour
-  l'instant `TEXTE_BOUTIQUE` (« Bientôt »), `Accueil` (la cabine) ouvre « Qui sommes-nous ? », `Plan` ouvre le plan.
+  en 2880 de large) ; recalculer d'après les PNG si un calque change. `Boutique` ouvre la
+  boutique (`ouvrirBoutique`, voir plus bas), `Accueil` (la cabine) ouvre « Qui sommes-nous ? », `Plan` ouvre le plan.
 - **Tableaux du hall** (23 novembre) : vrais cadres photo (Rijksmuseum CC0 + Empty-frame) et
   peintures du domaine public (Goya : *El aquelarre*, *La lampe du diable* ; Böcklin : *L'Île des
   morts*), crédits dans `travail/sources/tableaux/credits.txt`. Montage
@@ -119,7 +119,36 @@ description: Code et données du site La Gnaque — musée en point and click (m
   de l'écran + une **ombre du cadre** floutée (canvas `.tele-verre`). Ne pas remettre de
   `border-radius` (forme bombée fausse : son reproche). Réglages : variables `--tele-*` de
   `musee.css` (flou, couleurs, contraste, bords, reflet) ; neige au zapping = canvas
-  `.tele-neige`, `NEIGE_MS = 350`. La télé montre encore l'**image fixe** de l'œuvre.
+  `.tele-neige`, `NEIGE_MS = 350`. La télé montre l'**image fixe** de l'œuvre : **c'est voulu** (18 décembre, pas d'extraits vidéo) ;
+  la fenêtre YouTube en grand reste aussi telle quelle (« c bien finalement »).
+
+- **Boutique du portant** (18 décembre, commit `24bb34b`). Parcours de décision : fenêtre catalogue
+  du pupitre d'abord, puis **son choix** : « un site » d'après **vizn.design/patterns** (capture
+  mentale : fond à motif, colonne blanche centrée, logo, barre de liens bleu clair `#dbe8fb`, titres
+  Georgia vert foncé `#1d5c3f`, liens bleus soulignés, bandeaux et bouton jaunes `#fff36b`).
+  - **Où** : `#boutique` dans `index.html` (classe `fenetre-fond boutique-fond`, donc Échap, focus,
+    inert et sons comme les autres fenêtres), **plein écran** dans une fenêtre d'ordi Windows 98
+    (`.ordi`, barre bleue dégradée). Pas de « Retour au musée » : **_** réduit (bouton
+    `#boutique-tache` en bas au milieu, qui rouvre la page telle quelle), **×** ferme (son choix).
+  - **Données en dur** (pas dans `/admin`, son choix) en haut de `musee.js` : `BOUTIQUE` (nom,
+    `photos` ou `couleurs: [{ nom, fond, encre, photos }]`, prix vide = « Prix sur demande »,
+    tailles, texte, `nouveau`), dossier `images/musee/boutique/`. **`BOUTIQUE_OUVERTE = false`** =
+    page « BIENTÔT ! » (`BOUTIQUE_VIDE` dessous) ; les t-shirts restent prêts, cachés.
+  - **Un seul t-shirt** = on arrive droit sur sa fiche, sans liens vers le catalogue ; dès 2, grille
+    de 4 par rangée (encadré crème du titre **retiré** : « sert à rien »).
+  - **Fiche** : grande photo + miniatures, pastilles de couleur coupées en biais (fond / encre),
+    taille, « Combien ? », gros bouton jaune « Commander par mail » = `mailto:` vers `CONTACT_MAIL`
+    avec objet et corps (t-shirt, couleur, taille, nombre, « Mon nom / Mon adresse »). **Pas de
+    paiement en ligne** (son choix). « Noir et blanc » = t-shirt noir impression blanche (supposé).
+  - **« NOUVEAU ! »** rouge et jaune, penché, clignote (`steps(1)`) sur la vignette, **fixe sur la
+    fiche** (sa demande). Photo manquante = case « Photo à venir » (`photosAVenir`).
+  - **En-tête** : « Musée La Gnaque » / « Boutique du musée » (pas « www.lagnaque.fr »), logo **noir
+    plein sans contour** = `images/musee/boutique/logo-noir.png` (logo.png recadré et noirci par
+    ffmpeg, 215 × 140 ; le logo d'origine est blanc cerclé de noir, les lettres « LA GNAQUE » y sont
+    en blanc).
+  - **Motif** Sol Invictus de vizn.design (« Free to download and use »), original 2048 px dans
+    `travail/sources/boutique/` (**hors de Git**, 4,5 Mo) + `credits.txt` ; copie `motif.jpg`
+    512 px affichée en 256 px. **À citer dans les mentions** quand la boutique ouvrira.
 
 - **Entrée du musée = boîtier de CD-ROM** (7 décembre, sur l'accueil du **site classique** :
   `intro.js` à la racine, réglages `INTRO`, style dans `style.css` sous `.bouton-musee`). Le

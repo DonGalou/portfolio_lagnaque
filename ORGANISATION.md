@@ -21,6 +21,7 @@
 | `images/musee/salles/` | les rendus Blender des salles (`salle-modele.png`, `salle-hall.png`…) |
 | `images/musee/ciel/` | les calques du ciel (`ciel-fond.png`, `ciel-etoiles.png`…) |
 | `images/musee/interface/` | les visuels de la fenêtre du pupitre (titres, tuile, icônes) |
+| `images/musee/boutique/` | la boutique du portant : motif du fond (`motif.jpg`), logo noir, photos des t-shirts |
 | `images/musee/hall/` | les calques posés sur les salles : cabine, portant, tableaux du hall, borne de la salle modèle |
 | `images/musee/tableaux/` | les tableaux du hall en grand (pour le jour où ils seront cliquables) |
 | `images/musee/plan/` | le plan du musée affiché par le site (`plan.png`, export de `travail/photoshop/plan.psd`) |
@@ -37,6 +38,7 @@
 | `travail/blender/textures/` | les textures des salles (`.png`), **toujours à côté des `.blend`** (sinon Blender ne les trouve plus) |
 | `travail/blender/textures/sources/` | les images d'origine (ambientCG) ; `telechargements/` = archives complètes, hors Git |
 | `travail/photoshop/` | tous les fichiers Photoshop (`.psd`) : ciel, hall, cabine, plan, fermer, petite case, bois, murs ; et `puce-grande.png` (grande étoile avant réduction) |
+| `travail/sources/boutique/` | tuile d'origine du motif Sol Invictus (vizn.design, hors de Git) et ses crédits |
 | `travail/sources/hall/` | photos d'origine du hall (cabine, portant, hall vide) et leurs crédits (`credits.txt`) |
 | `travail/sources/tableaux/` | les peintures et les cadres d'origine des tableaux du hall, et leurs crédits (`credits.txt`) |
 | `travail/sources/plan/pictos/` | les pictos ISO 7010 du plan et leurs crédits |

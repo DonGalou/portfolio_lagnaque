@@ -86,10 +86,19 @@ classique comme « mode classique ».
   Komet de la salle d'une œuvre. **Restent hors de Git** (trop lourds pour le dépôt public) :
   `travail/sources/Nouveau dossier/` (205 Mo, photos de la Komet), `hubert-robert-grande-galerie.jpg`
   (26 Mo). Restes d'essais à supprimer s'il veut : `travail/blender/musee-logo.blend`, `salle-hall-jaquette.blend`.
-- Branche **`essais/planche-style`**, 50 commits au-dessus de `main` (dernier `463709a`, 18 décembre),
+- Branche **`essais/planche-style`**, 51 commits au-dessus de `main` (dernier `24bb34b`, 18 décembre),
   **tout est poussé sur GitHub** (18 décembre). L'aperçu Cloudflare
   `essais-planche-style.portfolio-lagnaque.pages.dev` (pour les testeurs) a le son, l'entrée en CD-ROM,
-  la refonte du classique, le carrousel, la télé avec la télécommande. `main` = site en ligne, intact (tag `site-simple`).
+  la refonte du classique, le carrousel, la télé avec la télécommande, la boutique (« BIENTÔT ! »). `main` = site en ligne, intact (tag `site-simple`).
+- **Boutique du portant (18 décembre, commitée `24bb34b` et poussée ; skill `musee-site`)** : clic
+  sur le portant = un « site » de merch en plein écran dans une fenêtre d'ordi Windows 98 (_ réduit
+  en bouton de barre des tâches, × ferme), d'après **vizn.design/patterns** (motif **Sol Invictus**
+  téléchargé à sa demande, colonne blanche, logo noir, « Musée La Gnaque / Boutique du musée »).
+  Un t-shirt en **deux couleurs** (noir et blanc / blanc et noir), commande **par mail**, « NOUVEAU ! »
+  qui clignote (fixe sur la fiche). **Affiche « BIENTÔT ! »** (`BOUTIQUE_OUVERTE = false`) : les
+  t-shirts ne seront peut-être pas prêts au lancement. Reste : ses photos, le vrai nom, le prix.
+- **Décidé le 18 décembre** : la Komet garde les **images fixes** (pas d'extraits vidéo) et la
+  fenêtre YouTube en grand **reste telle quelle** (« c bien finalement ») : ne pas les reproposer.
 - **Refonte du site classique finie le 8 décembre** (commitée et poussée ; skill `musee-site`) :
   titres en Cormorant Garamond italique, texte en Jost, accent beige `#C8B48A` ; noms des cartes
   de l'accueil en Jost 500 majuscules (Cormorant y était « un peu nul ») ; pied de page (mail,
@@ -153,12 +162,12 @@ classique comme « mode classique ».
    rallongé). Montage dans `travail/photoshop/salle-modele-borne.psd` : borne détourée + balance des
    couleurs + groupe « Ombre borne » (fait par script). **Posée sur le site le 22 novembre** (calque `CALQUES_MODELE`, halo, zone à la main ; skill `musee-site`). Porte gothique (après la balade photo).
 5. L'accueil : ~~hall, cabine, portant~~, ~~grain~~ (essayé, sans), ~~guichet~~ (fondu dans « Qui sommes-nous ? » le 23 novembre, fenêtre « Choisir une salle » retirée : le plan la remplace), ~~plan du
-   musée~~ (faits les 21-22 novembre). Reste : clic portant = vraie boutique t-shirts (pour
-   l'instant un texte « Bientôt »). ~~Tableaux du fond~~ (faits le 23 novembre).
-   Puis la salle d'œuvre : **habiller la fenêtre vidéo** (YouTube en grand, jugé moche ; piste :
-   un cadre de télé autour du lecteur, pour aller avec la Komet). Recommandé comme prochaine étape.
-   Piste mise de côté le 18 décembre : de **vrais extraits vidéo en boucle** dans la Komet (au lieu
-   de l'image fixe), à exporter par lui (5-10 s, muets) ; je convertis et branche.
+   musée~~ (faits les 21-22 novembre), ~~tableaux du fond~~ (23 novembre), ~~boutique du portant~~
+   (18 décembre, en « BIENTÔT ! »). Reste pour la boutique, quand les t-shirts existeront : photos
+   des deux couleurs, nom, prix, puis `BOUTIQUE_OUVERTE = true`. Pistes d'époque proposées, non
+   choisies : tampon « ÉPUISÉ », tableau des tailles, « Dernière mise à jour », boutique figée à sa
+   grande époque (compteur bloqué) comme le concept du musée.
+   ~~Fenêtre vidéo de la salle d'œuvre~~ : gardée telle quelle (18 décembre).
 6. Intro CD-ROM : ~~jaquette avant~~ (7 décembre, reste à gommer les poussières), ~~rond du CD, dos du boîtier~~,
    ~~animation, rendu et vidéos~~ (7 décembre) ; plus tard peut-être un écran de chargement entre le CD et le musée (à décider). Pistes gardées pour le dos ou le rond : galerie d'Hubert
    Robert (pleine / en ruines, domaine public), portrait façon *Xplora1* sur fond vert.

@@ -167,6 +167,20 @@ Les `.mp3` de `sons/musee/` partent en ligne avec le site ; les originaux `.wav`
 
 ---
 
+## 7 ter. La boutique (le portant de l'accueil)
+
+Tout se règle en haut de `musee/musee.js`, dans la liste `BOUTIQUE`.
+
+1. **Les photos** des t-shirts : carrées (environ 1000 × 1000), en `.jpg`, dans
+   `images/musee/boutique/`. Une série de photos par couleur (face, dos…).
+2. **Le t-shirt** : remplace « T-shirt exemple » par le vrai nom, le prix (ex. `"20 €"` ;
+   vide = « Prix sur demande »), les tailles, le texte, et pour chaque couleur les noms des photos.
+   Pour un 2e t-shirt, copie tout le bloc `{ … },` (la grille apparaît dès 2 t-shirts).
+3. **« NOUVEAU ! »** : `nouveau: true` dans le t-shirt ; efface-le pour retirer l'étiquette.
+4. **Ouvrir la boutique** : `BOUTIQUE_OUVERTE = false` → `true` (sinon elle affiche « BIENTÔT ! »).
+
+Les commandes arrivent par mail sur contact@lagnaque.fr (pas de paiement sur le site).
+
 ## 8. Quand quelque chose ne marche pas
 
 | Ce que tu vois | La cause habituelle |
