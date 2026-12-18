@@ -60,8 +60,37 @@ const PLAN_SALLES = {
   "niemar":          [1, 0],
   "vieille-branche": [2, 0]
 };
-const TEXTE_BOUTIQUE = `
-  <p>Bientôt ici : les t-shirts du collectif.</p>`;
+// La boutique (clic sur le portant de l'accueil) : les t-shirts, écrits ici à la main.
+// Photos dans images/musee/boutique/ (carrées de préférence, ~1000 × 1000, en .jpg).
+//   nom     : le nom du t-shirt
+//   photos  : une ou plusieurs photos (la première sert de vignette)
+//   couleurs: (à la place de photos) les versions du t-shirt, chacune avec ses photos :
+//             { nom, fond, encre, photos } ; fond = couleur du t-shirt, encre = celle de
+//             l'impression (pour la pastille). La première est montrée d'abord.
+//   prix    : ex. "20 €" ; laissé vide = « Prix sur demande »
+//   tailles : les tailles proposées ; [] = taille unique
+//   texte   : quelques mots (couleur, matière, impression…)
+//   nouveau : true = « NOUVEAU ! » qui clignote sur sa photo (le dernier sorti)
+// « Commander » ouvre un mail tout prêt vers CONTACT_MAIL : pas de paiement sur le site.
+// Plus aucun t-shirt dans la liste = la fenêtre affiche BOUTIQUE_VIDE.
+const DOSSIER_BOUTIQUE = "../images/musee/boutique/";
+const BOUTIQUE = [
+  { nom: "T-shirt exemple",                       // EXEMPLE, à remplacer par les vrais
+    couleurs: [
+      { nom: "Noir et blanc", fond: "#000", encre: "#fff",      // t-shirt noir, impression blanche
+        photos: ["exemple-noir-face.jpg", "exemple-noir-dos.jpg"] },
+      { nom: "Blanc et noir", fond: "#fff", encre: "#000",      // t-shirt blanc, impression noire
+        photos: ["exemple-blanc-face.jpg", "exemple-blanc-dos.jpg"] }
+    ],
+    prix: "",
+    tailles: ["S", "M", "L", "XL"],
+    texte: "Exemple à remplacer : la couleur, la matière, ce qui est imprimé devant et derrière.",
+    nouveau: true }
+];
+const BOUTIQUE_VIDE = "Bientôt ici : les t-shirts du collectif.";
+// false = la boutique affiche « BIENTÔT ! » (les t-shirts ci-dessus restent prêts, cachés) ;
+// true = elle montre les t-shirts.
+const BOUTIQUE_OUVERTE = false;
 
 // Les calques de l'accueil : des photos détourées, en 1920 × 1080 comme le rendu,
 // chacune déjà à sa place (fichiers de travail dans travail/photoshop/hall.psd et travail/sources/hall/).
@@ -772,6 +801,174 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") serieAller(1);
 });
 
+// ---------- La boutique (clic sur le portant de l'accueil) ----------
+// Un « site » en plein écran dans une fenêtre d'ordi (#boutique dans index.html),
+// inspiré de vizn.design/patterns : fond à motif, colonne blanche, grille de t-shirts.
+// _ = réduire (un bouton reste en bas de l'écran), × = fermer.
+
+// Une photo qui manque : une case « Photo à venir » à sa place.
+function photosAVenir(racine) {
+  racine.querySelectorAll("img").forEach(img => {
+    img.onerror = () => {
+      const c = document.createElement("span");
+      c.className = "photo-a-venir " + img.className;
+      c.textContent = "Photo à venir";
+      img.replaceWith(c);
+    };
+  });
+}
+
+const nouveau = `<span class="site-nouveau">NOUVEAU !</span>`;
+const prixDe = t => t.prix || "Prix sur demande";
+// les photos d'un t-shirt (de sa couleur n° c s'il en a plusieurs)
+const photosDe = (t, c = 0) => t.couleurs ? t.couleurs[c].photos : t.photos;
+// la grande photo et ses miniatures
+const photosHtml = (t, photos) => `
+  <img class="site-grande" src="${DOSSIER_BOUTIQUE + echapper(photos[0])}" alt="${echapper(t.nom)}">
+  ${photos.length > 1 ? `<div class="site-miniatures">
+    ${photos.map((p, n) => `
+      <a href="#" data-photo="${n}" aria-label="Photo ${n + 1} sur ${photos.length}"${n === 0 ? ` class="actif"` : ""}>
+        <img src="${DOSSIER_BOUTIQUE + echapper(p)}" alt="" loading="lazy" decoding="async">
+      </a>`).join("")}
+  </div>` : ""}`;
+// une vignette de la grille (catalogue, et « Les autres t-shirts » sous une fiche)
+const carteTshirt = t => `
+  <li><a href="#" data-tshirt="${BOUTIQUE.indexOf(t)}">
+    ${t.nouveau ? nouveau : ""}
+    <img src="${DOSSIER_BOUTIQUE + echapper(photosDe(t)[0])}" alt="" loading="lazy" decoding="async">
+    <span class="site-nom">${echapper(t.nom)}<b aria-hidden="true">→</b></span>
+    <small>${echapper(prixDe(t))}</small>
+  </a></li>`;
+
+function afficherBoutique(html) {
+  $("boutique-contenu").innerHTML = html;
+  photosAVenir($("boutique-contenu"));
+  $("boutique-page").scrollTop = 0;
+}
+
+// le catalogue
+function ouvrirBoutique() {
+  // pas encore ouverte : « BIENTÔT ! »
+  if (!BOUTIQUE_OUVERTE) {
+    afficherBoutique(`
+      <div class="site-bientot">
+        <p class="site-bientot-titre">BIENTÔT !</p>
+        <p>${echapper(BOUTIQUE_VIDE)}</p>
+      </div>`);
+    $("boutique-tache").hidden = true;
+    return ouvrir("boutique");
+  }
+  // un seul t-shirt : on va droit à sa fiche (pas de catalogue d'une case)
+  if (BOUTIQUE.length === 1) {
+    ouvrirTshirt(0);
+    $("boutique-tache").hidden = true;
+    return ouvrir("boutique");
+  }
+  afficherBoutique(`
+    ${BOUTIQUE.length
+      ? `<ul class="site-grille">${BOUTIQUE.map(carteTshirt).join("")}</ul>`
+      : `<p class="site-vide">${echapper(BOUTIQUE_VIDE)}</p>`}`);
+  $("boutique-tache").hidden = true;
+  ouvrir("boutique");
+}
+
+// la fiche d'un t-shirt : ses photos, son prix, la taille, et « Commander par mail »
+let tshirtOuvert = null, couleurOuverte = 0;
+function ouvrirTshirt(i) {
+  const t = BOUTIQUE[i];
+  tshirtOuvert = i;
+  couleurOuverte = 0;
+  const option = v => `<option>${echapper(v)}</option>`;
+  const autres = BOUTIQUE.filter(x => x !== t);
+  const seul = BOUTIQUE.length === 1;   // un seul t-shirt : pas de lien vers le catalogue
+  afficherBoutique(`
+    ${seul ? "" : `<p class="site-fil"><a href="#" data-retour>La boutique</a> / ${echapper(t.nom)}</p>`}
+    <div class="site-fiche">
+      <div class="site-photos">${photosHtml(t, photosDe(t))}</div>
+      <div class="site-infos">
+        ${t.nouveau ? nouveau : ""}
+        <h1>${echapper(t.nom)}</h1>
+        ${t.texte ? `<p>${echapper(t.texte)}</p>` : ""}
+        <div class="site-boite">
+          <p class="site-bandeau">Commander</p>
+          <div class="site-boite-corps">
+            <p class="site-prix">${echapper(prixDe(t))}</p>
+            <div class="site-choix">
+              ${t.couleurs ? `
+                <span>Couleur</span>
+                <div class="site-couleurs">
+                  ${t.couleurs.map((c, n) => `
+                    <button type="button" class="site-pastille" data-couleur="${n}" aria-pressed="${n === 0}"
+                            title="${echapper(c.nom)}" aria-label="${echapper(c.nom)}"
+                            style="--fond:${echapper(c.fond)}; --encre:${echapper(c.encre)}"></button>`).join("")}
+                  <span class="site-couleur-nom">${echapper(t.couleurs[0].nom)}</span>
+                </div>` : ""}
+              ${t.tailles.length ? `
+                <label for="choix-taille">Taille</label>
+                <select id="choix-taille">${t.tailles.map(option).join("")}</select>`
+                : `<span>Taille unique</span><span></span>`}
+              <label for="choix-nombre">Combien ?</label>
+              <select id="choix-nombre">${[1, 2, 3, 4, 5].map(option).join("")}</select>
+            </div>
+            <a class="site-commander" href="#">Commander par mail</a>
+            <p class="site-note">Un mail tout prêt s'ouvre : on vous répond pour le paiement et l'envoi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    ${autres.length ? `
+      <section class="site-boite">
+        <h2 class="site-bandeau">Les autres t-shirts</h2>
+        <ul class="site-grille site-boite-corps">${autres.slice(0, 4).map(carteTshirt).join("")}</ul>
+      </section>` : ""}
+    ${seul ? "" : `<p class="site-fil"><a href="#" data-retour>← Retour à tous les t-shirts</a></p>`}`);
+
+  // le mail se met à jour avec la taille et le nombre choisis
+  const commander = $("boutique-contenu").querySelector(".site-commander");
+  const majMail = () => {
+    const couleur = t.couleurs ? `, ${t.couleurs[couleurOuverte].nom.toLowerCase()}` : "";
+    const taille = $("choix-taille") ? `, taille ${$("choix-taille").value}` : "";
+    const corps = `Bonjour La Gnaque,\n\nJe voudrais commander :\n` +
+                  `- ${t.nom}${couleur}${taille}, × ${$("choix-nombre").value}\n\n` +
+                  `Mon nom :\nMon adresse :\n\nMerci !`;
+    commander.href = `mailto:${CONTACT_MAIL}?subject=${encodeURIComponent("Commande : " + t.nom)}` +
+                     `&body=${encodeURIComponent(corps)}`;
+  };
+  $("choix-taille")?.addEventListener("change", majMail);
+  $("choix-nombre").addEventListener("change", majMail);
+  majMail();
+  // changer de couleur : ses photos à la place, et le mail suit
+  $("boutique-contenu").querySelectorAll(".site-pastille").forEach(b => b.onclick = () => {
+    couleurOuverte = Number(b.dataset.couleur);
+    $("boutique-contenu").querySelectorAll(".site-pastille")
+      .forEach(x => x.setAttribute("aria-pressed", x === b));
+    $("boutique-contenu").querySelector(".site-couleur-nom").textContent = t.couleurs[couleurOuverte].nom;
+    const cadre = $("boutique-contenu").querySelector(".site-photos");
+    cadre.innerHTML = photosHtml(t, photosDe(t, couleurOuverte));
+    photosAVenir(cadre);
+    majMail();
+  });
+  $("boutique-contenu").querySelector("a[data-retour]")?.focus();
+}
+
+// les clics dans le « site » : retour au catalogue, un t-shirt, une miniature
+$("boutique").addEventListener("click", e => {
+  const a = e.target.closest("a[data-retour], a[data-tshirt], a[data-photo]");
+  if (!a) return;
+  e.preventDefault();
+  if (a.dataset.retour !== undefined) return ouvrirBoutique();
+  if (a.dataset.tshirt !== undefined) return ouvrirTshirt(Number(a.dataset.tshirt));
+  const grande = $("boutique-contenu").querySelector(".site-grande");
+  if (grande) grande.src = DOSSIER_BOUTIQUE + photosDe(BOUTIQUE[tshirtOuvert], couleurOuverte)[a.dataset.photo];
+  $("boutique-contenu").querySelectorAll("a[data-photo]").forEach(x => x.classList.toggle("actif", x === a));
+});
+// la barre de liens : Instagram et le mail du collectif
+$("site-insta").href = CONTACT_INSTAGRAM;
+$("site-mail").href = "mailto:" + CONTACT_MAIL;
+// réduire : la fenêtre disparaît, un bouton reste en bas ; le recliquer la rouvre telle quelle
+$("boutique-reduire").onclick = () => { fermer($("boutique")); $("boutique-tache").hidden = false; };
+$("boutique-tache").onclick = () => { $("boutique-tache").hidden = true; ouvrir("boutique"); };
+
 // un tableau du hall en grand, avec son cartel
 function ouvrirTableau(t) {
   ouvrirTexte(t.titre, `
@@ -798,8 +995,7 @@ function lieuAccueil() {
     cadrage: CADRAGE_HALL,
     actions: {
       Accueil: { etiquette: "Qui sommes-nous ?", faire: ouvrirPresentation },
-      Boutique: { etiquette: "La boutique",
-                  faire: () => ouvrirTexte("La boutique", TEXTE_BOUTIQUE, null) },
+      Boutique: { etiquette: "La boutique", faire: ouvrirBoutique },
       // (l'ancienne fenêtre « Choisir une salle » est retirée le 23 novembre : le plan la remplace)
       Pupitre: { etiquette: "Plan du musée", faire: ouvrirPlan },
       Plan:    { etiquette: "Plan du musée", faire: ouvrirPlan },

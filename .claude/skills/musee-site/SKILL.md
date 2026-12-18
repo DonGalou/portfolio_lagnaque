@@ -113,6 +113,13 @@ description: Code et données du site La Gnaque — musée en point and click (m
   Sveltia : il faut un accès au `/admin` en ligne ; le tester à la mise en ligne).
 - `/admin` : Sveltia CMS chargé depuis unpkg, backend GitHub sur `main` ; il écrit directement
   sur GitHub. Voir le skill `mise-en-ligne` avant d'y toucher.
+- **Écran de la Komet** (18 décembre, commité `463709a`) : la zone `Ecran` couvre **tout le cadre**
+  et passe **au-dessus** du calque de la télé ; `ombreDuCadre()` (`musee.js`) lit le trou du tube
+  dans `salle-modele-tele.png` (pixels transparents reliés au centre) et en fait le **masque CSS**
+  de l'écran + une **ombre du cadre** floutée (canvas `.tele-verre`). Ne pas remettre de
+  `border-radius` (forme bombée fausse : son reproche). Réglages : variables `--tele-*` de
+  `musee.css` (flou, couleurs, contraste, bords, reflet) ; neige au zapping = canvas
+  `.tele-neige`, `NEIGE_MS = 350`. La télé montre encore l'**image fixe** de l'œuvre.
 
 - **Entrée du musée = boîtier de CD-ROM** (7 décembre, sur l'accueil du **site classique** :
   `intro.js` à la racine, réglages `INTRO`, style dans `style.css` sous `.bouton-musee`). Le

@@ -2,7 +2,7 @@
 
 Ce carnet remplace l'historique des discussions précédentes. Il est volontairement court : le
 détail est dans les **skills** (`.claude/skills/`), à charger selon le sujet (liste en bas).
-État au **14 décembre 2026**.
+État au **18 décembre 2026**.
 
 ## Le projet
 
@@ -86,11 +86,10 @@ classique comme « mode classique ».
   Komet de la salle d'une œuvre. **Restent hors de Git** (trop lourds pour le dépôt public) :
   `travail/sources/Nouveau dossier/` (205 Mo, photos de la Komet), `hubert-robert-grande-galerie.jpg`
   (26 Mo). Restes d'essais à supprimer s'il veut : `travail/blender/musee-logo.blend`, `salle-hall-jaquette.blend`.
-- Branche **`essais/planche-style`**, 48 commits au-dessus de `main` (dernier `cc085fd`, 10 décembre).
-  **Poussé sur GitHub jusqu'au 8 décembre** ; les commits du 10 décembre (carrousel de l'accueil,
-  télécommande du musée, main 3D du 14) **ne sont pas poussés**. L'aperçu Cloudflare
+- Branche **`essais/planche-style`**, 50 commits au-dessus de `main` (dernier `463709a`, 18 décembre),
+  **tout est poussé sur GitHub** (18 décembre). L'aperçu Cloudflare
   `essais-planche-style.portfolio-lagnaque.pages.dev` (pour les testeurs) a le son, l'entrée en CD-ROM,
-  la télé et la refonte du classique. `main` = site en ligne, intact (tag `site-simple`).
+  la refonte du classique, le carrousel, la télé avec la télécommande. `main` = site en ligne, intact (tag `site-simple`).
 - **Refonte du site classique finie le 8 décembre** (commitée et poussée ; skill `musee-site`) :
   titres en Cormorant Garamond italique, texte en Jost, accent beige `#C8B48A` ; noms des cartes
   de l'accueil en Jost 500 majuscules (Cormorant y était « un peu nul ») ; pied de page (mail,
@@ -156,8 +155,10 @@ classique comme « mode classique ».
 5. L'accueil : ~~hall, cabine, portant~~, ~~grain~~ (essayé, sans), ~~guichet~~ (fondu dans « Qui sommes-nous ? » le 23 novembre, fenêtre « Choisir une salle » retirée : le plan la remplace), ~~plan du
    musée~~ (faits les 21-22 novembre). Reste : clic portant = vraie boutique t-shirts (pour
    l'instant un texte « Bientôt »). ~~Tableaux du fond~~ (faits le 23 novembre).
-   Puis les salles des membres et la salle d'œuvre : **cadre ou télé pour les vidéos** (à
-   proposer étape par étape : écran au mur, puis habillage de la fenêtre vidéo).
+   Puis la salle d'œuvre : **habiller la fenêtre vidéo** (YouTube en grand, jugé moche ; piste :
+   un cadre de télé autour du lecteur, pour aller avec la Komet). Recommandé comme prochaine étape.
+   Piste mise de côté le 18 décembre : de **vrais extraits vidéo en boucle** dans la Komet (au lieu
+   de l'image fixe), à exporter par lui (5-10 s, muets) ; je convertis et branche.
 6. Intro CD-ROM : ~~jaquette avant~~ (7 décembre, reste à gommer les poussières), ~~rond du CD, dos du boîtier~~,
    ~~animation, rendu et vidéos~~ (7 décembre) ; plus tard peut-être un écran de chargement entre le CD et le musée (à décider). Pistes gardées pour le dos ou le rond : galerie d'Hubert
    Robert (pleine / en ruines, domaine public), portrait façon *Xplora1* sur fond vert.
@@ -174,7 +175,9 @@ classique comme « mode classique ».
    de noyer** (vue subjective, 4 images fixes du pouce), **toujours à l'écran** dans la salle d'un membre (pas de bouton ni de croix, en bas à droite devant le mur, 14 décembre). **14 décembre** : tramage abandonné (jurait avec les photos détourées) ; lumière chaude de la salle (`telecommande_lumiere.py`, rendue) et aspect **vidéo FMV** dans After Effects (flou, Lumetri, bavure, S_JpegDamage ; export `travail/after effects/main 2/main 4_*`). `telecommande_peau.py` écrit, pas encore utilisé. Branchée
    dans `musee.js` (`appuyer()`). Scripts `outils/blender/telecommande_main/_en_main/_prise.py`,
    fichier `travail/blender/télécommande-main.blend`. Détails : skill `musee-blender`.
-   Reste éventuel : la photo détourée de la télé (PNG 2880 × 1080, skill `musee-site`).
+   **18 décembre (commité, poussé)** : l'image de la télé, jugée « cheap », est **découpée à la forme
+   du tube** (lue dans le trou du PNG détouré), ombre du cadre sur le verre, reflet, image floue et
+   délavée, lignes douces ; **neige au zapping** (skill `musee-site`).
    À supprimer s'il veut : anciens essais `telecommande_ajuster_main.py`, `telecommande_pouce.py`.
 
 Questions ouvertes : esthétique de la fenêtre du pupitre, tri « Sélection », texte de présentation

@@ -104,6 +104,36 @@
     </section>
   </div>
 
+  <!-- la boutique (clic sur le portant) : un « site » en plein écran, dans une fenêtre d'ordi
+       (inspi : vizn.design/patterns). Réduire = un bouton dans la barre en bas ; × = fermer. -->
+  <div class="fenetre-fond boutique-fond" id="boutique" hidden>
+    <section class="ordi" role="dialog" aria-modal="true" aria-labelledby="ordi-titre">
+      <div class="ordi-barre">
+        <span class="ordi-titre" id="ordi-titre">La boutique — La Gnaque</span>
+        <button class="ordi-bouton" id="boutique-reduire" aria-label="Réduire">_</button>
+        <button class="ordi-bouton fermer" data-fermer aria-label="Fermer">×</button>
+      </div>
+      <div class="ordi-page" id="boutique-page">
+        <div class="site">
+          <header class="site-tete">
+            <a href="#" class="site-logo" data-retour>
+              <img class="site-logo-img" src="../images/musee/boutique/logo-noir.png" alt="">
+              <span><strong>Musée La Gnaque</strong><em>Boutique du musée</em></span>
+            </a>
+          </header>
+          <nav class="site-nav" aria-label="Boutique">
+            <a href="#" data-retour class="actif">T-shirts</a>
+            <a href="#" id="site-insta" target="_blank" rel="noopener">Instagram</a>
+            <a href="#" id="site-mail">Nous écrire</a>
+          </nav>
+          <main class="site-contenu" id="boutique-contenu"></main>
+        </div>
+      </div>
+    </section>
+  </div>
+  <!-- la boutique réduite : un bouton façon barre des tâches -->
+  <button class="tache" id="boutique-tache" hidden>La boutique — La Gnaque</button>
+
   <!-- fondu au noir entre deux lieux -->
   <div class="voile" id="voile" aria-hidden="true"></div>
 
