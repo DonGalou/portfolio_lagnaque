@@ -5,7 +5,7 @@
       "nom": "Garl",
       "role": "Vidéo, photo",
       "bio": "Écris ici la présentation du membre.",
-      "photo": "images/membre1.png",
+      "photo": "images/membre1.webp",
       "liens": [
         {
           "texte": "Instagram",
@@ -47,7 +47,7 @@
       "nom": "Vieille Branche",
       "role": "Vidéo, photo",
       "bio": "Écris ici la présentation du membre.",
-      "photo": "images/membre3.png",
+      "photo": "images/membre3.webp",
       "liens": [
         {
           "texte": "Instagram",

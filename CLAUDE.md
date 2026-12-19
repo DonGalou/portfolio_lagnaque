@@ -173,7 +173,12 @@ classique comme « mode classique ».
    Robert (pleine / en ruines, domaine public), portrait façon *Xplora1* sur fond vert.
 7. Son : `fermer.mp3` (fermeture des fenêtres) et ambiances propres aux salles, si envie ;
    les sons Myst sont publiés sur l'aperçu (son choix).
-8. Alléger les images (c'est lui qui réexporte) et mettre en ligne : suivre `MISE-EN-LIGNE.md`.
+8. ~~Tests de l'aperçu par les membres~~ (faits, dit le 19 décembre). ~~Alléger les images~~ (19 décembre,
+   **à sa demande c'est Claude qui l'a fait**) : `outils/alleger_images.ps1` (ffmpeg) a passé les 36 images
+   de plus de 400 Ko en **WebP** (61 Mo → 6 Mo, aucune différence visible à 100 %), chemins mis à jour
+   (`projets.json`, `membres.json`, `musee.js` : rendus des salles en `.webp`). Originaux dans
+   `travail/sources/originaux-images/` (hors de Git). **Après un nouvel export (Blender / Photoshop)
+   d'une de ces images, relancer le script sur le fichier.** Reste : mettre en ligne (`MISE-EN-LIGNE.md`).
 
 9. ~~Refonte du site classique~~ (faite le 8 décembre). ~~Carrousel des derniers projets sur
    l'accueil~~ (10 décembre, commité). Restes : texte de présentation de l'accueil (à écrire par

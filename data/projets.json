@@ -10,7 +10,7 @@
       "date": "2026",
       "dateTri": "2026",
       "description": "Courte description du projet.",
-      "image": "images/projets/projet1.png",
+      "image": "images/projets/projet1.webp",
       "video": "https://www.youtube.com/embed/Zu1YHeufs30",
       "equipe": [
         {
@@ -34,7 +34,7 @@
       "date": "2026",
       "dateTri": "2026-04",
       "description": "Courte description du projet.",
-      "image": "images/projets/projet2.png",
+      "image": "images/projets/projet2.webp",
       "video": "https://www.youtube.com/embed/1mkN8tyl9mM",
       "equipe": [
         {
@@ -67,7 +67,7 @@
       "date": "2025",
       "dateTri": "2025",
       "description": "Cette vidéo afin d'introduire le projet La Gnaque. Merci mamitianne et Nesty <3.",
-      "image": "images/projets/projet3.png",
+      "image": "images/projets/projet3.webp",
       "video": "https://www.youtube.com/embed/gzXr2zrnv50",
       "equipe": [
         {
@@ -100,7 +100,7 @@
       "date": "2026",
       "dateTri": "2026",
       "description": "Courte description du projet.",
-      "image": "images/projets/projet4.png",
+      "image": "images/projets/projet4.webp",
       "video": "https://www.youtube.com/embed/kaZNVLk64JU",
       "equipe": [
         {
@@ -131,7 +131,7 @@
       "date": "2025",
       "dateTri": "2025-06",
       "description": "Courte description du projet.",
-      "image": "images/projets/projet5.png",
+      "image": "images/projets/projet5.webp",
       "video": "https://www.youtube.com/embed/5qE-zwVjTIY",
       "equipe": [
         {
@@ -162,7 +162,7 @@
       "date": "2026",
       "dateTri": "2026-10",
       "description": "Courte description du projet.",
-      "image": "images/projets/projet6.png",
+      "image": "images/projets/projet6.webp",
       "video": "https://www.youtube.com/embed/cL3gle0Tg54",
       "equipe": [
         {
@@ -194,7 +194,7 @@
       "date": "2026",
       "dateTri": "2026-10",
       "description": "Courte description du projet.",
-      "image": "images/projets/projet7.png",
+      "image": "images/projets/projet7.webp",
       "video": "https://www.youtube.com/embed/rzOq_om6s8k",
       "equipe": [
         {
@@ -218,7 +218,7 @@
       "date": "2026",
       "dateTri": "2026-07",
       "description": "Courte description du projet.",
-      "image": "images/projets/projet8.png",
+      "image": "images/projets/projet8.webp",
       "video": "https://www.youtube.com/embed/oqfMSzuLx4w",
       "equipe": [
         {
@@ -243,7 +243,7 @@
       "date": "2026",
       "dateTri": "2026-07",
       "description": "Courte description du projet.",
-      "image": "images/projets/projet9.png",
+      "image": "images/projets/projet9.webp",
       "video": "https://www.youtube.com/embed/UcdBw7JUna4",
       "equipe": [
         {
@@ -268,7 +268,7 @@
       "date": "2026",
       "dateTri": "2026-07",
       "description": "Courte description du projet.",
-      "image": "images/projets/projet10.png",
+      "image": "images/projets/projet10.webp",
       "video": "https://www.youtube.com/embed/8od1_ioJT-I",
       "equipe": [
         {
@@ -293,7 +293,7 @@
       "date": "2026",
       "dateTri": "2026-07",
       "description": "Courte description du projet.",
-      "image": "images/projets/projet11.png",
+      "image": "images/projets/projet11.webp",
       "video": "https://www.youtube.com/embed/Wj-S497ydg4",
       "equipe": [
         {
@@ -318,7 +318,7 @@
       "date": "2025",
       "dateTri": "2025-02",
       "description": "Courte description du projet.",
-      "image": "images/projets/projet12.png",
+      "image": "images/projets/projet12.webp",
       "video": "https://www.youtube.com/embed/-K93EI_FISo",
       "equipe": [
         {
@@ -353,7 +353,7 @@
       "date": "2026",
       "dateTri": "2026-03",
       "description": "Courte description du projet.",
-      "image": "images/projets/projet13.png",
+      "image": "images/projets/projet13.webp",
       "video": "https://www.youtube.com/embed/mdZsa8i9A3k",
       "equipe": [
         {
@@ -384,7 +384,7 @@
       "date": "2026",
       "dateTri": "2026-07",
       "description": "Courte description du projet.",
-      "image": "images/projets/projet14.png",
+      "image": "images/projets/projet14.webp",
       "video": "https://www.youtube.com/embed/CDj9DHmaQKA",
       "equipe": [
         {
@@ -418,7 +418,7 @@
       "date": "2025",
       "dateTri": "2025-12-19",
       "description": "Courte description du projet.",
-      "image": "images/projets/projet15.png",
+      "image": "images/projets/projet15.webp",
       "video": "https://www.youtube.com/embed/ZFJgiz7sLg8",
       "equipe": [
         {
@@ -443,7 +443,7 @@
       "date": "2025",
       "dateTri": "2025-11-28",
       "description": "Courte description du projet.",
-      "image": "images/projets/projet16.png",
+      "image": "images/projets/projet16.webp",
       "video": "https://www.youtube.com/embed/tDdEyuI2suc",
       "equipe": [
         {
@@ -469,17 +469,17 @@
       "description": "Courte description du projet.",
       "image": "images/projets/projet17.jpg",
       "photos": [
-        "images/projets/vieille-branche-photos/01.jpg",
-        "images/projets/vieille-branche-photos/02.jpg",
-        "images/projets/vieille-branche-photos/03.jpg",
-        "images/projets/vieille-branche-photos/04.jpg",
-        "images/projets/vieille-branche-photos/05.jpg",
-        "images/projets/vieille-branche-photos/06.jpg",
-        "images/projets/vieille-branche-photos/07.jpg",
-        "images/projets/vieille-branche-photos/08.jpg",
-        "images/projets/vieille-branche-photos/09.jpg",
-        "images/projets/vieille-branche-photos/10.jpg",
-        "images/projets/vieille-branche-photos/11.jpg"
+        "images/projets/vieille-branche-photos/01.webp",
+        "images/projets/vieille-branche-photos/02.webp",
+        "images/projets/vieille-branche-photos/03.webp",
+        "images/projets/vieille-branche-photos/04.webp",
+        "images/projets/vieille-branche-photos/05.webp",
+        "images/projets/vieille-branche-photos/06.webp",
+        "images/projets/vieille-branche-photos/07.webp",
+        "images/projets/vieille-branche-photos/08.webp",
+        "images/projets/vieille-branche-photos/09.webp",
+        "images/projets/vieille-branche-photos/10.webp",
+        "images/projets/vieille-branche-photos/11.webp"
       ],
       "video": "",
       "equipe": [

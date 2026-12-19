@@ -16,3 +16,6 @@ travail/sources/photos-vieille-branche/
 
 # Raccourci vers .agents/skills/claude-api (créé par npx skills)
 .claude/skills/claude-api
+
+# Originaux des images avant allègement en WebP (outils/alleger_images.ps1)
+travail/sources/originaux-images/

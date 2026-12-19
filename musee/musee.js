@@ -10,7 +10,7 @@
 //   (depuis le 8 décembre, plus de salle d'œuvre : on zappe sur la télé de la salle)
 //
 // Chaque lieu a un nom de scène, qui sert pour SON rendu et SES zones :
-//   accueil  → images/musee/salles/salle-hall.png    + data/musee/zones-salle-hall.json
+//   accueil  → images/musee/salles/salle-hall.webp    + data/musee/zones-salle-hall.json
 //   Garl     → images/musee/salles/salle-garl.png    + data/musee/zones-salle-garl.json
 // Tant qu'un rendu n'existe pas, on affiche la salle modèle et ses zones.
 // ============================================================
@@ -18,7 +18,7 @@
 // ---------- Réglages ----------
 const DOSSIER_RENDUS = "../images/musee/salles/";
 const DOSSIER_ZONES = "../data/musee/";
-const RENDU_MODELE = "salle-modele-sans-pupitre.png";   // la salle sans pupitre : la borne est un calque
+const RENDU_MODELE = "salle-modele-sans-pupitre.webp";   // la salle sans pupitre : la borne est un calque
 // La borne (photo détourée, fichier de travail travail/photoshop/salle-modele-borne.psd),
 // en 2880 × 1080 comme la salle modèle : posée sur toutes les salles qui utilisent ce modèle.
 const CALQUES_MODELE = [
@@ -32,8 +32,8 @@ const ZONES_MODELE = "salle-modele";
 // à côté. Zones écrites à la main d'après le PNG (data/musee/zones-salle-modele-tele.json).
 // (La borne, qui était ici, part dans le hall : un clic dessus ouvrira le plan.)
 const MODELE_MEMBRE = {
-  rendu: "salle-modele-sans-ecran.png",
-  calques: [{ fichier: "../images/musee/hall/salle-modele-tele.png", zone: "Tele" }],
+  rendu: "salle-modele-sans-ecran.webp",
+  calques: [{ fichier: "../images/musee/hall/salle-modele-tele.webp", zone: "Tele" }],
   zones: "salle-modele-tele"
 };
 const TITRE_OEUVRE_ACCUEIL = "LA GNAQUE";      // l'image sur l'écran de l'accueil, s'il y en a un
@@ -101,8 +101,8 @@ const CALQUES_HALL = [
   { fichier: "salle-hall-tableau-1.png", zone: "Tableau1" },
   { fichier: "salle-hall-tableau-2.png", zone: "Tableau2" },
   { fichier: "salle-hall-tableau-3.png", zone: "Tableau3" },
-  { fichier: "salle-hall-portant.png", zone: "Boutique" },
-  { fichier: "salle-hall-cabine.png",  zone: "Accueil" }
+  { fichier: "salle-hall-portant.webp", zone: "Boutique" },
+  { fichier: "salle-hall-cabine.webp",  zone: "Accueil" }
 ];
 // Les tableaux du hall (montage : travail/photoshop/hall-tableaux.psd, crédits :
 // travail/sources/tableaux/credits.txt). Au clic, le tableau en grand avec son cartel.
@@ -214,7 +214,7 @@ function afficherRendu(nomScene, renduModele = RENDU_MODELE) {
       propre = false;
       imageScene.src = DOSSIER_RENDUS + renduModele;
     };
-    imageScene.src = DOSSIER_RENDUS + nomScene + ".png";
+    imageScene.src = DOSSIER_RENDUS + nomScene + ".webp";
   });
 }
 

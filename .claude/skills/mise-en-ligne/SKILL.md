@@ -44,7 +44,15 @@ Vieille Branche seulement ; temps 2 = ouverture (musée en page d'accueil ou por
 classique). Avant le temps 1 : vérification locale. Images allégées **après** le temps 1 (son
 choix). Retour en arrière = `git revert`, jamais de force.
 
-## Poids des images (bilan du 16 novembre)
+## Poids des images
+
+**Fait le 19 décembre, à sa demande** : `outils/alleger_images.ps1` (WebP par ffmpeg ; taille
+d'origine pour `images/musee/`, 1600 px les couvertures, 1920 les photos, 1200 le reste) ;
+61 Mo → 6 Mo. Originaux dans `travail/sources/originaux-images/` (ignoré par Git). Les images
+de moins de 400 Ko sont restées en PNG. Une image ajoutée par le `/admin` arrive en PNG/JPG :
+la passer au script si elle est lourde, puis changer son chemin dans `data/projets.json`.
+
+### Ancien bilan (16 novembre)
 
 Images du site : 37 Mo. Couvertures d'œuvres 26 Mo (PNG de 1000 à 2500 px, 0,5 à 4,3 Mo chacune),
 `salle-modele.png` 4,9 Mo, `membre3.png` 4,4 Mo, `logo.png` 3508 px de large pour un affichage à
