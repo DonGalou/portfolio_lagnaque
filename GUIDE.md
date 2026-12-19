@@ -163,6 +163,12 @@ n'est pas mise en ligne. D'ici là, demande à Claude d'ajouter le membre dans `
 - **« Son : oui / non »**, en bas du menu de gauche des fenêtres, coupe tout ; le navigateur
   s'en souvient.
 
+- **Le bruit du lecteur de CD-ROM** (l'écran noir juste après l'intro) : il suffit de déposer un
+  son nommé `lecteur-cd.mp3` dans `sons/musee/` (ou un `.wav` dans `travail/sources/sons/`, Claude le
+  convertit) ; il se branche tout seul. La durée du noir se règle dans `LECTEUR`, en bas de `musee/musee.js`.
+- **Les souris d'époque** (flèche, main, sablier) : les trois règles en haut de `musee/musee.css`.
+  Pour retoucher la main : `images/musee/main.png` dans Photoshop, Crayon 1 px, noir et blanc seulement.
+
 Les `.mp3` de `sons/musee/` partent en ligne avec le site ; les originaux `.wav` restent sur ton ordinateur.
 
 ---

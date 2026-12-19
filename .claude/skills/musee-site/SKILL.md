@@ -160,6 +160,24 @@ description: Code et données du site La Gnaque — musée en point and click (m
   Petite fenêtre = x 30-70 %, y 20-80 % de la vidéo. Retour arrière : tout se remet (`pageshow`).
   (Un 1er essai dans la page du musée a été retiré : il voulait l'entrée sur le site classique.)
 
+- **Écran du lecteur** (20 décembre 2026, en ligne `cd3421a` ; piste « le lecteur qui lit » choisie
+  par lui parmi installation Windows 95 / écran titre / lecteur) : `entrer()` d'`intro.js` pose
+  `sessionStorage["musee-lecteur"]` ; à l'arrivée, `musee.js` (bloc « Le lecteur », réglages
+  `LECTEUR` : `duree` 4 s, `fondu` 1,2 s) garde l'écran noir `#lecteur-cd` (z-index 40) pendant que le
+  hall se charge pour de vrai, puis fondu. Arrivée directe sur `/musee/` : l'écran est retiré aussitôt.
+  Il appelle `Son.essayerSansGeste()` + `Son.jouer("lecteur")` (skill `musee-son`).
+  **Piège** : l'id `lecteur` existe déjà (lecteur vidéo / diaporama de la fenêtre vidéo, `.lecteur`
+  dans le CSS) ; le 1er essai l'a visé par erreur. Toujours chercher un id avant d'en créer un.
+- **Curseurs d'époque** (20 décembre, musée seulement : le classique garde la souris normale), trois
+  règles `!important` en haut de `musee.css` : **flèche** partout (`images/musee/fleche.cur` = image
+  32 px d'`arrow_r.cur` de Windows, point 0,0) ; **main** sur liens, boutons, `select`, `.zone-bouton`
+  (`main.png`, d'après « Pointing hand cursor vector », Commons CC0, réduite par Claude en 32 px noir et
+  blanc, point 7,1 ; Windows 11 n'a plus de vieille main) ; **sablier** sur `.lecteur-cd` (`sablier.cur`
+  = `busy_r.cur`, point 16,16). Les navigateurs refusent les curseurs animés (sablier fixe) ; la fenêtre
+  YouTube garde la souris normale (iframe). Crédits et SVG d'origine : `travail/sources/curseurs/`.
+  Extraire un curseur : `.cur` multi-tailles, prendre l'entrée 32 px (entrée à l'octet 0x2116, 304
+  octets pour `arrow_r` / `busy_r`) et refaire un en-tête à une image (pas de Python sur sa machine).
+
 ## Refonte du site classique (décidée le 8 décembre 2026, « grill-me »)
 
 - **Rôle** : vitrine rapide et soignée (pros, festivals, téléphone) ; le musée fait le spectacle.

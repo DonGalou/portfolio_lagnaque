@@ -2,7 +2,7 @@
 
 Ce carnet remplace l'historique des discussions précédentes. Il est volontairement court : le
 détail est dans les **skills** (`.claude/skills/`), à charger selon le sujet (liste en bas).
-État au **18 décembre 2026**.
+État au **20 décembre 2026**.
 
 ## Le projet
 
@@ -91,6 +91,9 @@ classique comme « mode classique ».
   `essais-planche-style.portfolio-lagnaque.pages.dev` (pour les testeurs) a le son, l'entrée en CD-ROM,
   la refonte du classique, le carrousel, la télé avec la télécommande, la boutique (« BIENTÔT ! »).
   **19 décembre : fusionnée dans `main` et poussée, le musée est en ligne** (ancien site : tags `site-simple` / `avant-musee`).
+- **`main` = lagnaque.fr, dernier commit `cd3421a` (20 décembre), tout est poussé.** Le 20 décembre,
+  petites retouches faites directement sur `main` avec son accord (après `git fetch` + avance rapide) :
+  texte de l'accueil (`1abfdd3`), écran du lecteur et curseurs d'époque (`cd3421a`, skill `musee-site`).
 - **Boutique du portant (18 décembre, commitée `24bb34b` et poussée ; skill `musee-site`)** : clic
   sur le portant = un « site » de merch en plein écran dans une fenêtre d'ordi Windows 98 (_ réduit
   en bouton de barre des tâches, × ferme), d'après **vizn.design/patterns** (motif **Sol Invictus**
@@ -170,14 +173,10 @@ classique comme « mode classique ».
    grande époque (compteur bloqué) comme le concept du musée.
    ~~Fenêtre vidéo de la salle d'œuvre~~ : gardée telle quelle (18 décembre).
 6. Intro CD-ROM : ~~jaquette avant~~ (7 décembre, reste à gommer les poussières), ~~rond du CD, dos du boîtier~~,
-   ~~animation, rendu et vidéos~~ (7 décembre) ; ~~écran de chargement~~ (20 décembre, piste « le lecteur qui lit » choisie par lui) : après l'intro
-   (repère `musee-lecteur` posé par `intro.js`), écran noir 4 s + sablier + fondu (`LECTEUR` dans
-   `musee.js`, `.lecteur-cd` ; attention, l'id `lecteur` est celui du lecteur vidéo). **Reste : le bruit
-   du lecteur de CD-ROM** (`sons/musee/lecteur-cd.mp3`, `BRUITS.lecteur` de `son.js`), à trouver par lui
-   sur Freesound en CC0 ; son tenté sans geste (Chrome/Edge), muet ailleurs. **Curseurs d'époque**
-   (20 décembre, musée seulement, en haut de `musee.css`) : flèche et sablier = vrais curseurs de
-   Windows (`arrow_r.cur`, `busy_r.cur`, image 32 px), main au survol = Commons CC0 réduite en 32 px
-   noir et blanc (`images/musee/main.png`, point 7,1) ; crédits `travail/sources/curseurs/`. Pistes gardées pour le dos ou le rond : galerie d'Hubert
+   ~~animation, rendu et vidéos~~ (7 décembre) ; ~~écran de chargement~~ (20 décembre, en ligne : noir + sablier
+   + fondu après l'intro ; **curseurs d'époque** dans tout le musée ; skill `musee-site`). **Reste : le
+   bruit du lecteur de CD-ROM**, à trouver par lui sur Freesound en CC0 → `sons/musee/lecteur-cd.mp3`
+   (se branche tout seul, skill `musee-son`). Pistes gardées pour le dos ou le rond : galerie d'Hubert
    Robert (pleine / en ruines, domaine public), portrait façon *Xplora1* sur fond vert.
 7. Son : `fermer.mp3` (fermeture des fenêtres) et ambiances propres aux salles, si envie ;
    les sons Myst sont publiés sur l'aperçu (son choix).
@@ -199,7 +198,7 @@ classique comme « mode classique ».
    `vieille-branche` (éditeurs, e-mail laissé vide car le dépôt est public). Gestion : icône engrenage du
    `/admin` > Utilisateurs (aussi Domaines, Journal d'audit). Ancien bouton GitHub (partait chez Netlify)
    et jeton d'accès : abandonnés, jeton supprimé. Reste : voir le **premier vrai enregistrement** d'un
-   membre arriver sur lagnaque.fr. Chaque enregistrement = un commit sur `main`. Désormais : travailler
+   membre arriver sur lagnaque.fr (il le fait faire **le lundi 21 décembre**). Chaque enregistrement = un commit sur `main`. Désormais : travailler
    sur une branche, `git pull` sur `main` avant chaque fusion (le `/admin` écrit sur `main`).
    Cloudflare garde `style.css` et les `.js` 4 h en cache : après une mise à jour, Ctrl + F5.
 

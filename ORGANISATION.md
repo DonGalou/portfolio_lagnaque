@@ -43,6 +43,7 @@
 | `travail/sources/tableaux/` | les peintures et les cadres d'origine des tableaux du hall, et leurs crédits (`credits.txt`) |
 | `travail/sources/plan/pictos/` | les pictos ISO 7010 du plan et leurs crédits |
 | `travail/sources/sons/` | les sons d'origine (`.wav`), hors Git |
+| `travail/sources/curseurs/` | d'où viennent les souris du musée (`credits.txt`), la main d'origine (SVG, Commons CC0) et son aperçu agrandi |
 | `travail/sources/inspi/` | croquis et images d'inspiration (hall, fenêtre) |
 | `travail/sources/photos/` | tes photos de balade et la liste à photographier |
 | `outils/blender/` | les scripts Blender (`salle_modele.py`, `salle_hall.py`, `mesurer_zones.py`, `titre_chrome.py`, `puce_etoile.py`) |

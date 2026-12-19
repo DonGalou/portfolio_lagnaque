@@ -53,6 +53,14 @@ converties par Claude avec **ffmpeg** (installé, par WinGet) :
 
 Pas encore de son pour la fermeture des fenêtres (`fermer.mp3`), ni d'ambiance propre aux salles.
 
+**Bruit du lecteur de CD-ROM** (20 décembre 2026, code en ligne, **fichier pas encore trouvé**) :
+`BRUITS.lecteur` → `lecteur-cd.mp3` (volume 0.7), joué par l'écran du lecteur juste après l'intro
+(skill `musee-site`). À chercher **par lui** sur Freesound (« cd-rom drive », « cd drive spin up »,
+filtre Creative Commons 0), 3 à 5 s : moteur qui démarre + clics de la tête. Comme on arrive d'un clic
+sur le boîtier (même site), `Son.essayerSansGeste()` crée le moteur sans attendre de geste : Chrome et
+Edge devraient jouer (pas encore vérifié), Safari / Firefox restent muets jusqu'au premier clic.
+Conséquence voulue : sur Chrome, l'ambiance de nuit démarre aussi sous l'écran noir.
+
 ## Droits : à savoir
 
 Ces sons viennent des jeux **Myst / Uru (Cyan)**, trouvés via sounds.spriters-resource.com
