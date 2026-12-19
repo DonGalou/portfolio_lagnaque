@@ -183,12 +183,16 @@ classique comme « mode classique ».
    ~~Mise en ligne~~ : **le musée est en ligne sur lagnaque.fr depuis le 19 décembre** (son accord :
    « faisons toutes les étapes »). Temps « coulisses » sauté (testeurs déjà passés sur l'aperçu).
    `main` = `46700d8`, avance rapide ; repère `avant-musee` (= ancien site, comme `site-simple`) poussé.
-   Retour en arrière : `git revert`, jamais de force. **`/admin` en ligne testé le 19 décembre : tout
-   marche**, connexion par **jeton d'accès** GitHub (fine-grained, dépôt seul, Contents en écriture ; c'est
-   lui qui le garde, jamais dans un fichier). Le bouton « Se connecter avec GitHub » mène à
-   `api.netlify.com` (« Not Found ») : pas de `base_url` dans `admin/config.yml`, et le site est chez
-   Cloudflare. À réparer **si d'autres membres doivent s'en servir** : service `sveltia-cms-auth` sur
-   Cloudflare Workers + `base_url` (20-30 min, guidé). Désormais : travailler
+   Retour en arrière : `git revert`, jamais de force. **`/admin` : connexion de l'équipe (20 décembre,
+   commitée et poussée `99b83ef`)** par **Sveltia CMS Additions** : Worker Cloudflare
+   `https://sveltia-cms-additions.luffy82500.workers.dev` (déployé par lui, dépôt privé à part sur son
+   GitHub ; `ADMIN_SECRET` gardé par lui seul, jamais dans un fichier), `auth_type: additions` + `base_url`
+   dans `admin/config.yml`, application GitHub créée par l'assistant et installée sur le seul dépôt.
+   Comptes **nom + mot de passe, sans GitHub** : lui = `lescrocs` (administrateur), `garl`, `niemar`,
+   `vieille-branche` (éditeurs, e-mail laissé vide car le dépôt est public). Gestion : icône engrenage du
+   `/admin` > Utilisateurs (aussi Domaines, Journal d'audit). Ancien bouton GitHub (partait chez Netlify)
+   et jeton d'accès : abandonnés, jeton supprimé. Reste : voir le **premier vrai enregistrement** d'un
+   membre arriver sur lagnaque.fr. Chaque enregistrement = un commit sur `main`. Désormais : travailler
    sur une branche, `git pull` sur `main` avant chaque fusion (le `/admin` écrit sur `main`).
    Cloudflare garde `style.css` et les `.js` 4 h en cache : après une mise à jour, Ctrl + F5.
 
