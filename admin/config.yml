@@ -2,7 +2,9 @@ backend:
   name: github
   repo: Dongalou/portfolio_lagnaque
   branch: main
-  app_id: Ov23li6LoHTFafb85wno
+  # connexion des membres : Sveltia CMS Additions (Cloudflare Worker, comptes gérés dans le /admin)
+  auth_type: additions
+  base_url: https://sveltia-cms-additions.luffy82500.workers.dev
 
 media_folder: "images/projets"
 public_folder: "images/projets"
