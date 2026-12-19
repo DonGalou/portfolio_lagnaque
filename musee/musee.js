@@ -1369,4 +1369,29 @@ const chargementOeuvres = fetch("../data/projets.json", { cache: "no-cache" })
   calque.style.setProperty("--grain-vitesse", (10 / GRAIN_IMAGES_PAR_SECONDE) + "s");
 })();
 
-Promise.all([chargementMembres, chargementOeuvres]).then(aller);
+// ---------- Le lecteur : juste après l'intro, le CD « se lit » ----------
+// Écran noir, curseur occupé, bruit du lecteur de CD-ROM (son.js, BRUITS.lecteur),
+// pendant que le hall se charge pour de vrai dessous ; puis il s'efface en fondu.
+// Seulement quand on arrive de l'intro (intro.js pose le repère « musee-lecteur »).
+const LECTEUR = {
+  duree: 4,          // secondes de noir, au moins (le hall chargé ou pas)
+  fondu: 1.2         // secondes du fondu vers le hall
+};                   // (le sablier : musee.css, « Les souris d'époque »)
+const lecteur = $("lecteur-cd");
+let depuisIntro = false;
+try { depuisIntro = sessionStorage.getItem("musee-lecteur") === "1"; sessionStorage.removeItem("musee-lecteur"); } catch (e) {}
+let finLecteur = Promise.resolve();
+if (lecteur && depuisIntro) {
+  lecteur.style.setProperty("--lecteur-fondu", LECTEUR.fondu + "s");
+  Son.essayerSansGeste();
+  Son.jouer("lecteur");
+  finLecteur = new Promise(r => setTimeout(r, LECTEUR.duree * 1000));
+} else {
+  lecteur?.remove();
+}
+
+Promise.all([chargementMembres, chargementOeuvres]).then(aller).then(() => finLecteur).then(() => {
+  if (!lecteur?.isConnected) return;
+  lecteur.classList.add("parti");
+  setTimeout(() => lecteur.remove(), LECTEUR.fondu * 1000);
+});

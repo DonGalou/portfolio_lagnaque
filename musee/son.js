@@ -27,7 +27,8 @@ const FONDU_AMBIANCE = 1.5;            // secondes pour passer d'une ambiance à
 const BRUITS = {
   clic:   { fichiers: ["clic-1.mp3", "clic-2.mp3"], volume: 0.6 },   // clic sur une zone, un lien, un bouton
   ouvrir: { fichiers: ["ouvrir.mp3"], volume: 0.5 },   // une fenêtre s'ouvre (le bouton de la porte de Myst)
-  fermer: { fichiers: ["fermer.mp3"], volume: 0.5 }    // une fenêtre se ferme
+  fermer: { fichiers: ["fermer.mp3"], volume: 0.5 },   // une fenêtre se ferme
+  lecteur: { fichiers: ["lecteur-cd.mp3"], volume: 0.7 } // le lecteur de CD-ROM qui démarre (après l'intro)
 };
 
 // --- La marche entre deux lieux : les pas sont tirés au hasard (jamais deux fois
@@ -262,5 +263,10 @@ const Son = (() => {
     if (e.target.closest(".zone-bouton, .fenetre a, .fenetre button:not(.fermer), .fenetre select, .barre a")) jouer("clic");
   });
 
-  return { lieu, marcher, noir, jouer, baisser, basculer, etiquette };
+  // juste après l'intro : on vient de cliquer sur le site, la plupart des navigateurs
+  // (Chrome, Edge) laissent donc le son démarrer sans attendre un nouveau geste.
+  // Ailleurs (Safari, Firefox) le moteur reste suspendu : silence, rien ne casse.
+  function essayerSansGeste() { demarrer(); }
+
+  return { lieu, marcher, noir, jouer, baisser, basculer, etiquette, essayerSansGeste };
 })();

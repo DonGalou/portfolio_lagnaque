@@ -1,0 +1,9 @@
+Curseurs du musée (images/musee/)
+
+fleche.cur, sablier.cur : curseurs de Windows (arrow_r.cur, busy_r.cur, image 32 px),
+  tirés de C:\Windows\Cursors (Microsoft). Choix de l'utilisateur, 20 décembre 2026.
+
+main.png : d'après « Pointing hand cursor vector » de Manuel Campagnoli, Wikimedia Commons, CC0
+  https://commons.wikimedia.org/wiki/File:Pointing_hand_cursor_vector.svg
+  (pointing-hand-cursor-vector.svg ici), réduit en 32 × 32 noir et blanc par Claude.
+  Point qui clique : 7, 1 (bout de l'index).

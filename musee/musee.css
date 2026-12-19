@@ -10,6 +10,16 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* ---------- Les souris d'époque (les vrais curseurs de Windows 95, tirés de C:\Windows\Cursors) ----------
+   La flèche partout ; la main (Commons, CC0, réduite en 32 px) sur ce qui se clique ;
+   le sablier sur l'écran du lecteur. « !important » : ça passe devant les « cursor: pointer » plus bas.
+   Pour revenir aux curseurs normaux : supprimer ces trois règles. Crédits : travail/sources/curseurs/. */
+html, html * { cursor: url("../images/musee/fleche.cur") 0 0, default !important; }
+a, a *, button, button *, select, label, summary, [role="button"], .zone-bouton, .zone-bouton * {
+  cursor: url("../images/musee/main.png") 7 1, pointer !important;
+}
+.lecteur-cd, .lecteur-cd * { cursor: url("../images/musee/sablier.cur") 16 16, wait !important; }
+
 html, body { height: 100%; }
 
 body {
@@ -480,6 +490,17 @@ body {
   transition: opacity .25s;
 }
 .voile.noir { opacity: 1; }
+
+/* ---------- L'écran du lecteur (juste après l'intro, réglages LECTEUR dans musee.js) ----------
+   (son curseur, le sablier : voir « Les souris d'époque » en haut) */
+.lecteur-cd {
+  position: fixed;
+  inset: 0;
+  z-index: 40;                 /* par-dessus le voile et les fenêtres */
+  background: #000;
+  transition: opacity var(--lecteur-fondu, 1.2s) ease-in;
+}
+.lecteur-cd.parti { opacity: 0; pointer-events: none; }
 
 /* ---------- Le grain "à l'ancienne" (réglages en haut de musee.js) ----------
    Un carreau de bruit gris (fabriqué par musee.js) répété sur tout l'écran,

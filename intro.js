@@ -116,6 +116,8 @@ const INTRO = {
     if (etat === "fin") return;
     etat = "fin";
     plein.classList.add("noir");
+    // le musée montrera l'écran du lecteur (noir, sablier, bruit du CD) : musee.js, LECTEUR
+    try { sessionStorage.setItem("musee-lecteur", "1"); } catch (e) {}
     setTimeout(() => { location.href = INTRO.musee; }, 600);
   }
 

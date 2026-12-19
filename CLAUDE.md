@@ -170,7 +170,14 @@ classique comme « mode classique ».
    grande époque (compteur bloqué) comme le concept du musée.
    ~~Fenêtre vidéo de la salle d'œuvre~~ : gardée telle quelle (18 décembre).
 6. Intro CD-ROM : ~~jaquette avant~~ (7 décembre, reste à gommer les poussières), ~~rond du CD, dos du boîtier~~,
-   ~~animation, rendu et vidéos~~ (7 décembre) ; plus tard peut-être un écran de chargement entre le CD et le musée (à décider). Pistes gardées pour le dos ou le rond : galerie d'Hubert
+   ~~animation, rendu et vidéos~~ (7 décembre) ; ~~écran de chargement~~ (20 décembre, piste « le lecteur qui lit » choisie par lui) : après l'intro
+   (repère `musee-lecteur` posé par `intro.js`), écran noir 4 s + sablier + fondu (`LECTEUR` dans
+   `musee.js`, `.lecteur-cd` ; attention, l'id `lecteur` est celui du lecteur vidéo). **Reste : le bruit
+   du lecteur de CD-ROM** (`sons/musee/lecteur-cd.mp3`, `BRUITS.lecteur` de `son.js`), à trouver par lui
+   sur Freesound en CC0 ; son tenté sans geste (Chrome/Edge), muet ailleurs. **Curseurs d'époque**
+   (20 décembre, musée seulement, en haut de `musee.css`) : flèche et sablier = vrais curseurs de
+   Windows (`arrow_r.cur`, `busy_r.cur`, image 32 px), main au survol = Commons CC0 réduite en 32 px
+   noir et blanc (`images/musee/main.png`, point 7,1) ; crédits `travail/sources/curseurs/`. Pistes gardées pour le dos ou le rond : galerie d'Hubert
    Robert (pleine / en ruines, domaine public), portrait façon *Xplora1* sur fond vert.
 7. Son : `fermer.mp3` (fermeture des fenêtres) et ambiances propres aux salles, si envie ;
    les sons Myst sont publiés sur l'aperçu (son choix).
@@ -197,8 +204,8 @@ classique comme « mode classique ».
    Cloudflare garde `style.css` et les `.js` 4 h en cache : après une mise à jour, Ctrl + F5.
 
 9. ~~Refonte du site classique~~ (faite le 8 décembre). ~~Carrousel des derniers projets sur
-   l'accueil~~ (10 décembre, commité). Restes : texte de présentation de l'accueil (à écrire par
-   eux), disciplines sous les cartes (« on verra plus tard »). Le classique reste **sobre et sans
+   l'accueil~~ (10 décembre, commité). ~~Texte de présentation de l'accueil~~ (20 décembre, choisi
+   par lui, en ligne `1abfdd3`). Reste : disciplines sous les cartes (« on verra plus tard »). Le classique reste **sobre et sans
    rapport avec le musée** (son choix, 10 décembre).
 10. ~~Musée, salle d'un membre : télécommande~~ (**finie le 10 décembre, commitée le 14**) :
    la télé Komet se zappe avec une **main 3D qui tient une télécommande façon Magnavox en ronce
