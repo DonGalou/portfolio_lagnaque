@@ -16,6 +16,11 @@ description: Git, branches et mise en ligne du site La Gnaque — commits, fusio
 
 ## État
 
+**19 décembre 2026 : le musée est en ligne.** `essais/planche-style` fusionnée dans `main` par
+avance rapide (`46700d8`) et poussée ; tag `avant-musee` posé et poussé. Les règles ci-dessus
+restent vraies (rien sur `main` sans son accord). `/admin` en ligne testé le 19 décembre : marche,
+connexion par jeton d'accès GitHub (le bouton GitHub part chez Netlify et échoue, voir `CLAUDE.md`). Ce qui suit est l'historique d'avant la fusion.
+
 - Branche de travail **`essais/planche-style`** : 44 commits au-dessus de `main` (dernier
   `3bdc672`, le 8 décembre 2026). **Poussée sur GitHub le 8 décembre** pour l'aperçu Cloudflare
   (testeurs = les 3 membres, sans `/admin`) ; `main` jamais poussé. Le 16 novembre, `main` local = `origin/main` = point de départ de la branche : la fusion

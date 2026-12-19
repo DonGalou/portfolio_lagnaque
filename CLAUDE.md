@@ -89,7 +89,8 @@ classique comme « mode classique ».
 - Branche **`essais/planche-style`**, 51 commits au-dessus de `main` (dernier `24bb34b`, 18 décembre),
   **tout est poussé sur GitHub** (18 décembre). L'aperçu Cloudflare
   `essais-planche-style.portfolio-lagnaque.pages.dev` (pour les testeurs) a le son, l'entrée en CD-ROM,
-  la refonte du classique, le carrousel, la télé avec la télécommande, la boutique (« BIENTÔT ! »). `main` = site en ligne, intact (tag `site-simple`).
+  la refonte du classique, le carrousel, la télé avec la télécommande, la boutique (« BIENTÔT ! »).
+  **19 décembre : fusionnée dans `main` et poussée, le musée est en ligne** (ancien site : tags `site-simple` / `avant-musee`).
 - **Boutique du portant (18 décembre, commitée `24bb34b` et poussée ; skill `musee-site`)** : clic
   sur le portant = un « site » de merch en plein écran dans une fenêtre d'ordi Windows 98 (_ réduit
   en bouton de barre des tâches, × ferme), d'après **vizn.design/patterns** (motif **Sol Invictus**
@@ -178,7 +179,18 @@ classique comme « mode classique ».
    de plus de 400 Ko en **WebP** (61 Mo → 6 Mo, aucune différence visible à 100 %), chemins mis à jour
    (`projets.json`, `membres.json`, `musee.js` : rendus des salles en `.webp`). Originaux dans
    `travail/sources/originaux-images/` (hors de Git). **Après un nouvel export (Blender / Photoshop)
-   d'une de ces images, relancer le script sur le fichier.** Reste : mettre en ligne (`MISE-EN-LIGNE.md`).
+   d'une de ces images, relancer le script sur le fichier.**
+   ~~Mise en ligne~~ : **le musée est en ligne sur lagnaque.fr depuis le 19 décembre** (son accord :
+   « faisons toutes les étapes »). Temps « coulisses » sauté (testeurs déjà passés sur l'aperçu).
+   `main` = `46700d8`, avance rapide ; repère `avant-musee` (= ancien site, comme `site-simple`) poussé.
+   Retour en arrière : `git revert`, jamais de force. **`/admin` en ligne testé le 19 décembre : tout
+   marche**, connexion par **jeton d'accès** GitHub (fine-grained, dépôt seul, Contents en écriture ; c'est
+   lui qui le garde, jamais dans un fichier). Le bouton « Se connecter avec GitHub » mène à
+   `api.netlify.com` (« Not Found ») : pas de `base_url` dans `admin/config.yml`, et le site est chez
+   Cloudflare. À réparer **si d'autres membres doivent s'en servir** : service `sveltia-cms-auth` sur
+   Cloudflare Workers + `base_url` (20-30 min, guidé). Désormais : travailler
+   sur une branche, `git pull` sur `main` avant chaque fusion (le `/admin` écrit sur `main`).
+   Cloudflare garde `style.css` et les `.js` 4 h en cache : après une mise à jour, Ctrl + F5.
 
 9. ~~Refonte du site classique~~ (faite le 8 décembre). ~~Carrousel des derniers projets sur
    l'accueil~~ (10 décembre, commité). Restes : texte de présentation de l'accueil (à écrire par
