@@ -202,6 +202,9 @@ convertir en maillage). Pas de Python installé sur la machine en dehors de Blen
   chaque image, sa « Caméra intro » (boîtier = 50 % de la hauteur, glisse vers la charnière),
   fond transparent + `film_transparent_glass`. Relançable (décroche tout à l'image 1). Vérifié par
   `world_to_camera_view` et un rendu d'essai à 25 % / 4 échantillons (~1 s l'image, 2 min en tout).
+  **20 décembre : passé à 48 images/s** (à 24, le CD sautait de 7,5° par image et saccadait) :
+  `IMAGES_PAR_SECONDE = 48`, toutes les durées doublées, sortie `//rendus/intro-48/` ; 346 images,
+  rendues par lui (~17 min). Les numéros affichés dans la console vont dans `intro_videos.ps1`.
 - **Retenu (7 décembre) : le logo en MÉTAL « pendentif » sur le ciel du musée** (`MATIERE =
   "metal"`, `FORME = "pendentif"` : crocs + lettres fondus par Remesh voxel + Smooth, vrai métal
   sans émission, environnement « studio » sur l'axe Y, 3 lumières de zone). Montage :

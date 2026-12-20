@@ -177,7 +177,7 @@ header:not(.header-accueil) .logo {
   pointer-events: none;
   transition: opacity .5s;
 }
-.intro-plein.noir::after { opacity: 1; }
+.intro-plein.intro-noir::after { opacity: 1; }  /* (pas « .noir » : déjà pris par arrivee.js, opacité 0) */
 
 /* écrans étroits : le bouton passe sous le logo */
 @media (max-width: 700px) {

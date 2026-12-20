@@ -73,7 +73,8 @@ classique comme « mode classique ».
   disque, choisis par lui, puis l'animation. **Posé sur le boîtier par lui** avec
   `boitier_cd.py` + `boitier_studio.py` (reflets de studio) : argent qui brille enfin.
   **Animation de l'intro (7 décembre, codée, rendu à faire par lui)** : `outils/blender/boitier_animation.py`
-  (tour 1-72, ouverture + CD qui sort 73-125, CD en boucle 126-173, sortie `teaser/travail/blender/rendus/intro/`)
+  (**48 images/s depuis le 20 décembre** : tour 1-144, ouverture 145-250, CD en boucle 251-346, sortie
+  `teaser/travail/blender/rendus/intro-48/` ; l'ancien rendu à 24 reste dans `rendus/intro/`)
   → `outils/intro_videos.ps1` → `images/musee/intro/*.webm/.mp4` → `intro.js` : **sur l'accueil du site
   classique**, le boîtier qui tourne remplace le bouton du musée ; au clic il s'ouvre en grand, puis `musee/` (skill `musee-site`).
   **Rendu par lui et vidéos faites le 7 décembre** (1920, ~1,9 Mo en .webm), testé sur l'accueil : marche. **Commité le 7 décembre.**
@@ -174,7 +175,9 @@ classique comme « mode classique ».
    ~~Fenêtre vidéo de la salle d'œuvre~~ : gardée telle quelle (18 décembre).
 6. Intro CD-ROM : ~~jaquette avant~~ (7 décembre, reste à gommer les poussières), ~~rond du CD, dos du boîtier~~,
    ~~animation, rendu et vidéos~~ (7 décembre) ; ~~écran de chargement~~ (20 décembre, en ligne : noir + sablier
-   + fondu après l'intro ; **curseurs d'époque** dans tout le musée ; skill `musee-site`). **Reste : le
+   + texte façon BIOS + fondu après l'intro ; **curseurs d'époque** dans tout le musée ; skill `musee-site`).
+   ~~Intro plus fluide~~ (20 décembre, ses retours : flash de l'accueil, CD saccadé, coupure) : corrigé,
+   rendu refait par lui à 48 images/s, ouverture + 2 tours du CD en une seule vidéo. **Reste : le
    bruit du lecteur de CD-ROM**, à trouver par lui sur Freesound en CC0 → `sons/musee/lecteur-cd.mp3`
    (se branche tout seul, skill `musee-son`). Pistes gardées pour le dos ou le rond : galerie d'Hubert
    Robert (pleine / en ruines, domaine public), portrait façon *Xplora1* sur fond vert.

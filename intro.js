@@ -5,8 +5,8 @@
 // « Entrez dans le musée »). Au clic, il grandit jusqu'à remplir l'écran en s'ouvrant,
 // le CD sort et tourne, puis on passe au noir et on entre dans le musée (musee/).
 //
-// Trois vidéos pré-rendues (fond transparent), dans images/musee/intro/ :
-//   boite-tourne (en boucle), boite-ouvre, cd-tourne (en boucle)
+// Deux vidéos pré-rendues (fond transparent), dans images/musee/intro/ :
+//   boite-tourne (en boucle), boite-ouvre (ouverture + 2 tours du CD, d'un seul tenant)
 // Fabriquées par outils/blender/boitier_animation.py (rendu de l'utilisateur),
 // puis converties par outils/intro_videos.ps1 (.webm avec transparence + .mp4 de secours).
 // Tant que les vidéos n'existent pas, le bouton texte reste : rien ne casse.
@@ -17,8 +17,8 @@ const INTRO = {
   musee: "musee/",
   accelere: 4,        // au clic, le tour du boîtier finit 4 fois plus vite (il revient de face)
   agrandir: 1000,     // durée (ms) pendant laquelle la vidéo grandit jusqu'à remplir l'écran
-  toursCd: 2          // le CD fait 2 tours, puis on entre (un clic entre tout de suite)
-};
+  cdSorti: 2.2        // secondes : le CD est sorti ; après, un clic entre tout de suite
+};                    // (le nombre de tours du CD est dans la vidéo : outils/intro_videos.ps1)
 
 (function entreeMusee() {
   const bouton = document.getElementById("bouton-musee");
@@ -44,8 +44,7 @@ const INTRO = {
   }
   const tourne = video("boite-tourne", true, fenetre);
   const ouvre = video("boite-ouvre", false, cadre);
-  const cd = video("cd-tourne", true, cadre);
-  let etat = "attente";     // attente → boite → ouverture → cd → fin
+  let etat = "attente";     // attente → boite → ouverture (avec les tours du CD) → fin
 
   // ---------- 1. le boîtier tourne à la place du bouton ----------
   // (si la vidéo manque, on garde le bouton texte)
@@ -94,28 +93,18 @@ const INTRO = {
     cadre.style.width = largeur + "px";
   }
 
-  // ---------- 3. le CD tourne, puis on entre ----------
-  ouvre.addEventListener("ended", () => {
-    if (etat !== "ouverture") return;
-    etat = "cd";
-    cd.currentTime = 0;
-    cd.addEventListener("playing", () => {
-      cd.classList.add("visible");
-      ouvre.classList.remove("visible");
-      setTimeout(() => { if (etat === "cd") entrer(); }, (cd.duration || 2) * INTRO.toursCd * 1000);
-    }, { once: true });
-    cd.play().catch(() => {});
-  });
+  // ---------- 3. le CD tourne (dans la même vidéo, sans coupure), puis on entre ----------
+  ouvre.addEventListener("ended", () => { if (etat === "ouverture") entrer(); });
   plein.addEventListener("click", e => {
     if (e.target.closest(".intro-passer")) entrer();
-    else if (etat === "cd") entrer();
+    else if (etat === "ouverture" && ouvre.currentTime > INTRO.cdSorti) entrer();
   });
 
   // ---------- l'entrée : noir, puis la page du musée ----------
   function entrer() {
     if (etat === "fin") return;
     etat = "fin";
-    plein.classList.add("noir");
+    plein.classList.add("intro-noir");
     // le musée montrera l'écran du lecteur (noir, sablier, bruit du CD) : musee.js, LECTEUR
     try { sessionStorage.setItem("musee-lecteur", "1"); } catch (e) {}
     setTimeout(() => { location.href = INTRO.musee; }, 600);
@@ -126,8 +115,9 @@ const INTRO = {
     if (!e.persisted || etat === "boite") return;
     etat = "boite";
     plein.hidden = true;
-    plein.classList.remove("sombre", "noir");
-    [ouvre, cd].forEach(v => { v.pause(); v.classList.remove("visible"); });
+    plein.classList.remove("sombre", "intro-noir");
+    ouvre.pause();
+    ouvre.classList.remove("visible");
     boitier.classList.remove("parti");
     tourne.loop = true;
     tourne.playbackRate = 1;

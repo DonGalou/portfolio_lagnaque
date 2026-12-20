@@ -5,18 +5,19 @@
 # Run Script (Alt + P). On peut le relancer autant de fois qu'on veut.
 #
 # Une seule animation, en trois morceaux que le site découpe ensuite :
-#   1. LE TOUR      images 1 à 72     : le boîtier fermé fait un tour complet (boucle sans raccord)
-#   2. L'OUVERTURE  images 73 à 126   : le couvercle s'ouvre, le CD sort du plateau et vient
+#   1. LE TOUR      images 1 à 144    : le boîtier fermé fait un tour complet (boucle sans raccord)
+#   2. L'OUVERTURE  images 145 à 250  : le couvercle s'ouvre, le CD sort du plateau et vient
 #                                       vers nous en se mettant à tourner
-#   3. LE CD        images 127 à 174  : le CD tourne sur lui-même (boucle sans raccord)
+#   3. LE CD        images 251 à 346  : le CD tourne sur lui-même (boucle sans raccord)
+#   (à 48 images/s depuis le 20 décembre ; avant : 24 images/s, moitié moins d'images)
 #
 # Ce que fait le script :
 #   - ajoute 3 objets vides (Empty) qui portent l'animation : « Pivot intro » (le tour),
 #     « Charnière intro » (le couvercle : cd door, livret, crochets), « Axe du CD intro » ;
 #   - pose sa propre caméra « Caméra intro » (plus large que celle de boitier_camera.py,
 #     pour que le couvercle ouvert tienne dans l'image), qui glisse pendant l'ouverture ;
-#   - règle le rendu : fond transparent, PNG avec transparence, 24 images/s, sortie dans
-#     teaser/travail/blender/rendus/intro/ (0001.png, 0002.png…).
+#   - règle le rendu : fond transparent, PNG avec transparence, 48 images/s, sortie dans
+#     teaser/travail/blender/rendus/intro-48/ (0001.png, 0002.png…).
 # Il ne déforme ni ne modifie aucune pièce du boîtier : il les accroche à ses objets vides.
 # Relancé, il décroche tout, efface ses objets et recommence.
 #
@@ -29,13 +30,15 @@ import bpy
 from mathutils import Matrix, Vector
 
 # ---------------------------------------------------------------- réglages
-IMAGES_PAR_SECONDE = 24
-TOUR = 72                  # durée d'un tour du boîtier, en images (72 = 3 s)
-OUVERTURE = 30             # durée de l'ouverture du couvercle (30 = 1,25 s)
+# 20 décembre : passé de 24 à 48 images/s (le CD saccadait : 7,5° d'une image à l'autre).
+# Toutes les durées ci-dessous ont été doublées : mêmes vitesses, deux fois plus d'images.
+IMAGES_PAR_SECONDE = 48
+TOUR = 144                 # durée d'un tour du boîtier, en images (144 = 3 s)
+OUVERTURE = 60             # durée de l'ouverture du couvercle (60 = 1,25 s)
 ANGLE_COUVERCLE = 165      # degrés ; 180 = couvercle à plat, à gauche
-CD_ATTENTE = 25            # le CD commence à sortir 25 images après le début de l'ouverture
-CD_SORTIE = 28             # durée de la sortie du CD (il monte et vient au centre)
-TOUR_CD = 48               # durée d'un tour du CD une fois lancé (48 = 2 s)
+CD_ATTENTE = 50            # le CD commence à sortir 50 images (1,04 s) après le début de l'ouverture
+CD_SORTIE = 56             # durée de la sortie du CD (il monte et vient au centre)
+TOUR_CD = 96               # durée d'un tour du CD une fois lancé (96 = 2 s)
 CD_SENS = -1               # -1 = sens des aiguilles d'une montre, vu de face ; 1 = l'inverse
 
 TAILLE_BOITIER = 0.50      # hauteur du boîtier fermé dans l'image (0.5 = la moitié)
@@ -50,7 +53,7 @@ FOCALE = 85
 AFFICHER_LIVRET = True     # le livret (la jaquette) était caché au rendu dans le fichier
 CACHER_DOUBLON = False     # le modèle a 2 couvercles en verre superposés (cd door.028 et .029) ;
                            # True = n'en garder qu'un (pas nécessaire : la jaquette sombre venait des caustiques)
-SORTIE = "//rendus/intro/"
+SORTIE = "//rendus/intro-48/"   # (les images à 24 images/s restent dans rendus/intro/)
 
 MARQUE = "intro"
 NOM_COLLECTION = "Animation intro"

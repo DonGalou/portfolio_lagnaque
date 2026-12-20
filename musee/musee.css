@@ -501,6 +501,26 @@ body {
   transition: opacity var(--lecteur-fondu, 1.2s) ease-in;
 }
 .lecteur-cd.parti { opacity: 0; pointer-events: none; }
+/* le texte façon BIOS (lignes dans LECTEUR, musee.js) : gris clair sur noir, police des vieux PC
+   « Perfect DOS VGA 437 Win » de Zeh Fernando (gratuite, licence dans musee/polices/).
+   Police « bitmap » : nette seulement à 16, 24, 32 px… (multiples de 8). */
+@font-face {
+  font-family: "Perfect DOS VGA 437";
+  src: url("polices/perfect-dos-vga-437-win.ttf") format("truetype");
+  font-display: block;
+}
+.bios {
+  position: absolute;
+  top: 4vh; left: 4vw;
+  margin: 0;
+  color: #c0c0c0;
+  font: 24px/1 "Perfect DOS VGA 437", "Lucida Console", Consolas, monospace;
+  white-space: pre;
+  -webkit-font-smoothing: none;
+}
+.bios-curseur { animation: bios-clignote 1s steps(1) infinite; }
+@keyframes bios-clignote { 50% { visibility: hidden; } }
+@media (max-width: 900px) { .bios { font-size: 16px; } }
 
 /* ---------- Le grain "à l'ancienne" (réglages en haut de musee.js) ----------
    Un carreau de bruit gris (fabriqué par musee.js) répété sur tout l'écran,

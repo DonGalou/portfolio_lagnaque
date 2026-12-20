@@ -154,7 +154,12 @@ description: Code et données du site La Gnaque — musée en point and click (m
   `intro.js` à la racine, réglages `INTRO`, style dans `style.css` sous `.bouton-musee`). Le
   boîtier tourne en haut à droite (sous le logo sur téléphone) à la place du bouton « Entrez dans
   le musée » (gardé si la vidéo manque). Clic : le tour finit ×4, la vidéo grandit jusqu'à remplir
-  l'écran sur fond qui passe au noir, `boite-ouvre` puis `cd-tourne` (2 tours ou un clic), noir, `musee/`.
+  l'écran sur fond qui passe au noir, `boite-ouvre` (ouverture **et** 2 tours du CD ; un clic après
+  `INTRO.cdSorti` entre tout de suite), noir, `musee/`. **20 décembre** : plus de vidéo `cd-tourne`
+  séparée ni de boucle (le changement de vidéo et le retour de boucle faisaient un à-coup) ; vidéos
+  à **48 images/s** (3,5 Mo en .webm, 298 images lues sans perte au test). **Piège** : le noir de fin
+  s'appelle `intro-noir`, car `.noir` est pris par `arrivee.js` (opacité 0) et faisait réapparaître
+  l'accueil. Les `.mp4` de secours sortaient à 25 images/s (source `color` de ffmpeg) : `r=${Ips}`.
   Vidéos à fond transparent dans `images/musee/intro/` (`.webm` VP9 alpha + `.mp4` sur noir),
   faites par `outils/intro_videos.ps1` (numéros d'images = calendrier de `boitier_animation.py`).
   Petite fenêtre = x 30-70 %, y 20-80 % de la vidéo. Retour arrière : tout se remet (`pageshow`).
@@ -166,6 +171,11 @@ description: Code et données du site La Gnaque — musée en point and click (m
   `LECTEUR` : `duree` 4 s, `fondu` 1,2 s) garde l'écran noir `#lecteur-cd` (z-index 40) pendant que le
   hall se charge pour de vrai, puis fondu. Arrivée directe sur `/musee/` : l'écran est retiré aussitôt.
   Il appelle `Son.essayerSansGeste()` + `Son.jouer("lecteur")` (skill `musee-son`).
+  **Texte façon BIOS** (20 décembre, « trop vide » sans le son) : `LECTEUR.lignes` (moment, texte),
+  compteur de mémoire `{MEMOIRE}` (par `setTimeout`, pas `requestAnimationFrame` : figé si l'onglet
+  est caché), tiret qui clignote ; noir porté à 4,5 s. Police **Perfect DOS VGA 437 Win** (Zeh
+  Fernando, gratuite, vente interdite ; `musee/polices/` + licence), nette seulement en multiples de
+  8 px : 24 px, 16 px sous 900 px de large.
   **Piège** : l'id `lecteur` existe déjà (lecteur vidéo / diaporama de la fenêtre vidéo, `.lecteur`
   dans le CSS) ; le 1er essai l'a visé par erreur. Toujours chercher un id avant d'en créer un.
 - **Curseurs d'époque** (20 décembre, musée seulement : le classique garde la souris normale), trois

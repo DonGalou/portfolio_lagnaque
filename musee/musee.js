@@ -1374,15 +1374,54 @@ const chargementOeuvres = fetch("../data/projets.json", { cache: "no-cache" })
 // pendant que le hall se charge pour de vrai dessous ; puis il s'efface en fondu.
 // Seulement quand on arrive de l'intro (intro.js pose le repère « musee-lecteur »).
 const LECTEUR = {
-  duree: 4,          // secondes de noir, au moins (le hall chargé ou pas)
-  fondu: 1.2         // secondes du fondu vers le hall
+  duree: 4.5,        // secondes de noir, au moins (le hall chargé ou pas)
+  fondu: 1.2,        // secondes du fondu vers le hall
+  // le texte façon BIOS, en haut à gauche : [moment d'apparition en secondes, texte]
+  // « {MEMOIRE} » = le compteur de mémoire qui défile jusqu'à memoire Ko
+  memoire: 8192,
+  lignes: [
+    [0.15, "Musée La Gnaque BIOS v1.95   (C) 1995 La Gnaque"],
+    [0.45, ""],
+    [0.55, "Processeur : Pentium 75 MHz"],
+    [0.75, "Test mémoire : {MEMOIRE} Ko"],
+    [2.0,  ""],
+    [2.05, "Détection des lecteurs..."],
+    [2.5,  "  Lecteur D: : CD-ROM 4x ........ trouvé"],
+    [3.0,  "Lecture du disque..."],
+    [3.5,  "Chargement de MUSEE.EXE"]
+  ]
 };                   // (le sablier : musee.css, « Les souris d'époque »)
+
+// écrit les lignes une à une, le compteur de mémoire défile, un curseur clignote à la fin
+function ecrireBios(bloc) {
+  const pre = document.createElement("pre");
+  pre.className = "bios";
+  const curseur = document.createElement("span");
+  curseur.className = "bios-curseur";
+  curseur.textContent = "_";
+  bloc.append(pre);
+  LECTEUR.lignes.forEach(([t, texte]) => setTimeout(() => {
+    const ligne = document.createElement("div");
+    ligne.textContent = texte.replace("{MEMOIRE}", "0") || " ";
+    pre.append(ligne);
+    pre.append(curseur);                       // le curseur suit la dernière ligne
+    if (!texte.includes("{MEMOIRE}")) return;
+    const debut = performance.now(), duree = 1000;
+    (function compter() {
+      const k = Math.min(1, (performance.now() - debut) / duree);
+      const ko = Math.floor(LECTEUR.memoire * k / 64) * 64;
+      ligne.textContent = texte.replace("{MEMOIRE}", ko) + (k === 1 ? " OK" : "");
+      if (k < 1) setTimeout(compter, 30);      // (pas requestAnimationFrame : figé si l'onglet est caché)
+    })();
+  }, t * 1000));
+}
 const lecteur = $("lecteur-cd");
 let depuisIntro = false;
 try { depuisIntro = sessionStorage.getItem("musee-lecteur") === "1"; sessionStorage.removeItem("musee-lecteur"); } catch (e) {}
 let finLecteur = Promise.resolve();
 if (lecteur && depuisIntro) {
   lecteur.style.setProperty("--lecteur-fondu", LECTEUR.fondu + "s");
+  ecrireBios(lecteur);
   Son.essayerSansGeste();
   Son.jouer("lecteur");
   finLecteur = new Promise(r => setTimeout(r, LECTEUR.duree * 1000));
