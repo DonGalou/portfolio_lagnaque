@@ -53,7 +53,7 @@ FOCALE = 85
 AFFICHER_LIVRET = True     # le livret (la jaquette) était caché au rendu dans le fichier
 CACHER_DOUBLON = False     # le modèle a 2 couvercles en verre superposés (cd door.028 et .029) ;
                            # True = n'en garder qu'un (pas nécessaire : la jaquette sombre venait des caustiques)
-SORTIE = "//rendus/intro-48/"   # (les images à 24 images/s restent dans rendus/intro/)
+SORTIE = "//rendus/intro-48/"   # (l'ancien rendu à 24 images/s, rendus/intro/, supprimé le 20 décembre)
 
 MARQUE = "intro"
 NOM_COLLECTION = "Animation intro"

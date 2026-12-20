@@ -1,6 +1,6 @@
 ﻿# La Gnaque — fabrique les vidéos de l'intro du musée à partir du rendu de Blender
 #
-# Le rendu : teaser/travail/blender/rendus/intro/0001.png … (outils/blender/boitier_animation.py).
+# Le rendu : teaser/travail/blender/rendus/intro-48/0001.png … (outils/blender/boitier_animation.py).
 # À lancer depuis le dossier du site :   powershell -File outils/intro_videos.ps1
 # Résultat dans images/musee/intro/ : pour chaque morceau, un .webm (VP9 avec transparence,
 # Chrome, Firefox, Edge) et un .mp4 sur fond noir (navigateurs qui ne lisent pas le .webm).
@@ -10,8 +10,8 @@
 #   rejouée pour chaque tour de plus. Les numéros sont ceux qu'affiche la console de Blender
 #   ([intro] tour 1-144, ouverture 145-250, CD en boucle 251-346) : si tu changes les durées
 #   dans Blender, reporte-les dans $Tour, $DebutCd et $Derniere ci-dessous.
-# Depuis le 20 décembre : 48 images/s, rendu dans rendus/intro-48/ (l'ancien, à 24, dans rendus/intro/ :
-#   pour le refaire, -Rendus ..\teaser\travail\blender\rendus\intro -Ips 24 et les anciens numéros 72 / 126 / 173).
+# Depuis le 20 décembre : 48 images/s, rendu dans rendus/intro-48/ (l'ancien rendu à 24, rendus/intro/,
+#   supprimé le 20 décembre ; ses numéros étaient 72 / 126 / 173).
 
 param(
   [string]$Rendus = "..\teaser\travail\blender\rendus\intro-48",

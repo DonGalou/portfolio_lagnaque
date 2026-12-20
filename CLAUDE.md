@@ -74,7 +74,7 @@ classique comme « mode classique ».
   `boitier_cd.py` + `boitier_studio.py` (reflets de studio) : argent qui brille enfin.
   **Animation de l'intro (7 décembre, codée, rendu à faire par lui)** : `outils/blender/boitier_animation.py`
   (**48 images/s depuis le 20 décembre** : tour 1-144, ouverture 145-250, CD en boucle 251-346, sortie
-  `teaser/travail/blender/rendus/intro-48/` ; l'ancien rendu à 24 reste dans `rendus/intro/`)
+  `teaser/travail/blender/rendus/intro-48/` ; l'ancien rendu à 24 mis à la Corbeille le 20 décembre)
   → `outils/intro_videos.ps1` → `images/musee/intro/*.webm/.mp4` → `intro.js` : **sur l'accueil du site
   classique**, le boîtier qui tourne remplace le bouton du musée ; au clic il s'ouvre en grand, puis `musee/` (skill `musee-site`).
   **Rendu par lui et vidéos faites le 7 décembre** (1920, ~1,9 Mo en .webm), testé sur l'accueil : marche. **Commité le 7 décembre.**
@@ -85,8 +85,9 @@ classique comme « mode classique ».
   Leçon : une image qui mélange photo floue, tableau et rendu 3D fait montage. Détails : skill `musee-blender`.
 - **Commité le 7 décembre** : l'entrée en CD-ROM (scripts du boîtier, vidéos, `intro.js`) et la télé
   Komet de la salle d'une œuvre. **Restent hors de Git** (trop lourds pour le dépôt public) :
-  `travail/sources/Nouveau dossier/` (205 Mo, photos de la Komet), `hubert-robert-grande-galerie.jpg`
-  (26 Mo). Restes d'essais à supprimer s'il veut : `travail/blender/musee-logo.blend`, `salle-hall-jaquette.blend`.
+  `travail/sources/photos-komet/` (205 Mo, ex-« Nouveau dossier »), `hubert-robert-grande-galerie.jpg`
+  (26 Mo), `travail/after effects/`, `travail/blender/rendus/`, `télécommande-main.blend` : tous dans le
+  `.gitignore` depuis le **rangement du 20 décembre** (restes d'essais mis à la Corbeille ce jour-là).
 - Branche **`essais/planche-style`**, 51 commits au-dessus de `main` (dernier `24bb34b`, 18 décembre),
   **tout est poussé sur GitHub** (18 décembre). L'aperçu Cloudflare
   `essais-planche-style.portfolio-lagnaque.pages.dev` (pour les testeurs) a le son, l'entrée en CD-ROM,
@@ -220,7 +221,6 @@ classique comme « mode classique ».
    **18 décembre (commité, poussé)** : l'image de la télé, jugée « cheap », est **découpée à la forme
    du tube** (lue dans le trou du PNG détouré), ombre du cadre sur le verre, reflet, image floue et
    délavée, lignes douces ; **neige au zapping** (skill `musee-site`).
-   À supprimer s'il veut : anciens essais `telecommande_ajuster_main.py`, `telecommande_pouce.py`.
 
 Questions ouvertes : esthétique de la fenêtre du pupitre, tri « Sélection », texte de présentation
 (skill `musee-site`).

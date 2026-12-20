@@ -283,8 +283,8 @@ Fichier : `travail/blender/télécommande-main.blend` (accent dans le nom). Scri
    `PAUME_CENTRE`, `PAUME_VERS`, `PLIAGE_MAX` (poignet ≤ 25°, torsion corrigée par `pole_angle`),
    `BOUTS`, `DOIGTS` (`"a_la_main"` fige les doigts pour les plier soi-même), `CADRER_LA_MAIN`,
    `ANTI_TRAVERSEE` (petite recherche), `CONTACT` (Shrinkwrap « Outside » : il a trouvé ça
-   **pire**, laissé à False). `telecommande_ajuster_main.py` et `telecommande_pouce.py` = anciens
-   essais, remplacés par celui-ci (à supprimer).
+   **pire**, laissé à False). Les anciens essais
+   `telecommande_ajuster_main.py` et `telecommande_pouce.py` ont été supprimés le 20 décembre.
 Ce qu'il a validé : cadrage de la télécommande (partie 1), poignet droit et paume sous la
 télécommande (« parfait »). **Pente réglée (10 décembre)** : ce n'était pas l'os du pouce mais la
 **peau entre pouce et index** (pondérée sur `finger1-2.R`) tendue à travers le coin ; fix =

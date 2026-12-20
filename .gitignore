@@ -19,3 +19,11 @@ travail/sources/photos-vieille-branche/
 
 # Originaux des images avant allègement en WebP (outils/alleger_images.ps1)
 travail/sources/originaux-images/
+
+# Fichiers de travail lourds ou bruts, gardés sur le disque mais pas dans le dépôt public (rangement du 20 décembre)
+travail/sources/photos-komet/
+travail/sources/tableaux/hubert-robert-grande-galerie.jpg
+travail/sources/boutique/vizn-sol-invictus-tile.png
+travail/after effects/
+travail/blender/rendus/
+travail/blender/télécommande-main.blend
