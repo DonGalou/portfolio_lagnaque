@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boutique — La Gnaque</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a href="index.html"><img src="images/logo.png" alt="Logo La Gnaque" class="logo"></a>
+  </header>
+
+  <!-- la boutique du site classique : les mêmes t-shirts que celle du musée
+       (data/boutique.json), tout est rempli par boutique.js -->
+  <main class="boutique-page">
+    <a href="index.html" id="retour">← Accueil</a>
+    <div id="boutique"></div>
+  </main>
+
+  <!-- pied de page (le même sur toutes les pages du site classique) -->
+  <footer class="pied">
+    <a href="mailto:contact@lagnaque.fr">contact@lagnaque.fr</a>
+    <a href="https://www.instagram.com/la_gnaque/" target="_blank" rel="noopener">Instagram</a>
+    <a href="boutique.html">Boutique</a>
+    <a href="mentions.html">Mentions légales et crédits</a>
+    <span>© La Gnaque · Toulouse</span>
+  </footer>
+
+  <script src="donnees.js"></script>
+  <script src="boutique.js"></script>
+</body>
+</html>

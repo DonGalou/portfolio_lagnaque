@@ -60,8 +60,11 @@ const PLAN_SALLES = {
   "niemar":          [1, 0],
   "vieille-branche": [2, 0]
 };
-// La boutique (clic sur le portant de l'accueil) : les t-shirts, écrits ici à la main.
+// La boutique (clic sur le portant de l'accueil) : les t-shirts sont dans data/boutique.json,
+// le même fichier que la page boutique.html du site classique (on écrit une fois, ça va partout).
 // Photos dans images/musee/boutique/ (carrées de préférence, ~1000 × 1000, en .jpg).
+// Dans le fichier : "ouverte" (false = « BIENTÔT ! », les t-shirts restent prêts, cachés ;
+// true = on les montre) et "tshirts", une liste où chaque t-shirt a :
 //   nom     : le nom du t-shirt
 //   photos  : une ou plusieurs photos (la première sert de vignette)
 //   couleurs: (à la place de photos) les versions du t-shirt, chacune avec ses photos :
@@ -74,23 +77,9 @@ const PLAN_SALLES = {
 // « Commander » ouvre un mail tout prêt vers CONTACT_MAIL : pas de paiement sur le site.
 // Plus aucun t-shirt dans la liste = la fenêtre affiche BOUTIQUE_VIDE.
 const DOSSIER_BOUTIQUE = "../images/musee/boutique/";
-const BOUTIQUE = [
-  { nom: "T-shirt exemple",                       // EXEMPLE, à remplacer par les vrais
-    couleurs: [
-      { nom: "Noir et blanc", fond: "#000", encre: "#fff",      // t-shirt noir, impression blanche
-        photos: ["exemple-noir-face.jpg", "exemple-noir-dos.jpg"] },
-      { nom: "Blanc et noir", fond: "#fff", encre: "#000",      // t-shirt blanc, impression noire
-        photos: ["exemple-blanc-face.jpg", "exemple-blanc-dos.jpg"] }
-    ],
-    prix: "",
-    tailles: ["S", "M", "L", "XL"],
-    texte: "Exemple à remplacer : la couleur, la matière, ce qui est imprimé devant et derrière.",
-    nouveau: true }
-];
+const BOUTIQUE = [];           // rempli au démarrage par data/boutique.json
+let BOUTIQUE_OUVERTE = false;  // idem ("ouverte" du fichier)
 const BOUTIQUE_VIDE = "Bientôt ici : les t-shirts du collectif.";
-// false = la boutique affiche « BIENTÔT ! » (les t-shirts ci-dessus restent prêts, cachés) ;
-// true = elle montre les t-shirts.
-const BOUTIQUE_OUVERTE = false;
 
 // Les calques de l'accueil : des photos détourées, en 1920 × 1080 comme le rendu,
 // chacune déjà à sa place (fichiers de travail dans travail/photoshop/hall.psd et travail/sources/hall/).
@@ -1338,6 +1327,12 @@ const chargementOeuvres = fetch("../data/projets.json", { cache: "no-cache" })
       return { ...p, slug: slug(p.titre), video: urlYoutube(p.video), equipe, roles, disciplines };
     });
   })
+  .catch(() => {});
+
+// la boutique : les t-shirts et « ouverte » (fichier introuvable = « BIENTÔT ! »)
+fetch("../data/boutique.json", { cache: "no-cache" })
+  .then(r => r.json())
+  .then(d => { BOUTIQUE.push(...(d.tshirts || [])); BOUTIQUE_OUVERTE = d.ouverte === true; })
   .catch(() => {});
 
 // ---------- Le grain ----------

@@ -1,0 +1,26 @@
+{
+  "ouverte": false,
+  "tshirts": [
+    {
+      "nom": "T-shirt exemple",
+      "couleurs": [
+        {
+          "nom": "Noir et blanc",
+          "fond": "#000",
+          "encre": "#fff",
+          "photos": ["exemple-noir-face.jpg", "exemple-noir-dos.jpg"]
+        },
+        {
+          "nom": "Blanc et noir",
+          "fond": "#fff",
+          "encre": "#000",
+          "photos": ["exemple-blanc-face.jpg", "exemple-blanc-dos.jpg"]
+        }
+      ],
+      "prix": "",
+      "tailles": ["S", "M", "L", "XL"],
+      "texte": "Exemple à remplacer : la couleur, la matière, ce qui est imprimé devant et derrière.",
+      "nouveau": true
+    }
+  ]
+}

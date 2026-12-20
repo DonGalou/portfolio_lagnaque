@@ -130,7 +130,12 @@ description: Code et données du site La Gnaque — musée en point and click (m
     inert et sons comme les autres fenêtres), **plein écran** dans une fenêtre d'ordi Windows 98
     (`.ordi`, barre bleue dégradée). Pas de « Retour au musée » : **_** réduit (bouton
     `#boutique-tache` en bas au milieu, qui rouvre la page telle quelle), **×** ferme (son choix).
-  - **Données en dur** (pas dans `/admin`, son choix) en haut de `musee.js` : `BOUTIQUE` (nom,
+  - **Données partagées** (20 décembre, branche `essais/boutique-classique`) : `data/boutique.json`
+    (`ouverte` + `tshirts`), lu par le musée **et** par `boutique.html` / `boutique.js` du classique
+    (sobre, comme la page projet ; `?apercu` pour la voir ouverte). Liens « Boutique » **toujours
+    visibles** (son choix) : bouton en haut à gauche de l'accueil (`.bouton-boutique`, miroir du
+    musée) + pied de page ; fermée = la page dit « bientôt ». Pas encore dans `/admin` (à lui de dire).
+    Avant : en dur en haut de `musee.js` : `BOUTIQUE` (nom,
     `photos` ou `couleurs: [{ nom, fond, encre, photos }]`, prix vide = « Prix sur demande »,
     tailles, texte, `nouveau`), dossier `images/musee/boutique/`. **`BOUTIQUE_OUVERTE = false`** =
     page « BIENTÔT ! » (`BOUTIQUE_VIDE` dessous) ; les t-shirts restent prêts, cachés.

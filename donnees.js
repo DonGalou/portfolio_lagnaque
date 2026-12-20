@@ -59,3 +59,10 @@ async function chargerProjets() {
   });
   return resultat;
 }
+
+// site classique : les liens « Boutique » (pied de page, bouton en haut à gauche de l'accueil)
+// sont toujours là ; boutique fermée ("ouverte": false dans data/boutique.json) = la page dit
+// « bientôt ». Avec ?apercu dans l'adresse, ils mènent à la boutique telle qu'elle sera ouverte.
+if (new URLSearchParams(location.search).has("apercu")) {
+  document.querySelectorAll('a[href="boutique.html"]').forEach(a => { a.href = "boutique.html?apercu"; });
+}
