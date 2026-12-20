@@ -203,7 +203,10 @@ classique comme « mode classique ».
    et jeton d'accès : abandonnés, jeton supprimé. Reste : voir le **premier vrai enregistrement** d'un
    membre arriver sur lagnaque.fr (il le fait faire **le lundi 21 décembre**). Chaque enregistrement = un commit sur `main`. Désormais : travailler
    sur une branche, `git pull` sur `main` avant chaque fusion (le `/admin` écrit sur `main`).
-   Cloudflare garde `style.css` et les `.js` 4 h en cache : après une mise à jour, Ctrl + F5.
+   Cloudflare garde `style.css` et les `.js` 4 h en cache : depuis le 20 décembre, chaque page les
+   appelle avec un numéro de version (`style.css?v=20261220`, aussi `transition.js` dans `index.html`
+   et `arrivee.js` dans `membre.js`) ; **à chaque retouche d'un .css ou .js, changer ce numéro partout**
+   (même date pour tous, ex. `?v=20261221`).
 
 9. ~~Refonte du site classique~~ (faite le 8 décembre). ~~Carrousel des derniers projets sur
    l'accueil~~ (10 décembre, commité). ~~Texte de présentation de l'accueil~~ (20 décembre, choisi
