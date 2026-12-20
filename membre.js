@@ -32,7 +32,7 @@ function trier(liste, mode) {
 // lance l'animation d'arrivée une fois les projets affichés
 function lancerArrivee() {
   const s = document.createElement("script");
-  s.src = "arrivee.js?v=20261220";
+  s.src = "arrivee.js?v=20261221";
   document.body.appendChild(s);
 }
 

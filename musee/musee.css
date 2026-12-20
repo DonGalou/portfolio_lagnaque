@@ -116,6 +116,18 @@ body {
   transition: opacity .25s;
 }
 .calques img.halo.brille { opacity: 1; }
+/* l'ombre de la Komet sur le mur du fond (la photo détourée n'en a pas) : une ombre douce,
+   un peu vers la droite et le bas. Tailles en part de la hauteur de la scène (comme le
+   rendu), pour rester la même sur tous les écrans. Réglages : --ombre-tele-*. */
+.calques img:not(.halo)[src*="salle-modele-tele"] {
+  --u: calc(max(100dvh, 100vw / 1.7778) / 100);   /* 1 % de la hauteur de la scène */
+  --ombre-tele-x: 1.6;      /* décalage vers la droite */
+  --ombre-tele-y: 1.3;      /* décalage vers le bas */
+  --ombre-tele-flou: 1.8;
+  --ombre-tele-couleur: rgba(40, 25, 5, .55);
+  filter: drop-shadow(calc(var(--u) * var(--ombre-tele-x)) calc(var(--u) * var(--ombre-tele-y))
+                      calc(var(--u) * var(--ombre-tele-flou)) var(--ombre-tele-couleur));
+}
 
 /* ---------- Les zones cliquables (positions en %, posées par musee.js) ---------- */
 .zones { position: absolute; inset: 0; }
