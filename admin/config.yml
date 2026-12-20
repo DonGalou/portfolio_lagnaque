@@ -60,7 +60,7 @@ collections:
                 widget: "select"
                 multiple: true
                 required: false
-                options: ["Film", "Clip", "Photo", "Musique", "Sculpture", "Habits", "Peinture", "Écriture", "Performance", "Site web", "Affiche", "Modèle 3D"]
+                options: ["Film", "Clip", "Photo", "Musique", "Sculpture", "Habits", "Peinture", "Graff", "Écriture", "Performance", "Site web", "Affiche", "Modèle 3D"]
               - {label: "Durée (ex : 3:24 — films et musique seulement)", name: "duree", widget: "string", required: false}
               - {label: "Année", name: "date", widget: "string"}
               - {label: "Date de tri (ex: 2026-05)", name: "dateTri", widget: "string"}

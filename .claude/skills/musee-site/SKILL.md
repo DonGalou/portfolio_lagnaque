@@ -35,7 +35,7 @@ description: Code et données du site La Gnaque — musée en point and click (m
   Puces : étoile chromée `puce.png` 48 × 48 affichée en 24 (`outils/blender/puce_etoile.py`).
 - **Tri des œuvres** dans la colonne de la fenêtre « Ses travaux » : menus déroulants Trier
   (récents / anciens / longs / courts) et Rôle, liste Discipline (visible dès 2 disciplines).
-- Disciplines : Film, Clip, Photo, Musique, Sculpture, Habits, Peinture, Écriture, Performance,
+- Disciplines : Film, Clip, Photo, Musique, Sculpture, Habits, Peinture, Graff, Écriture, Performance,
   Site web, Affiche, Modèle 3D. Rôles : Réalisation, Cadrage, Montage, Étalonnage, Son, Musique,
   Jeu, Stylisme, Photographie, Écriture, Graphisme, Développement web, Modélisation 3D.
 
