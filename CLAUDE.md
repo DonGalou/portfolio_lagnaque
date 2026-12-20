@@ -93,7 +93,8 @@ classique comme « mode classique ».
   `essais-planche-style.portfolio-lagnaque.pages.dev` (pour les testeurs) a le son, l'entrée en CD-ROM,
   la refonte du classique, le carrousel, la télé avec la télécommande, la boutique (« BIENTÔT ! »).
   **19 décembre : fusionnée dans `main` et poussée, le musée est en ligne** (ancien site : tags `site-simple` / `avant-musee`).
-- **`main` = lagnaque.fr, dernier commit `cd3421a` (20 décembre), tout est poussé.** Le 20 décembre,
+- **`main` = lagnaque.fr, dernier commit `70c0caf` (20 décembre : ombre CSS de la Komet sur le mur,
+  `--ombre-tele-*` dans `musee.css`, gardée telle quelle ; version `?v=20261221`), tout est poussé.** Le 20 décembre,
   petites retouches faites directement sur `main` avec son accord (après `git fetch` + avance rapide) :
   texte de l'accueil (`1abfdd3`), écran du lecteur et curseurs d'époque (`cd3421a`, skill `musee-site`).
 - **Boutique du portant (18 décembre, commitée `24bb34b` et poussée ; skill `musee-site`)** : clic
