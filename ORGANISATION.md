@@ -50,6 +50,8 @@
 | `outils/serveur-local.js` | pour voir le site sur ton ordinateur : `node outils/serveur-local.js` |
 | `essais/` | les anciennes pages d'essai (planche de style, squelette, choix des polices), pas liées au site |
 | `_redirects` | réglage de Cloudflare : empêche d'ouvrir les fichiers de travail sur lagnaque.fr |
+| `functions/sitemap.xml.js` | Cloudflare fabrique avec lui le plan du site pour Google (`lagnaque.fr/sitemap.xml`), d'après `data/` : rien à mettre à jour |
+| `robots.txt` | indique à Google où est ce plan |
 
 ## À côté du dossier du site (sur ton ordinateur seulement)
 

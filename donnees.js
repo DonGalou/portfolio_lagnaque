@@ -37,6 +37,7 @@ function lienSur(url) {
 }
 
 // "Aftermovie Ginesta" -> "aftermovie-ginesta" (sert d'identifiant dans les adresses)
+// la même dans functions/sitemap.xml.js : à changer aux deux endroits
 function slug(texte) {
   return String(texte ?? "")
     .normalize("NFD")
