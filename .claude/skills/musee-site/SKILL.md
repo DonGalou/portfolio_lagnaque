@@ -12,7 +12,7 @@ description: Code et données du site La Gnaque — musée en point and click (m
   vidéo YouTube en grand au clic (pas de YouTube incrusté dans le décor, il n'aimait pas).
 - **Téléphone** (choisi le 17 novembre) : un seul rendu par salle ; tenu droit, on fait **glisser
   la scène du doigt** (`--decalage`, « Glisser du doigt » dans `musee.js`, toucher seulement,
-  la souris ne change rien), indice `#glisser` « ◀ glisse pour regarder autour ▶ » jusqu'au
+  la souris ne change rien), indice `#glisser` « glisse pour regarder autour » (sans flèches ni clignotement, tablette seulement) jusqu'au
   premier glisser. Pas de 2e rendu « bigo ».
 - Une œuvre à plusieurs membres apparaît chez chacun ; une seule salle d'œuvre ; Retour se
   souvient d'où l'on vient ; noms de l'équipe cliquables sur le cartel.
@@ -287,8 +287,11 @@ description: Code et données du site La Gnaque — musée en point and click (m
 - Son avis : « horrible à utiliser » tenu droit (un quart de la salle visible). Remplace le glisser du 17 novembre.
 - **Tenu droit** (`telDroit` dans `musee.js` = la même condition que dans `musee.css`, changer les deux) : `.cadre` 16/9
   sous la barre ; hall = salle entière + `#commandes` (`afficherCommandes` : salles, boutique, entrées de `MENU`) ; membre =
-  `loupe` du lieu (zoom et point centré), cartel réduit au projet, grande télécommande (touches ~46 px).
-- **Couché** : comme avant, télécommande agrandie. Tablette et ordinateur : inchangés (`.cadre` = `display: contents`).
+  `loupe` du lieu (zoom et point centré), puis `#projets-tel` (`afficherProjetsTel`) : ses projets, sans cartel.
+- **Couché** : grande image, projets à droite. Tablette et ordinateur : inchangés (`.cadre` = `display: contents`), sauf :
+- **Pas de télécommande sur téléphone** (« vaut mieux pas »), essayée en grand puis retirée ; elle reste sur ordinateur.
+- Mot « Ici, c'est la petite visite… » dans le hall (`MOT_TELEPHONE`) : faire comprendre que c'est mieux sur PC.
+- **Flèches vertes ▼ qui clignotent : retirées partout** (« ça nous sort du truc »), ne pas les remettre.
 
 ## Voir le site
 

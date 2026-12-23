@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/images/icone.png">
   <link rel="apple-touch-icon" href="/images/icone.png">
-  <link rel="stylesheet" href="musee.css?v=20261228">
+  <link rel="stylesheet" href="musee.css?v=20261229">
 </head>
 <body>
 
@@ -63,6 +63,8 @@
 
   <!-- téléphone tenu droit : dans le hall, les gros boutons sous le petit écran (musee.js, « Les commandes ») -->
   <nav class="commandes" id="commandes" aria-label="Le musée" hidden></nav>
+  <!-- téléphone : dans la salle d'un membre, ses projets à la place de la télécommande -->
+  <section class="projets-tel" id="projets-tel" aria-label="Ses projets" hidden></section>
 
   <!-- la plaque du lieu (nom de la salle, ou cartel de l'œuvre) -->
   <aside class="plaque" id="plaque" hidden></aside>
@@ -81,8 +83,7 @@
   <div class="telecommande" id="telecommande" role="group" aria-label="Télécommande" hidden>
     <img class="tc-image" id="tc-image" src="../images/musee/telecommande/main-1.png" alt="">
     <button class="tc-zone tc-choisir" id="tc-choisir" aria-label="OK : choisir">
-      <span class="etiquette" aria-hidden="true">OK</span>
-      <span class="indice" id="tc-indice" aria-hidden="true">▼</span></button>
+      <span class="etiquette" aria-hidden="true">OK</span></button>
     <button class="tc-zone tc-avant" id="tc-avant" aria-label="Chaîne précédente">
       <span class="etiquette" aria-hidden="true">◀ Chaîne</span></button>
     <button class="tc-zone tc-apres" id="tc-apres" aria-label="Chaîne suivante">
@@ -91,7 +92,7 @@
   </div>
 
   <!-- téléphone tenu droit : on peut faire glisser la salle (musee.js, "Glisser du doigt") -->
-  <div class="glisser" id="glisser" aria-hidden="true" hidden>◀ glisse pour regarder autour ▶</div>
+  <div class="glisser" id="glisser" aria-hidden="true" hidden>glisse pour regarder autour</div>
 
   <!-- la fenêtre du pupitre (façon page perso des années 90) -->
   <div class="fenetre-fond" id="fenetre-liste" hidden>
@@ -160,8 +161,8 @@
   <!-- le grain "à l'ancienne", par-dessus tout l'écran (musee.js, "Le grain") -->
   <div class="grain" id="grain" aria-hidden="true"></div>
 
-  <script src="../donnees.js?v=20261228"></script>
-  <script src="son.js?v=20261228"></script>
-  <script src="musee.js?v=20261228"></script>
+  <script src="../donnees.js?v=20261229"></script>
+  <script src="son.js?v=20261229"></script>
+  <script src="musee.js?v=20261229"></script>
 </body>
 </html>

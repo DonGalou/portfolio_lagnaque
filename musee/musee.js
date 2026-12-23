@@ -272,12 +272,9 @@ const typeZone = nom => nom.replace(/\.\d+$/, "");
 
 // crée les zones cliquables : seulement celles pour lesquelles le lieu a une action.
 //   actions    : { Ecran: { etiquette, oeuvre, faire }, Pupitre: { etiquette, faire }, ... }
-//   principale : liste de types ; la première zone trouvée reçoit le petit ▼ clignotant
-function construireZones(zones, actions, principale) {
+function construireZones(zones, actions) {
   const conteneur = $("zones");
   conteneur.innerHTML = "";
-  const presents = Object.keys(zones).map(typeZone);
-  const indice = principale.find(t => presents.includes(t) && actions[t]);
   Object.entries(zones).forEach(([nom, z]) => {
     const type = typeZone(nom);
     const a = actions[type];
@@ -310,9 +307,6 @@ function construireZones(zones, actions, principale) {
       img.onload = () => img.classList.add("prete");
       img.src = "../" + (a.oeuvre.imageEcran || a.oeuvre.image);
       div.append(img, Object.assign(document.createElement("div"), { className: "ecran-lignes" }));
-    }
-    if (type === indice) {
-      div.insertAdjacentHTML("beforeend", `<span class="indice" aria-hidden="true">▼</span>`);
     }
     const bouton = document.createElement("button");
     bouton.className = "zone-bouton";
@@ -424,7 +418,7 @@ let declencheur = null;
 
 // tant qu'une fenêtre est ouverte, le reste de la page est inactif ("inert") :
 // le clavier (Tab) et les lecteurs d'écran restent dans la fenêtre
-const arrierePlan = () => [scene, $("commandes"), $("plaque"), $("telecommande"), document.querySelector(".barre"),
+const arrierePlan = () => [scene, $("commandes"), $("projets-tel"), $("plaque"), $("telecommande"), document.querySelector(".barre"),
                            document.querySelector(".ciel")];
 function figerArrierePlan(fige) {
   arrierePlan().forEach(el => { if (el) el.inert = fige; });
@@ -524,12 +518,14 @@ $("menu-fenetre").onclick = e => {
 
 // ---------- Les commandes (téléphone tenu droit, dans le hall) ----------
 // Sous le petit écran : une salle par membre, puis les mêmes entrées que le menu et la boutique.
+const MOT_TELEPHONE = `Ici, c'est la petite visite. Pour voir le musée <strong>en grand</strong>,
+  ouvre <strong>lagnaque.fr</strong> sur un ordinateur.`;
 function afficherCommandes(montrer) {
   const nav = $("commandes");
   nav.hidden = !montrer;
   if (!montrer) return;
   const bouton = (nom, i) => `<button data-menu="${i}">${echapper(nom)}</button>`;
-  nav.innerHTML = Object.values(membresParSlug).map(m =>
+  nav.innerHTML = `<p>${MOT_TELEPHONE}</p>` + Object.values(membresParSlug).map(m =>
       `<a class="large" href="#${m.slug}"><small>Salle ${nn(m.numero)}</small>${echapper(m.nom)}</a>`).join("")
     + `<button data-boutique>La boutique</button>`
     + MENU.map((e, i) => e.nom === "Accueil" ? ""
@@ -541,6 +537,30 @@ $("commandes").onclick = e => {
   if (!b) return;
   if ("boutique" in b.dataset) ouvrirBoutique();
   else MENU[b.dataset.menu].faire(b);
+};
+
+// Dans la salle d'un membre, sur téléphone : ses projets à la place de la télécommande (sa demande,
+// 24 décembre ; affiché ou non par musee.css). Un appui met le projet sur la télé et l'ouvre.
+function afficherProjetsTel(m) {
+  const liste = $("projets-tel");
+  liste.hidden = !m;
+  liste.scrollTop = 0;
+  if (!m) { liste.innerHTML = ""; return; }
+  const avec = o => Object.keys(o.equipe).filter(id => id !== m.id).map(id => membreParId(id)?.nom).filter(Boolean);
+  liste.innerHTML = `<p class="projets-role">${echapper(m.role)}</p>` + (oeuvresDe(m).map((o, i) => `
+    <button class="vignette" data-chaine="${i}">
+      <img src="../${echapper(o.image)}" alt="" loading="lazy" decoding="async">
+      <span>${echapper(o.titre)}</span>
+      <small>${[o.date, typeDe(o), o.duree].filter(Boolean).map(echapper).join(" — ")}</small>
+      ${avec(o).length ? `<small>avec ${echapper(avec(o).join(", "))}</small>` : ""}
+    </button>`).join("") || `<p class="vide">Cette salle attend encore ses premières œuvres.</p>`);
+}
+$("projets-tel").onclick = e => {
+  const b = e.target.closest("[data-chaine]");
+  if (!b) return;
+  const i = Number(b.dataset.chaine);
+  if (i !== tele.n) allumerChaine(i, "zappe");
+  ouvrirOeuvre(tele.chaines[i]);
 };
 
 // ---------- La fenêtre "Ses travaux" : trier et filtrer dans la colonne ----------
@@ -1021,7 +1041,6 @@ function lieuAccueil() {
     retour: null,
     classique: "../index.html",
     plaque: null,
-    principale: ["Accueil", "Pupitre", "Plan"],
     calques: CALQUES_HALL.map(c => ({ ...c, fichier: DOSSIER_HALL + c.fichier,
       zone: !TABLEAUX_CLIQUABLES && c.zone?.startsWith("Tableau") ? null : c.zone })),
     cadrage: CADRAGE_HALL,
@@ -1052,7 +1071,6 @@ function lieuMembre(m, depart) {
     retour: "#",
     classique: `../membre.html?id=${encodeURIComponent(m.id)}`,
     plaque: plaqueMembre(m),
-    principale: [],   // pas de ▼ : la main qui tient la télécommande suffit
     modele: MODELE_MEMBRE,
     cadrage: 56,      // téléphone couché, tablette : la vue s'ouvre entre la télé et la télécommande
     loupe: { zoom: 1.7, x: 50, y: 58 },   // téléphone droit : la Komet en gros dans le petit écran
@@ -1238,11 +1256,9 @@ const APPUI_MS = 500;
 const POSES = { choisir: 2, avant: 3, apres: 4 };
 let minuteurPouce = 0;
 for (const n of [1, 2, 3, 4]) new Image().src = imagePouce(n);   // préchargées
-// (« utilisee » éteint le ▼ de OK après le premier appui)
 function poserPouce(n) { $("tc-image").src = imagePouce(n); }
 function appuyer(touche) {
   clearTimeout(minuteurPouce);
-  $("telecommande").classList.add("utilisee");
   poserPouce(POSES[touche]);
   minuteurPouce = setTimeout(() => poserPouce(1), APPUI_MS);
 }
@@ -1258,7 +1274,6 @@ const PLACE_CHIFFRES = [[17.9, 22.4], [26.8, 21.4], [35.5, 20.4], [20.5, 29.9], 
                         [38.5, 27.7], [23.2, 37.6], [32.4, 36.5], [41.5, 35.4]];
 function ouvrirTravauxTele() {
   if (!tele.m) return;
-  $("telecommande").classList.add("utilisee");
   ouvrirTravaux(tele.m, tele.chaines);
   // un projet de la liste : sur la télé, au lieu d'aller à son adresse (la porte et les pas).
   // Une série photo garde sa mosaïque (géré par ouvrirTravaux).
@@ -1328,11 +1343,12 @@ async function aller() {
   await afficherCalques(renduPropre ? l.calques || [] : modele.calques);
   // zones de la scène si son rendu existe, sinon celles de la salle modèle
   const zones = await chargerZones(renduPropre ? [l.scene, modele.zones] : [modele.zones]);
-  construireZones(zones, l.actions, l.principale);
+  construireZones(zones, l.actions);
   // chaque lieu commence centré ; sur écran tactile, calé sur son point d'intérêt
   lieuActuel = l;
   cadrer();
   afficherCommandes(!m);
+  afficherProjetsTel(m);
   afficherBarre(l.lieu, l.retour, l.classique);
   afficherPlaque(l.plaque);
   document.title = l.lieu + " — La Gnaque";

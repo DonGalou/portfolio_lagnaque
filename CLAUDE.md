@@ -36,7 +36,7 @@ classique comme « mode classique ».
 - **Les membres écrivent directement sur `main`** par le `/admin` : `git fetch` + avance rapide avant
   de travailler et avant chaque fusion. Jamais de force ; retour en arrière = `git revert`
   (repères : tags `site-simple` et `avant-musee`).
-- À chaque retouche d'un `.css` ou `.js`, changer le numéro `?v=AAAAMMJJ` **partout** (actuel : `20261228`).
+- À chaque retouche d'un `.css` ou `.js`, changer le numéro `?v=AAAAMMJJ` **partout** (actuel : `20261229`).
 - Le dépôt est public : aucun mot de passe, clé ou e-mail dans les fichiers.
 - `outils/blender/salle_modele.py` **efface toute la scène** : jamais dans une salle aménagée.
 
@@ -62,14 +62,16 @@ classique comme « mode classique ».
   le logo mord une fois, éclate, et reste en fond en petits caractères (skill `musee-site`). Le **câble blanc** est
   remplacé par une vague de lettres au nom du membre (`vague.js`) qui se referme sur le clic (son idée).
 - **Musée sur téléphone, 24 décembre** (branche `musee/telephone`, partie de `accueil/machoire`, poussée pour essai, **pas
-  publiée**) : petit écran en haut, commandes en bas (skill `musee-site`). Essai à valider par lui.
+  publiée**) : petit écran en haut, boutons ou projets en bas, mot « mieux sur
+  ordinateur », flèches vertes retirées partout (skill `musee-site`). « Pas mal » (son avis) ; retouches à valider.
 
 ## Choix faits : ne pas les reproposer
 
 - Accueil classique : pas de liste numérotée des projets (carrousel gardé), noms des membres **au survol** (« rendre curieux »).
 - Grain animé : sans. Komet : images fixes, pas d'extraits vidéo. Fenêtre YouTube en grand : gardée.
 - Écran pixellisé de la borne : gardé. Tableaux du hall : pas cliquables. Tri « Sélection » : retiré.
-- Par-dessus la scène, seulement « ◀ Retour » et le cartel. Télécommande toujours à l'écran.
+- Par-dessus la scène, seulement « ◀ Retour » et le cartel. Télécommande toujours à l'écran, sauf sur téléphone (24 décembre).
+- Flèches vertes ▼ qui clignotent dans le musée : retirées, ne pas les remettre.
 - Sons de *Myst / Uru* gardés (droits de Cyan : risque dit une fois, ne pas insister) ; idem « Garl »
   comme responsable de publication. Le malaise vient du **surnaturel**, hall clair.
 - Pas de montage mêlant photo floue, tableau et rendu 3D (« fait photomontage »).

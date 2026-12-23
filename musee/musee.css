@@ -31,7 +31,7 @@ body {
 
 /* le cadre de la scène n'existe que sur téléphone tenu droit, et les commandes aussi */
 .cadre { display: contents; }
-.commandes { display: none; }
+.commandes, .projets-tel { display: none; }
 
 /* ---------- Le ciel ----------
    ciel-fond.png      : le fond noir (fixe)
@@ -68,7 +68,7 @@ body {
 
 /* si la personne a demandé moins d'animations dans son système, on les coupe */
 @media (prefers-reduced-motion: reduce) {
-  .ciel-etoiles, .ciel-scintille, .indice, .glisser { animation: none; }
+  .ciel-etoiles, .ciel-scintille { animation: none; }
 }
 
 /* ---------- La scène ----------
@@ -101,7 +101,7 @@ body {
 
 /* les calques (photos détourées, même taille que le rendu) : on clique à travers */
 /* z-index : l'image d'un écran (zone Ecran) passe SOUS les calques, pour se voir à travers
-   l'écran vidé d'une télé détourée ; les boutons et le ▼ restent au-dessus */
+   l'écran vidé d'une télé détourée ; les boutons restent au-dessus */
 .calques { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
 .calques img {
   position: absolute;
@@ -326,8 +326,7 @@ a, button { touch-action: manipulation; }
   user-select: none;
 }
 /* pour qu'on voie que c'est cliquable : la touche survolée s'allume (une lueur posée dessus,
-   penchée comme les touches), son étiquette au-dessus, et le ▼ qui clignote sur OK tant
-   qu'on n'a appuyé sur rien (sa demande : la lueur par touche, pas sur toute l'image) */
+   penchée comme les touches), son étiquette au-dessus (sa demande : la lueur par touche, pas sur toute l'image) */
 .tc-zone::before {
   content: "";
   position: absolute;
@@ -348,11 +347,6 @@ a, button { touch-action: manipulation; }
 .tc-zone:focus-visible .etiquette { opacity: 1; }
 @media (hover: hover) and (pointer: fine) {
   .tc-zone:hover .etiquette { opacity: 1; }
-}
-.tc-zone .indice { top: -24px; }
-.telecommande.utilisee .indice { visibility: hidden; }
-@media (hover: hover) and (pointer: fine) {
-  .tc-zone:hover .indice { visibility: hidden; }
 }
 .telecommande button { pointer-events: auto; cursor: pointer; }
 /* les touches : zones transparentes posées sur l'image (en % de l'image 600 × 580), de la
@@ -377,23 +371,7 @@ a, button { touch-action: manipulation; }
 /* le projet sur le cartel, quand la télé est allumée */
 .plaque-oeuvre { margin-top: 8px; padding-top: 8px; border-top: 1px solid #bbb; }
 
-/* ---------- Le pupitre : un petit indice qui clignote au-dessus ---------- */
-.indice {
-  position: absolute;
-  left: 50%;
-  top: -28px;
-  transform: translateX(-50%);
-  color: var(--vert);
-  font-size: 16px;
-  z-index: 2;
-  animation: clignote 1.2s steps(1) infinite;
-  pointer-events: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  .zone:hover .indice { visibility: hidden; }
-}
-
-/* téléphone tenu droit : l'indice "glisse pour regarder autour", en bas de l'écran */
+/* tablette tenue droite : l'indice "glisse pour regarder autour", en bas de l'écran */
 .glisser {
   position: fixed;
   left: 50%;
@@ -405,7 +383,6 @@ a, button { touch-action: manipulation; }
   text-shadow: 2px 2px 0 #000;
   white-space: nowrap;
   pointer-events: none;
-  animation: clignote 1.2s steps(1) infinite;
 }
 
 /* texte de présentation (fenêtre "Qui sommes-nous ?") */
@@ -1086,35 +1063,49 @@ a, button { touch-action: manipulation; }
   .commandes .large { grid-column: 1 / -1; min-height: 52px; font-size: 18px; }
   .commandes small { width: 76px; color: #ddd; font: 13px Verdana, sans-serif; }
 
-  /* la salle d'un membre : le cartel, réduit au projet (la barre dit déjà la salle)… */
-  .plaque {
-    top: calc(var(--haut) + var(--ecran) + 8px);
-    left: 12px;
-    right: 12px;
-    max-height: 100px;
-    overflow-y: auto;
+  /* le mot « mieux sur ordinateur » */
+  .commandes p {
+    grid-column: 1 / -1;
+    padding: 8px 12px;
+    background: #f4f1e8;
+    color: #111;
+    font: 13px/1.4 Verdana, sans-serif;
   }
-  .plaque:has(.plaque-oeuvre) > :not(.plaque-oeuvre) { display: none; }
-  .plaque-oeuvre { margin: 0; padding: 0; border: 0; }
-  .plaque ul { margin-top: 2px; }
-  .plaque li { display: inline; }
-  .plaque li + li::before { content: " · "; }
-  /* …et la télécommande en grand : ses touches font environ 40 px, le bas de la main sort de
-     l'écran. Sur un écran court elle rétrécit, pour ne pas passer sur le cartel. */
-  .telecommande {
-    --h: min(124vw, calc((100dvh - var(--haut) - var(--ecran) - 112px) / .56));
-    left: calc(45vw - var(--h) * .29);
-    bottom: calc(var(--h) * -.4);
-  }
+
+  /* la salle d'un membre : ses projets (la barre dit déjà la salle : pas de cartel) */
+  .plaque { display: none; }
+  .projets-tel:not([hidden]) { inset: calc(var(--haut) + var(--ecran)) 0 0; }
 }
 
-/* téléphone couché : la grande image, et la télécommande assez grosse pour le doigt */
+/* téléphone couché : la grande image, et les projets à droite */
 @media (max-height: 450px) and (orientation: landscape) {
-  .telecommande {
-    --h: 130vh;
-    left: calc(100vw - var(--h) * .6);
-    bottom: calc(var(--h) * -.36);
+  .projets-tel:not([hidden]) { inset: 0 0 0 64vw; }
+  .plaque-oeuvre { display: none; }
+}
+
+/* téléphone, droit ou couché : les projets à la place de la télécommande */
+@media (max-width: 700px) and (orientation: portrait), (max-height: 450px) and (orientation: landscape) {
+  .telecommande { display: none; }
+  .projets-tel:not([hidden]) {
+    position: fixed;
+    z-index: 6;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 14px;
+    padding: 12px;
+    background: #000;
   }
+  .projets-role, .projets-tel .vide { grid-column: 1 / -1; font-size: 13px; }
+  .projets-tel .vignette {
+    align-self: start;
+    border: 0;
+    background: none;
+    color: var(--vert);
+    font: italic bold 14px Arial, sans-serif;
+  }
+  .projets-tel .vignette small { font-family: Arial, sans-serif; }
 }
 
 /* ---------- Écrans peu hauts (téléphone en paysage) : plaque plus compacte ---------- */
