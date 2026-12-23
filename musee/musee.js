@@ -670,7 +670,7 @@ function ouvrirPresentation() {
 
   const membres = Object.values(membresParSlug).map(m => {
     const liens = (m.liens || []).filter(l => l.url)
-      .map(l => lienExterne(l.url, l.texte || "Lien")).join(", ");
+      .map(l => lienExterne(lienSur(l.url), l.texte || "Lien")).join(", ");
     return liens ? `<li>${echapper(m.nom)} : ${liens}</li>` : "";
   }).join("");
 

@@ -1,0 +1,11 @@
+# Cloudflare Pages : consignes de sécurité envoyées au navigateur avec chaque page.
+
+# Tout le site : toujours en https, et pas affichable dans la page d'un autre site.
+/*
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'self'
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Images (dont celles envoyées par le /admin) : un fichier piégé (SVG) ouvert seul ne peut rien exécuter.
+/images/*
+  Content-Security-Policy: default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'; sandbox

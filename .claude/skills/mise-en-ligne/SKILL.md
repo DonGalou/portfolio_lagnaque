@@ -16,6 +16,15 @@ description: Git, branches et mise en ligne du site La Gnaque — commits, fusio
 - `_redirects` (23 décembre) renvoie à l'accueil les visiteurs qui ouvrent un fichier de travail sur
   lagnaque.fr ; y ajouter tout nouveau dossier ou document de travail à la racine.
 
+## Sécurité (audit du 23 décembre 2026)
+
+- `_headers` (Cloudflare Pages) : https obligatoire, pas d'affichage du site dans un autre site, et tout ce qui
+  est dans `images/` ne peut exécuter aucun script (SVG piégé envoyé par le `/admin`).
+- Liens venant du CMS : toujours `echapper(lienSur(url))` (`donnees.js`), jamais `echapper(url)` seul.
+- `admin/index.html` : Sveltia CMS en **version fixe + empreinte** ; il ne se met plus à jour seul. Pour changer
+  de version : numéro et empreinte `integrity` ensemble (`openssl dgst -sha384 -binary fichier | openssl base64 -A`),
+  puis tester le `/admin`. Regarder de temps en temps les correctifs de sécurité de Sveltia.
+
 ## État
 
 **19 décembre 2026 : le musée est en ligne.** `essais/planche-style` fusionnée dans `main` par

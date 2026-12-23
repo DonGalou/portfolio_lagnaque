@@ -7,6 +7,10 @@
   </head>
   <body>
     <!-- Script qui charge le tableau de bord de gestion -->
-    <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+    <!-- Version fixe + empreinte (integrity) : si le fichier est modifié chez unpkg, le navigateur le refuse.
+         Pour mettre à jour : changer le numéro ET l'empreinte ensemble. -->
+    <script src="https://unpkg.com/@sveltia/cms@5.20.0/dist/sveltia-cms.js"
+            integrity="sha384-DCIsjhlrMBusEXaw/adsqVkQ9aRtkCv/SsKAmC7XRr5zSwYaUhlcnmk5IthpsHRn"
+            crossorigin="anonymous"></script>
   </body>
 </html>

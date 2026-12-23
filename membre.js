@@ -21,7 +21,7 @@ function trier(liste, mode) {
 // lance l'animation d'arrivée une fois les projets affichés
 function lancerArrivee() {
   const s = document.createElement("script");
-  s.src = "arrivee.js?v=20261224";
+  s.src = "arrivee.js?v=20261225";
   document.body.appendChild(s);
 }
 
@@ -41,7 +41,7 @@ chargerMembres().then(membres => {
   <p class="role">${echapper(membre.role)}</p>
   ${membre.bio ? `<p>${echapper(membre.bio)}</p>` : ""}
   <ul class="liens">
-    ${(membre.liens || []).map(l => `<li><a href="${echapper(l.url)}" target="_blank">${echapper(l.texte)}</a></li>`).join("")}
+    ${(membre.liens || []).map(l => `<li><a href="${echapper(lienSur(l.url))}" target="_blank" rel="noopener">${echapper(l.texte)}</a></li>`).join("")}
   </ul>
 `;
 

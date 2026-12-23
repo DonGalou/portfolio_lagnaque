@@ -29,6 +29,13 @@ function echapper(texte) {
     .replace(/'/g, "&#39;");
 }
 
+// adresse d'un lien venant du CMS : seulement http(s) ou mail (un « javascript:… » exécuterait
+// du code chez le visiteur) ; sinon le lien ne mène nulle part
+function lienSur(url) {
+  const u = String(url ?? "").trim();
+  return /^(https?:\/\/|mailto:)/i.test(u) ? u : "#";
+}
+
 // "Aftermovie Ginesta" -> "aftermovie-ginesta" (sert d'identifiant dans les adresses)
 function slug(texte) {
   return String(texte ?? "")
