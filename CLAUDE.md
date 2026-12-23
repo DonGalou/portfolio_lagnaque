@@ -58,12 +58,9 @@ classique comme « mode classique ».
   ni écrasement). Règles à suivre dans le skill `mise-en-ligne`. Suite notée hors du dépôt, qui est public.
 - **Plan du site pour Google, 23 décembre** (en ligne `ce6a11c`, vérifié) : `/sitemap.xml` fabriqué tout seul
   d'après `data/`, et `robots.txt` (skill `mise-en-ligne`).
-- **Ouverture de l'accueil classique, 23 décembre** (**en ligne le 24 décembre**) :
-  le logo mord une fois, éclate, et reste en fond en petits caractères (skill `musee-site`). Le **câble blanc** est
-  remplacé par une vague de lettres au nom du membre (`vague.js`) qui se referme sur le clic (son idée).
-- **Musée sur téléphone, 24 décembre** (**en ligne le 24 décembre**) : petit écran en haut, boutons ou projets en bas, mot « mieux sur
-  ordinateur », flèches vertes retirées partout (skill `musee-site`). Vidéos ouvertes dans YouTube.
-  Validé par lui sur son téléphone.
+- **24 décembre, en ligne (`a4bf49f`), validé par lui sur son téléphone** (skill `musee-site`) : accueil classique (coup de
+  mâchoire, logo en lettres, vague de lettres au lieu du câble blanc) ; un seul appui suffit sur téléphone ; musée sur
+  téléphone (petit écran en haut, boutons ou projets en bas, vidéos dans YouTube, mot « mieux sur ordinateur »).
 
 ## Choix faits : ne pas les reproposer
 

@@ -10,10 +10,8 @@ description: Code et données du site La Gnaque — musée en point and click (m
 - **Parcours :** Accueil (`musee/`) → plan du musée (« Choisir une salle » retirée le 23 novembre : le plan la remplace) → salle du membre (`#garl`)
   → pupitre « Ses travaux » → salle de l'œuvre (`#garl/night-fever`) : image sur l'écran du mur,
   vidéo YouTube en grand au clic (pas de YouTube incrusté dans le décor, il n'aimait pas).
-- **Téléphone** (choisi le 17 novembre) : un seul rendu par salle ; tenu droit, on fait **glisser
-  la scène du doigt** (`--decalage`, « Glisser du doigt » dans `musee.js`, toucher seulement,
-  la souris ne change rien), indice `#glisser` « glisse pour regarder autour » (sans flèches ni clignotement, tablette seulement) jusqu'au
-  premier glisser. Pas de 2e rendu « bigo ».
+- **Téléphone** : un seul rendu par salle, pas de 2e rendu « bigo ». Depuis le 24 décembre : voir « Musée sur téléphone »
+  plus bas. Le glisser du doigt (`--decalage`, 17 novembre) ne sert plus que sur tablette.
 - Une œuvre à plusieurs membres apparaît chez chacun ; une seule salle d'œuvre ; Retour se
   souvient d'où l'on vient ; noms de l'équipe cliquables sur le cartel.
 - Le site classique reste disponible comme « mode classique » (entrée du menu des fenêtres).
