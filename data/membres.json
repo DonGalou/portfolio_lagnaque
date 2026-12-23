@@ -11,14 +11,6 @@
           "texte": "Instagram",
           "url": "https://www.instagram.com/garl35mm/"
         }
-      ],
-      "favoris": [
-        "la-gnaque",
-        "aftermovie-ginesta",
-        "night-fever",
-        "teaser-fuck-silence",
-        "life",
-        "rose-marie"
       ]
     },
     {
@@ -32,14 +24,6 @@
           "texte": "Instagram",
           "url": "https://www.instagram.com/__niemar/"
         }
-      ],
-      "favoris": [
-        "la-gnaque",
-        "life",
-        "aftermovie-ginesta",
-        "teaser-fuck-silence",
-        "rose-marie",
-        "night-fever"
       ]
     },
     {
@@ -53,8 +37,7 @@
           "texte": "Instagram",
           "url": "https://www.instagram.com/aka.vieille.branche/"
         }
-      ],
-      "favoris": []
+      ]
     }
   ]
 }

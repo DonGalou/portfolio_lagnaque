@@ -10,21 +10,10 @@ function dateDe(p) {
 function trier(liste, mode) {
   const copie = [...liste];
 
-  if (mode === "recent") {
-    copie.sort((a, b) => dateDe(b[1]).localeCompare(dateDe(a[1])));
-  } else if (mode === "ancien") {
+  if (mode === "ancien") {
     copie.sort((a, b) => dateDe(a[1]).localeCompare(dateDe(b[1])));
   } else {
-    // sélection : les favoris du membre dans son ordre, puis le reste du plus récent au plus ancien
-    const favoris = membre.favoris || [];
-    const rang = id => {
-      const i = favoris.indexOf(id);
-      return i === -1 ? favoris.length : i;
-    };
-    copie.sort((a, b) => {
-      const diff = rang(a[0]) - rang(b[0]);
-      return diff !== 0 ? diff : dateDe(b[1]).localeCompare(dateDe(a[1]));
-    });
+    copie.sort((a, b) => dateDe(b[1]).localeCompare(dateDe(a[1])));
   }
   return copie;
 }
@@ -32,7 +21,7 @@ function trier(liste, mode) {
 // lance l'animation d'arrivée une fois les projets affichés
 function lancerArrivee() {
   const s = document.createElement("script");
-  s.src = "arrivee.js?v=20261223";
+  s.src = "arrivee.js?v=20261224";
   document.body.appendChild(s);
 }
 
@@ -75,16 +64,11 @@ chargerMembres().then(membres => {
         );
       }
 
-      // pas de favoris : pas de bouton « Sélection »
-      if (!membre.favoris?.length) {
-        document.querySelector('#tri [data-mode="selection"]')?.remove();
-      }
-
       document.querySelectorAll("#tri button").forEach(b =>
         b.addEventListener("click", () => afficherProjets(b.dataset.mode))
       );
 
-      afficherProjets(membre.favoris?.length ? "selection" : "recent");
+      afficherProjets("recent");
       lancerArrivee();
     })
     .catch(() => {

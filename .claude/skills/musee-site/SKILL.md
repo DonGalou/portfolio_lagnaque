@@ -104,7 +104,7 @@ description: Code et données du site La Gnaque — musée en point and click (m
 - Données des œuvres (`data/projets.json`) : en plus des anciens champs, `disciplines` (liste),
   `duree` (« 3:24 ») et, dans l'équipe, `roles` (liste) à côté de `role` (texte affiché).
   `admin/config.yml` a ces champs. Le site classique n'utilise que les anciens champs.
-- **Membres** : `data/membres.json` (`{ membres: [{ id, nom, role, bio, photo, liens, favoris }] }`),
+- **Membres** : `data/membres.json` (`{ membres: [{ id, nom, role, bio, photo, liens }] }`),
   géré dans `/admin` (rubrique Membres). `id` = `membre1`, `membre2`… stable, utilisé par
   l'équipe des œuvres. `chargerMembres(racine)` dans `donnees.js` ; l'accueil classique
   (`index.html`) génère ses cartes puis charge `transition.js` ; le musée numérote les salles
@@ -257,7 +257,6 @@ Dans l'app : `.claude/launch.json`, configuration « site ». Penser au recharge
   posées, sans réponse : couleurs (vert fluo / violet / orange), police (Verdana), fenêtre posée
   au milieu ou sélection « sur l'écran de la borne », ambiance plutôt *gallery* ou *Anything Goes*.
   Il peut envoyer des captures de menus qui lui plaisent.
-- Tri « Sélection » du site classique : réparé le 23 décembre avec son accord (les `favoris` de
-  `membres.json` sont les slugs des titres, ex. `night-fever` : renommer une œuvre = corriger le favori) ;
-  bouton caché si la liste est vide.
+- Tri « Sélection » et champ `favoris` **retirés le 23 décembre** (son choix : mettre des projets
+  en avant n'est pas équitable) : pages membres du plus récent au plus ancien. Ne pas le reproposer.
 - Texte de présentation provisoire (`TEXTE_PRESENTATION` dans `musee.js`) en attendant un manifeste.

@@ -91,7 +91,7 @@ classique comme « mode classique ».
 - **Corrections du 23 décembre** (bilan du site ; **fusionnées dans `main` et poussées** avec son accord) :
   textes provisoires du `/admin` masqués (`TEXTES_PROVISOIRES` dans `donnees.js` ; **les 3 bios et 16
   descriptions restent à écrire par les membres**), description + aperçu de partage (`images/partage.jpg`) et icône
-  (`images/icone.png`), page `404.html`, tri « Sélection » réparé, indice « glisse » devant la télécommande ;
+  (`images/icone.png`), page `404.html`, tri « Sélection » réparé puis **retiré** (son choix : pas de projets favorisés ; en ligne le 23 décembre, version `?v=20261224`), indice « glisse » devant la télécommande ;
   version `?v=20261223`. `www.lagnaque.fr` redirige vers `lagnaque.fr` (Cloudflare : CNAME proxysé + règle `http*://www.*` → `https://${2}`, 301), testé.
   Au 23 décembre, aucun enregistrement de membre par le `/admin`. Signalé : `CLAUDE.md` et les `.psd` sont lisibles en ligne.
 - **Commité le 7 décembre** : l'entrée en CD-ROM (scripts du boîtier, vidéos, `intro.js`) et la télé
@@ -234,7 +234,7 @@ classique comme « mode classique ».
    du tube** (lue dans le trou du PNG détouré), ombre du cadre sur le verre, reflet, image floue et
    délavée, lignes douces ; **neige au zapping** (skill `musee-site`).
 
-Questions ouvertes : esthétique de la fenêtre du pupitre, tri « Sélection », texte de présentation
+Questions ouvertes : esthétique de la fenêtre du pupitre, texte de présentation
 (skill `musee-site`).
 
 ## Skills et documents

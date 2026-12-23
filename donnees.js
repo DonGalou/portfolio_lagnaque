@@ -8,7 +8,7 @@ function sansProvisoire(texte) {
   return TEXTES_PROVISOIRES.includes(String(texte ?? "").trim()) ? "" : texte;
 }
 
-// renvoie les membres au format { membre1: { id, nom, role, bio, photo, liens, favoris }, ... },
+// renvoie les membres au format { membre1: { id, nom, role, bio, photo, liens }, ... },
 // dans l'ordre du fichier.  racine : "../" pour une page rangée dans un sous-dossier (le musée)
 async function chargerMembres(racine = "") {
   const reponse = await fetch(racine + "data/membres.json", { cache: "no-cache" });
