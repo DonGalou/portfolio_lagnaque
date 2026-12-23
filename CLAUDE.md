@@ -65,7 +65,7 @@ classique comme « mode classique ».
 - **Pages membre, projet et boutique, 24 décembre** (en ligne `4240088`, vérifié ; skill `musee-site`) : fond en petites
   lettres (`fond.js`) : nom du membre, image du projet, « Bientôt ». Mentions inchangées. **Attend son avis** : vrai
   téléphone, et fond qui bouge pendant une vidéo (à figer sur les pages projet si ça le gêne).
-- **Musée en fenêtre étroite sur ordinateur, 24 décembre** : hall entier, télécommande réduite (skill `musee-site`).
+- **Musée en fenêtre étroite sur ordinateur, 24 décembre** : hall entier, télécommande réduite (en ligne `08780ec`, vérifié ; skill `musee-site`).
 
 ## Choix faits : ne pas les reproposer
 
@@ -94,6 +94,8 @@ classique comme « mode classique ».
 7. **Google Search Console** (facultatif, par lui) : type Domaine, TXT dans le DNS Cloudflare, puis déclarer le sitemap.
 8. Manques proposés le 23 décembre, **sans réponse de lui** : bloc « Travailler avec nous / nous rejoindre » ; champ
    « Avec / merci à » pour les gens hors collectif ; aperçu de partage propre à chaque projet ; police Perfect DOS à citer dans les mentions.
+9. **Tester le site sous Firefox** (162 est installé ; demandé le 24 décembre, arrêté avant de commencer), puis Safari sur un
+   Mac d'un membre : le boîtier du CD-ROM y aura peut-être un fond noir.
 
 Questions ouvertes : esthétique de la fenêtre du pupitre, texte de présentation (skill `musee-site`).
 Détail et raisons des décisions passées : `.claude/skills/carnet/historique.md` (à ouvrir si besoin seulement).
