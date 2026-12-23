@@ -327,6 +327,8 @@ function construireZones(zones, actions) {
 // Téléphone tenu droit (24 décembre) : la salle entière dans un petit écran en haut, les commandes
 // dessous (musee.css, « Téléphone tenu droit »). La même condition que dans musee.css.
 const telDroit = matchMedia("(max-width: 700px) and (orientation: portrait)");
+// téléphone droit ou couché (la même condition que « les projets à la place de la télécommande »)
+const telephone = matchMedia("(max-width: 700px) and (orientation: portrait), (max-height: 450px) and (orientation: landscape)");
 let lieuActuel = null;
 // place la salle : sur le petit écran, zoomée sur le sujet du lieu (loupe : zoom, et le point
 // à centrer en % du rendu) ; ailleurs, comme avant, calée sur son point d'intérêt (cadrage)
@@ -547,20 +549,22 @@ function afficherProjetsTel(m) {
   liste.scrollTop = 0;
   if (!m) { liste.innerHTML = ""; return; }
   const avec = o => Object.keys(o.equipe).filter(id => id !== m.id).map(id => membreParId(id)?.nom).filter(Boolean);
+  // une vidéo : un vrai lien vers YouTube (l'appli du téléphone le reconnaît) ; des photos : un bouton
+  const balise = o => idYoutube(o) ? [`a href="${lienYoutube(o)}" target="_blank" rel="noopener"`, "a"] : ["button", "button"];
   liste.innerHTML = `<p class="projets-role">${echapper(m.role)}</p>` + (oeuvresDe(m).map((o, i) => `
-    <button class="vignette" data-chaine="${i}">
+    <${balise(o)[0]} class="vignette" data-chaine="${i}">
       <img src="../${echapper(o.image)}" alt="" loading="lazy" decoding="async">
       <span>${echapper(o.titre)}</span>
       <small>${[o.date, typeDe(o), o.duree].filter(Boolean).map(echapper).join(" — ")}</small>
       ${avec(o).length ? `<small>avec ${echapper(avec(o).join(", "))}</small>` : ""}
-    </button>`).join("") || `<p class="vide">Cette salle attend encore ses premières œuvres.</p>`);
+    </${balise(o)[1]}>`).join("") || `<p class="vide">Cette salle attend encore ses premières œuvres.</p>`);
 }
 $("projets-tel").onclick = e => {
   const b = e.target.closest("[data-chaine]");
   if (!b) return;
   const i = Number(b.dataset.chaine);
   if (i !== tele.n) allumerChaine(i, "zappe");
-  ouvrirOeuvre(tele.chaines[i]);
+  if (!b.href) ouvrirOeuvre(tele.chaines[i]);     // (une vidéo : le lien fait le reste)
 };
 
 // ---------- La fenêtre "Ses travaux" : trier et filtrer dans la colonne ----------
@@ -801,10 +805,15 @@ function ouvrirPlan() {
 }
 
 // l'œuvre en grand : la vidéo avec le son, sinon l'image
+// l'identifiant YouTube d'un projet (rien pour des photos)
+const idYoutube = o => o.photos?.length ? undefined : (String(o.video).match(/embed\/([\w-]{11})/) || [])[1];
+const lienYoutube = o => `https://www.youtube.com/watch?v=${idYoutube(o)}`;
 function ouvrirOeuvre(oeuvre) {
   $("titre-video").textContent = oeuvre.titre;
   if (oeuvre.photos && oeuvre.photos.length) return ouvrirSerie(oeuvre);
-  const id = (String(oeuvre.video).match(/embed\/([\w-]{11})/) || [])[1];
+  const id = idYoutube(oeuvre);
+  // sur téléphone, une vidéo s'ouvre dans YouTube, pas dans la fenêtre du musée (sa demande)
+  if (id && telephone.matches) return window.open(lienYoutube(oeuvre), "_blank", "noopener");
   $("lecteur").innerHTML = id
     ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0"
          title="${echapper(oeuvre.titre)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`

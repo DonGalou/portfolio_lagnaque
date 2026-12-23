@@ -290,6 +290,7 @@ description: Code et données du site La Gnaque — musée en point and click (m
   `loupe` du lieu (zoom et point centré), puis `#projets-tel` (`afficherProjetsTel`) : ses projets, sans cartel.
 - **Couché** : grande image, projets à droite. Tablette et ordinateur : inchangés (`.cadre` = `display: contents`), sauf :
 - **Pas de télécommande sur téléphone** (« vaut mieux pas »), essayée en grand puis retirée ; elle reste sur ordinateur.
+- **Vidéos : ouvertes directement dans YouTube** sur téléphone (`lienYoutube`) ; la fenêtre du musée reste sur ordinateur.
 - Mot « Ici, c'est la petite visite… » dans le hall (`MOT_TELEPHONE`) : faire comprendre que c'est mieux sur PC.
 - **Flèches vertes ▼ qui clignotent : retirées partout** (« ça nous sort du truc »), ne pas les remettre.
 
