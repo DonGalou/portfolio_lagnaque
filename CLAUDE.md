@@ -58,12 +58,12 @@ classique comme « mode classique ».
   ni écrasement). Règles à suivre dans le skill `mise-en-ligne`. Suite notée hors du dépôt, qui est public.
 - **Plan du site pour Google, 23 décembre** (en ligne `ce6a11c`, vérifié) : `/sitemap.xml` fabriqué tout seul
   d'après `data/`, et `robots.txt` (skill `mise-en-ligne`).
-- **Ouverture de l'accueil classique, 23 décembre** (branche locale `accueil/machoire`, commitée le 24, **pas publiée**) :
+- **Ouverture de l'accueil classique, 23 décembre** (**en ligne le 24 décembre**) :
   le logo mord une fois, éclate, et reste en fond en petits caractères (skill `musee-site`). Le **câble blanc** est
   remplacé par une vague de lettres au nom du membre (`vague.js`) qui se referme sur le clic (son idée).
-- **Musée sur téléphone, 24 décembre** (branche `musee/telephone`, partie de `accueil/machoire`, poussée pour essai, **pas
-  publiée**) : petit écran en haut, boutons ou projets en bas, mot « mieux sur
-  ordinateur », flèches vertes retirées partout (skill `musee-site`). « Pas mal » (son avis) ; retouches à valider.
+- **Musée sur téléphone, 24 décembre** (**en ligne le 24 décembre**) : petit écran en haut, boutons ou projets en bas, mot « mieux sur
+  ordinateur », flèches vertes retirées partout (skill `musee-site`). Vidéos ouvertes dans YouTube.
+  Validé par lui sur son téléphone.
 
 ## Choix faits : ne pas les reproposer
 
@@ -78,8 +78,6 @@ classique comme « mode classique ».
 
 ## À faire
 
-0. **Ouverture de l'accueil** : « pas mal » (son avis) ; **validée sur son téléphone le 24** (un seul appui suffit) ; avec son
-   accord, fusion dans `main` et publication.
 1. **Textes** : 3 bios et 16 descriptions d'œuvres, à écrire **par les membres** dans le `/admin` (les
    textes provisoires sont masqués en ligne). Rôles et titre de la série photo de Vieille Branche à confirmer.
 2. **Boutique**, quand les t-shirts existeront : photos des deux couleurs, nom, prix, puis
