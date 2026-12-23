@@ -92,7 +92,7 @@ classique comme « mode classique ».
   textes provisoires du `/admin` masqués (`TEXTES_PROVISOIRES` dans `donnees.js` ; **les 3 bios et 16
   descriptions restent à écrire par les membres**), description + aperçu de partage (`images/partage.jpg`) et icône
   (`images/icone.png`), page `404.html`, tri « Sélection » réparé, indice « glisse » devant la télécommande ;
-  version `?v=20261223`. À faire par lui dans Cloudflare : `www.lagnaque.fr` n'existe pas (DNS + redirection).
+  version `?v=20261223`. `www.lagnaque.fr` redirige vers `lagnaque.fr` (Cloudflare : CNAME proxysé + règle `http*://www.*` → `https://${2}`, 301), testé.
   Au 23 décembre, aucun enregistrement de membre par le `/admin`. Signalé : `CLAUDE.md` et les `.psd` sont lisibles en ligne.
 - **Commité le 7 décembre** : l'entrée en CD-ROM (scripts du boîtier, vidéos, `intro.js`) et la télé
   Komet de la salle d'une œuvre. **Restent hors de Git** (trop lourds pour le dépôt public) :
