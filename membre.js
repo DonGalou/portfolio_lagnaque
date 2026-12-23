@@ -28,6 +28,7 @@ chargerMembres().then(membres => {
   if (!membre) return introuvable();
 
   document.getElementById("nom").textContent = membre.nom;
+  const nomEcrit = Fond.nom(membre.nom);   // immense, en fond (fond.js)
   document.title = `${membre.nom} — La Gnaque`;
 
   document.getElementById("infos").innerHTML = `
@@ -62,7 +63,7 @@ chargerMembres().then(membres => {
       );
 
       afficherProjets("recent");
-      Vague.decouvrir();
+      nomEcrit.then(Vague.decouvrir);
     })
     .catch(() => {
       document.getElementById("projets").innerHTML =

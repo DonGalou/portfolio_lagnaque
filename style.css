@@ -532,6 +532,38 @@ header:not(.header-accueil) .logo {
   min-width: 0;
 }
 
+/* pages membre et projet : le fond en petits caractères (fond.js), le nom ou l'image */
+.fond-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity 1.2s;
+}
+.fond-page.attend { opacity: 0; }
+/* page courte : le pied de page reste en bas */
+.page-lettres {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.page-lettres .fiche,
+.page-lettres .boutique-page,
+.page-lettres .projet-page {
+  box-sizing: border-box;
+  width: 100%;
+}
+.page-lettres .pied { margin-top: auto; }
+
+/* un peu plus clair que sur les autres pages, pour rester lisible sur le fond */
+.page-lettres .tri button:not(.actif),
+.page-lettres .pied,
+.page-lettres .pied a,
+.page-lettres #retour,
+.page-lettres .equipe span,
+.page-lettres .projet-nav small { color: #bbb; }
+
 /* colonne de gauche : rôle, bio, liens */
 #infos {
   position: sticky;
@@ -918,16 +950,41 @@ header:not(.header-accueil) .logo {
   text-align: left;
 }
 
-.boutique-bientot {
-  padding: 80px 0 40px;
-  text-align: center;
-  color: #888;
+/* fermée : « Bientôt » est écrit en immense dans le fond (fond.js), la phrase vient dessous */
+.boutique-page:has(.boutique-bientot) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
-.boutique-bientot h1 {
-  margin-bottom: 24px;
-  font-size: 4.5rem;
-  color: #fff;
+.boutique-page:has(.boutique-bientot) #retour { align-self: flex-start; }
+
+.boutique-page:has(.boutique-bientot) #boutique { margin-top: auto; }
+
+.boutique-bientot {
+  text-align: center;
+  color: #ddd;
+}
+
+.boutique-bientot p { margin: 0; }
+
+/* le fond suffit comme titre : le petit reste pour les lecteurs d'écran */
+@media (min-width: 701px) {
+  .boutique-bientot h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+/* sur téléphone, les textes cachent une partie du mot : le petit titre revient */
+@media (max-width: 700px) {
+  .boutique-page:has(.boutique-bientot) #boutique { margin: auto 0; }
+  .boutique-bientot h1 {
+    margin-bottom: 20px;
+    font-size: 3.4rem;
+  }
 }
 
 /* tous les t-shirts : grille de vignettes carrées */
@@ -1162,8 +1219,7 @@ header:not(.header-accueil) .logo {
   }
 
   .boutique-titre,
-  .boutique-infos h1,
-  .boutique-bientot h1 {
+  .boutique-infos h1 {
     font-size: 3rem;
   }
 }

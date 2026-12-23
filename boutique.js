@@ -35,13 +35,14 @@ function afficher(html) {
   photosAVenir(zone);
 }
 
-// pas encore ouverte
+// pas encore ouverte : « Bientôt » en immense dans le fond (fond.js), le petit titre ne se voit que sur téléphone
 function afficherBientot() {
   afficher(`
     <div class="boutique-bientot">
       <h1>Bientôt</h1>
       <p>La boutique ouvre prochainement : les t-shirts du collectif arrivent.</p>
     </div>`);
+  Fond.nom("Bientôt");
 }
 
 // tous les t-shirts

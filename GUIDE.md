@@ -199,6 +199,9 @@ L'ouverture ne se joue qu'une fois par visite : pour la revoir, ouvre le site da
 Au clic sur un portrait, les lettres avalent l'écran : réglages en haut de `vague.js`, dans `VAGUE`
 (`aller` et `retour` = les durées en millisecondes, `bord` = la largeur du bord effiloché).
 
+Le fond des pages membre, projet et boutique : réglages en haut de `fond.js`, dans `FOND`
+(`force` = le nom en grand, `forceImage` = l'image d'un projet, plus petit = plus discret).
+
 ## 8. Quand quelque chose ne marche pas
 
 | Ce que tu vois | La cause habituelle |

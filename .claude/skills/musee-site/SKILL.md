@@ -273,6 +273,21 @@ description: Code et données du site La Gnaque — musée en point and click (m
 - `vague.js` est dans le `<head>` de `membre.html` exprès : l'écran est couvert dès le premier affichage.
   Rien si « moins d'animations » ; filet de sécurité à 2,5 s.
 
+## Pages membre, projet et boutique : le fond en petits caractères (24 décembre 2026, en ligne)
+
+- Son avis : après le nouvel accueil, « les autres pages paraissent fades ». Direction acceptée : la même matière (les
+  lettres), un usage différent par page ; pas la mâchoire partout.
+- **`fond.js`** (réglages `FOND` en tête), toile fixe `.fond-page`, style `.page-lettres` (section 4 de `style.css`).
+  Il s'efface autour de `TEXTES` : y ajouter tout nouveau texte de ces pages.
+- **Membre** : `Fond.nom(nom)`, nom immense derrière les photos (Jost 500 majuscules, un mot par ligne, étiré). 1er essai :
+  nom dans l'en-tête ; **son choix : « en fond c mieux »**, le petit nom en Cormorant reste en haut. Téléphone tenu
+  droit : nom **couché**, sinon il n'en reste que des miettes. `membre.js` attend le dessin avant `Vague.decouvrir`.
+- **Projet** : `Fond.photo(image, titre)`, l'image du projet écrite avec les lettres du titre. Gris étalés (photos
+  sombres), images claires creusées (`plein`), fond calmé derrière la colonne des infos (`infos`).
+  Image d'un autre site : illisible par la toile, la page reste simplement noire.
+- **Boutique fermée** : `Fond.nom("Bientôt")` sert de titre, la phrase dessous ; sur téléphone le petit titre italique
+  revient (les textes mangent le mot). Boutique ouverte (`?apercu`) : pas de fond, page inchangée.
+
 ## Téléphone : « il faut toucher deux fois » (24 décembre 2026)
 
 - Sur iPhone, un `:hover` qui change la page (surtout `visibility`, comme le ▼ des zones) avale le premier appui.

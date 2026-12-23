@@ -21,6 +21,8 @@ Promise.all([chargerProjets(), chargerMembres()])
     document.getElementById("retour").href =
       membres[idMembre] ? `membre.html?id=${encodeURIComponent(idMembre)}` : "index.html";
 
+    Fond.photo(projet.image, projet.titre);   // l'image en petits caractères, derrière la page (fond.js)
+
     // une série photo : toutes les photos l'une sous l'autre
     const photos = projet.photos || [];
     document.getElementById("media").innerHTML = projet.video

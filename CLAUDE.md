@@ -36,7 +36,7 @@ classique comme « mode classique ».
 - **Les membres écrivent directement sur `main`** par le `/admin` : `git fetch` + avance rapide avant
   de travailler et avant chaque fusion. Jamais de force ; retour en arrière = `git revert`
   (repères : tags `site-simple` et `avant-musee`).
-- À chaque retouche d'un `.css` ou `.js`, changer le numéro `?v=AAAAMMJJ` **partout** (actuel : `20261230`).
+- À chaque retouche d'un `.css` ou `.js`, changer le numéro `?v=AAAAMMJJ` **partout** (actuel : `20270105`).
 - Le dépôt est public : aucun mot de passe, clé ou e-mail dans les fichiers.
 - `outils/blender/salle_modele.py` **efface toute la scène** : jamais dans une salle aménagée.
 
@@ -61,6 +61,9 @@ classique comme « mode classique ».
 - **24 décembre, en ligne (`a4bf49f`), validé par lui sur son téléphone** (skill `musee-site`) : accueil classique (coup de
   mâchoire, logo en lettres, vague de lettres au lieu du câble blanc) ; un seul appui suffit sur téléphone ; musée sur
   téléphone (petit écran en haut, boutons ou projets en bas, vidéos dans YouTube, mot « mieux sur ordinateur »).
+
+- **Pages membre, projet et boutique, 24 décembre** (en ligne) : elles paraissaient fades à côté de l'accueil. Fond en petits caractères (`fond.js`) : nom immense sur la page membre, image du projet sur la page projet,
+  « Bientôt » sur la boutique fermée ; mentions inchangées ; à confirmer par lui sur son téléphone (skill `musee-site`).
 
 ## Choix faits : ne pas les reproposer
 
