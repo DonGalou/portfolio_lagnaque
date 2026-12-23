@@ -38,10 +38,11 @@ collections:
                 fields:
                   - {label: "Texte (ex : Instagram)", name: "texte", widget: "string"}
                   - {label: "Adresse (https://…)", name: "url", widget: "string"}
-              - label: "Favoris (ancien tri « Sélection » du site classique)"
+              - label: "Favoris (tri « Sélection » du site classique)"
                 name: "favoris"
                 widget: "list"
                 required: false
+                hint: "Le titre de l'œuvre en minuscules, sans accents, avec des tirets : Night Fever → night-fever."
                 field: {label: "Identifiant d'œuvre", name: "oeuvre", widget: "string"}
 
       - name: "projets"

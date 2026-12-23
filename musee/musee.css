@@ -376,7 +376,7 @@ body {
   left: 50%;
   bottom: 28px;
   transform: translateX(-50%);
-  z-index: 5;
+  z-index: 7;                        /* devant la main et sa télécommande (6) */
   color: var(--vert);
   font: bold italic 15px Arial, sans-serif;
   text-shadow: 2px 2px 0 #000;

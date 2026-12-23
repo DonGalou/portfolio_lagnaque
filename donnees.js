@@ -2,6 +2,12 @@
 // chargement des membres (data/membres.json) et des projets (data/projets.json),
 // tous deux modifiés via /admin
 
+// textes d'attente du /admin : pas affichés tant que personne ne les a remplacés
+const TEXTES_PROVISOIRES = ["Écris ici la présentation du membre.", "Courte description du projet."];
+function sansProvisoire(texte) {
+  return TEXTES_PROVISOIRES.includes(String(texte ?? "").trim()) ? "" : texte;
+}
+
 // renvoie les membres au format { membre1: { id, nom, role, bio, photo, liens, favoris }, ... },
 // dans l'ordre du fichier.  racine : "../" pour une page rangée dans un sous-dossier (le musée)
 async function chargerMembres(racine = "") {
@@ -9,7 +15,7 @@ async function chargerMembres(racine = "") {
   if (!reponse.ok) throw new Error("data/membres.json introuvable");
   const donnees = await reponse.json();
   const resultat = {};
-  (donnees.membres || []).forEach(m => { resultat[m.id] = m; });
+  (donnees.membres || []).forEach(m => { resultat[m.id] = { ...m, bio: sansProvisoire(m.bio) }; });
   return resultat;
 }
 
@@ -55,7 +61,9 @@ async function chargerProjets() {
     (p.equipe || []).forEach(e => {
       equipe[e.membre] = e.role;
     });
-    resultat[slug(p.titre)] = { ...p, video: urlYoutube(p.video), equipe };
+    resultat[slug(p.titre)] = {
+      ...p, description: sansProvisoire(p.description), video: urlYoutube(p.video), equipe
+    };
   });
   return resultat;
 }

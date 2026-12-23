@@ -20,7 +20,10 @@ http.createServer((req, res) => {
   const fichier = path.join(racine, chemin);
   if (!fichier.startsWith(racine)) { res.writeHead(403); return res.end(); }
   fs.readFile(fichier, (err, data) => {
-    if (err) { res.writeHead(404); return res.end("404"); }
+    if (err) {   // comme en ligne : la page 404.html
+      res.writeHead(404, { "Content-Type": types[".html"] });
+      return fs.readFile(path.join(racine, "404.html"), (e, page) => res.end(e ? "404" : page));
+    }
     res.writeHead(200, { "Content-Type": types[path.extname(fichier).toLowerCase()] || "application/octet-stream" });
     res.end(data);
   });

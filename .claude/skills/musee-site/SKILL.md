@@ -257,6 +257,7 @@ Dans l'app : `.claude/launch.json`, configuration « site ». Penser au recharge
   posées, sans réponse : couleurs (vert fluo / violet / orange), police (Verdana), fenêtre posée
   au milieu ou sélection « sur l'écran de la borne », ambiance plutôt *gallery* ou *Anything Goes*.
   Il peut envoyer des captures de menus qui lui plaisent.
-- Garder ou non le tri « Sélection » (favoris) du site classique — ses favoris utilisent d'anciens
-  identifiants et ne marchent plus ; c'est connu, ne pas corriger sans qu'il le demande.
+- Tri « Sélection » du site classique : réparé le 23 décembre avec son accord (les `favoris` de
+  `membres.json` sont les slugs des titres, ex. `night-fever` : renommer une œuvre = corriger le favori) ;
+  bouton caché si la liste est vide.
 - Texte de présentation provisoire (`TEXTE_PRESENTATION` dans `musee.js`) en attendant un manifeste.

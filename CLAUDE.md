@@ -83,6 +83,17 @@ classique comme « mode classique ».
   photomontage »), vitrine sur socle (réglages `VITRINE`, `RETRO`, `DECOR` du script, éteints).
   Avant : blanc simple, chrome à bandes, hall vu d'en haut, *Anything Goes*, île à la Böcklin.
   Leçon : une image qui mélange photo floue, tableau et rendu 3D fait montage. Détails : skill `musee-blender`.
+- **Teaser « économiseur DVD »** (After Effects, 24 novembre) : `teaser/dvd.aep`, logo qui rebondit
+  et change de couleur (compos « DVD » 16:9 et « DVD Insta » 9:16). Le **21 décembre** : logo relié à
+  `teaser/JACQUETTE/logo-dvd.png` (il avait été déplacé) et, dans « DVD Insta », marges Insta mises à 0
+  (`haut`/`bas`, avant 250/340) : le logo touche les 4 bords, coin à 10 s. Export à refaire par lui.
+  Astuce : After Effects se pilote par script avec `AfterFX.exe -r fichier.jsx` (instance ouverte).
+- **Corrections du 23 décembre** (bilan du site ; **fusionnées dans `main` et poussées** avec son accord) :
+  textes provisoires du `/admin` masqués (`TEXTES_PROVISOIRES` dans `donnees.js` ; **les 3 bios et 16
+  descriptions restent à écrire par les membres**), description + aperçu de partage (`images/partage.jpg`) et icône
+  (`images/icone.png`), page `404.html`, tri « Sélection » réparé, indice « glisse » devant la télécommande ;
+  version `?v=20261223`. À faire par lui dans Cloudflare : `www.lagnaque.fr` n'existe pas (DNS + redirection).
+  Au 23 décembre, aucun enregistrement de membre par le `/admin`. Signalé : `CLAUDE.md` et les `.psd` sont lisibles en ligne.
 - **Commité le 7 décembre** : l'entrée en CD-ROM (scripts du boîtier, vidéos, `intro.js`) et la télé
   Komet de la salle d'une œuvre. **Restent hors de Git** (trop lourds pour le dépôt public) :
   `travail/sources/photos-komet/` (205 Mo, ex-« Nouveau dossier »), `hubert-robert-grande-galerie.jpg`

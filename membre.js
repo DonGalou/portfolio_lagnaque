@@ -32,7 +32,7 @@ function trier(liste, mode) {
 // lance l'animation d'arrivée une fois les projets affichés
 function lancerArrivee() {
   const s = document.createElement("script");
-  s.src = "arrivee.js?v=20261221";
+  s.src = "arrivee.js?v=20261223";
   document.body.appendChild(s);
 }
 
@@ -46,10 +46,11 @@ chargerMembres().then(membres => {
   if (!membre) return introuvable();
 
   document.getElementById("nom").textContent = membre.nom;
+  document.title = `${membre.nom} — La Gnaque`;
 
   document.getElementById("infos").innerHTML = `
   <p class="role">${echapper(membre.role)}</p>
-  <p>${echapper(membre.bio)}</p>
+  ${membre.bio ? `<p>${echapper(membre.bio)}</p>` : ""}
   <ul class="liens">
     ${(membre.liens || []).map(l => `<li><a href="${echapper(l.url)}" target="_blank">${echapper(l.texte)}</a></li>`).join("")}
   </ul>
@@ -75,7 +76,7 @@ chargerMembres().then(membres => {
       }
 
       // pas de favoris : pas de bouton « Sélection »
-      if (!membre.favoris) {
+      if (!membre.favoris?.length) {
         document.querySelector('#tri [data-mode="selection"]')?.remove();
       }
 
@@ -83,7 +84,7 @@ chargerMembres().then(membres => {
         b.addEventListener("click", () => afficherProjets(b.dataset.mode))
       );
 
-      afficherProjets(membre.favoris ? "selection" : "recent");
+      afficherProjets(membre.favoris?.length ? "selection" : "recent");
       lancerArrivee();
     })
     .catch(() => {
