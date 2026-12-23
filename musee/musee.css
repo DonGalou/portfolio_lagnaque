@@ -129,6 +129,11 @@ body {
                       calc(var(--u) * var(--ombre-tele-flou)) var(--ombre-tele-couleur));
 }
 
+/* téléphone : un appui part tout de suite, sans attendre un éventuel double appui (zoom).
+   Les effets :hover sont réservés à la vraie souris (@media hover + pointer: fine) : sur iPhone,
+   un survol qui change la page avale le premier appui, il fallait toucher deux fois. */
+a, button { touch-action: manipulation; }
+
 /* ---------- Les zones cliquables (positions en %, posées par musee.js) ---------- */
 .zones { position: absolute; inset: 0; }
 .zone { position: absolute; }
@@ -162,8 +167,10 @@ body {
   transition: opacity .15s;
   pointer-events: none;
 }
-.zone-bouton:hover .etiquette,
 .zone-bouton:focus-visible .etiquette { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .zone-bouton:hover .etiquette { opacity: 1; }
+}
 .zone-bouton:focus-visible { outline: 2px dashed var(--vert); outline-offset: 4px; }
 
 /* ---------- L'écran du mur ---------- */
@@ -328,11 +335,20 @@ body {
   transition: opacity .15s;
   pointer-events: none;
 }
-.tc-zone:hover::before, .tc-zone:focus-visible::before { opacity: 1; }
+.tc-zone:focus-visible::before { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .tc-zone:hover::before { opacity: 1; }
+}
 .tc-zone .etiquette { font-size: 13px; }
-.tc-zone:hover .etiquette, .tc-zone:focus-visible .etiquette { opacity: 1; }
+.tc-zone:focus-visible .etiquette { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .tc-zone:hover .etiquette { opacity: 1; }
+}
 .tc-zone .indice { top: -24px; }
-.tc-zone:hover .indice, .telecommande.utilisee .indice { visibility: hidden; }
+.telecommande.utilisee .indice { visibility: hidden; }
+@media (hover: hover) and (pointer: fine) {
+  .tc-zone:hover .indice { visibility: hidden; }
+}
 .telecommande button { pointer-events: auto; cursor: pointer; }
 /* les touches : zones transparentes posées sur l'image (en % de l'image 600 × 580), de la
    taille des touches (les rangées sont serrées : plus grand, elles se chevaucheraient) */
@@ -368,7 +384,9 @@ body {
   animation: clignote 1.2s steps(1) infinite;
   pointer-events: none;
 }
-.zone:hover .indice { visibility: hidden; }
+@media (hover: hover) and (pointer: fine) {
+  .zone:hover .indice { visibility: hidden; }
+}
 
 /* téléphone tenu droit : l'indice "glisse pour regarder autour", en bas de l'écran */
 .glisser {
@@ -421,7 +439,10 @@ body {
 /* les salles cliquables, posées sur le plan : au survol, la salle se colore en jaune-orangé.
    « multiply » teinte seulement le fond crème : murs, portes et nom restent noirs. */
 .plan-salle { position: absolute; mix-blend-mode: multiply; outline: none; }
-.plan-salle:hover, .plan-salle:focus-visible { background: #ffc830; }
+.plan-salle:focus-visible { background: #ffc830; }
+@media (hover: hover) and (pointer: fine) {
+  .plan-salle:hover { background: #ffc830; }
+}
 .gommette {
   position: absolute;
   transform: translate(-50%, -50%);
@@ -621,7 +642,10 @@ body {
 .avec-puce .fenetre-colonne a { display: inline-flex; align-items: flex-start; }
 .avec-puce .fenetre-colonne a::before { flex: none; }
 .fenetre-menu a { text-decoration: none; }
-.fenetre-menu a:hover, .fenetre-menu a:focus-visible { text-decoration: underline; }
+.fenetre-menu a:focus-visible { text-decoration: underline; }
+@media (hover: hover) and (pointer: fine) {
+  .fenetre-menu a:hover { text-decoration: underline; }
+}
 .fenetre-menu a.actif { color: #fff; }
 #filtres { margin-top: 22px; }
 
@@ -717,7 +741,9 @@ body {
   border: 0;
   color: transparent;
 }
-.avec-fermer .fermer:hover { filter: brightness(1.2); }
+@media (hover: hover) and (pointer: fine) {
+  .avec-fermer .fermer:hover { filter: brightness(1.2); }
+}
 .fermer:focus-visible { outline: 2px dashed var(--vert); outline-offset: 2px; }
 
 .grille {
@@ -735,7 +761,10 @@ body {
   display: block;
   margin-bottom: 6px;
 }
-.vignette:hover img, .vignette:focus-visible img { border-color: var(--vert); }
+.vignette:focus-visible img { border-color: var(--vert); }
+@media (hover: hover) and (pointer: fine) {
+  .vignette:hover img { border-color: var(--vert); }
+}
 .vignette small { text-shadow: none; display: block; color: #999; font-style: normal; font-weight: normal; font-size: 12px; overflow-wrap: anywhere; }
 
 /* ---------- La boutique (portant de l'accueil) ----------
@@ -819,7 +848,9 @@ body {
 /* la grille : 4 t-shirts par rangée, titre souligné et flèche, petite ligne dessous */
 .site-grille { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .site-grille a { display: block; border: 1px solid #ccc; padding: 0 0 6px; text-decoration: none; background: #fff; }
-.site-grille a:hover { border-color: #1a3fb0; }
+@media (hover: hover) and (pointer: fine) {
+  .site-grille a:hover { border-color: #1a3fb0; }
+}
 .site-grille img { display: block; }
 .site-grille img, .site-grille .photo-a-venir { width: 100%; aspect-ratio: 1; object-fit: cover; margin: 0 0 6px; }
 .site-nom {
@@ -857,7 +888,10 @@ body {
 .site-grande { display: flex; width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid #ccc; }
 .site-miniatures { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 4px; }
 .site-miniatures a { display: block; border: 1px solid #ccc; }
-.site-miniatures a.actif, .site-miniatures a:hover { border-color: #1a3fb0; outline: 1px solid #1a3fb0; }
+.site-miniatures a.actif { border-color: #1a3fb0; outline: 1px solid #1a3fb0; }
+@media (hover: hover) and (pointer: fine) {
+  .site-miniatures a:hover { border-color: #1a3fb0; outline: 1px solid #1a3fb0; }
+}
 .site-miniatures img { display: block; }
 .site-miniatures img, .site-miniatures .photo-a-venir { width: 100%; aspect-ratio: 1; object-fit: cover; font-size: 0; border: 0; }
 .site-infos h1 { font-size: 40px; line-height: 1.05; margin-bottom: 8px; }
@@ -890,7 +924,9 @@ body {
   font: bold 14px Georgia, serif;
   border: 2px solid; border-color: #fffbc8 #8a7f10 #8a7f10 #fffbc8;
 }
-.site .site-commander:hover { background: #fff7a0; }
+@media (hover: hover) and (pointer: fine) {
+  .site .site-commander:hover { background: #fff7a0; }
+}
 .site .site-commander:active { border-color: #8a7f10 #fffbc8 #fffbc8 #8a7f10; }
 .site-note { margin-top: 8px; font-size: 10px; color: #555; }
 
@@ -929,7 +965,10 @@ body {
   width: 100%; aspect-ratio: 1; object-fit: cover; display: block;
   border: 1px solid #3434ff;
 }
-.mosaique-photos a:hover img, .mosaique-photos a:focus-visible img { border-color: var(--vert); }
+.mosaique-photos a:focus-visible img { border-color: var(--vert); }
+@media (hover: hover) and (pointer: fine) {
+  .mosaique-photos a:hover img { border-color: var(--vert); }
+}
 .mosaique-pages { text-align: center; margin: 14px 0 0; color: #ccc; }
 .mosaique-pages a, .mosaique-pages span { display: inline-block; padding: 4px 12px; }
 .mosaique-pages span { color: #555; }
@@ -941,7 +980,10 @@ body {
   background: rgba(0, 0, 0, 0.55); color: var(--vert); border: 1px solid #3434ff;
   font-size: 22px; width: 44px; height: 56px; cursor: pointer;
 }
-.serie-fleche:hover, .serie-fleche:focus-visible { background: #000; color: #fff; }
+.serie-fleche:focus-visible { background: #000; color: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  .serie-fleche:hover { background: #000; color: #fff; }
+}
 .serie-avant { left: 8px; }
 .serie-apres { right: 8px; }
 .serie-compte {

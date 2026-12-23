@@ -275,6 +275,13 @@ description: Code et données du site La Gnaque — musée en point and click (m
 - `vague.js` est dans le `<head>` de `membre.html` exprès : l'écran est couvert dès le premier affichage.
   Rien si « moins d'animations » ; filet de sécurité à 2,5 s.
 
+## Téléphone : « il faut toucher deux fois » (24 décembre 2026)
+
+- Sur iPhone, un `:hover` qui change la page (surtout `visibility`, comme le ▼ des zones) avale le premier appui.
+  Règle : **tout `:hover` va dans `@media (hover: hover) and (pointer: fine)`**, sur les deux sites ; pareil en JS
+  pour `mouseover`. Le clavier (`:focus-visible`) reste hors de ce bloc. Pas de Safari ici : à confirmer par lui.
+- Après un glisser dans une salle, les appuis ne sont ignorés que 80 ms (400 avant).
+
 ## Voir le site
 
 `node outils/serveur-local.js` puis http://localhost:5500/musee/ (site classique : http://localhost:5500/).

@@ -236,7 +236,10 @@ function afficherCalques(calques) {
 }
 
 // au survol d'une zone (souris ou clavier), son calque brille légèrement (classe "brille")
+// (au doigt : rien, un faux survol avalerait le premier appui)
+const vraieSouris = matchMedia("(hover: hover) and (pointer: fine)");
 function brillerCalque(e, allume) {
+  if (e.type.startsWith("mouse") && !vraieSouris.matches) return;
   const zone = e.target.closest?.(".zone");
   if (!zone || (e.relatedTarget && zone.contains(e.relatedTarget))) return;
   const type = [...zone.classList].find(c => c.startsWith("zone-")).slice(5);
@@ -372,7 +375,7 @@ scene.addEventListener("pointerup", lacher);
 scene.addEventListener("pointercancel", lacher);
 // un glisser ne doit pas ouvrir la zone sur laquelle le doigt s'est levé
 scene.addEventListener("click", e => {
-  if (performance.now() - finDuGlisse < 400) { e.stopPropagation(); e.preventDefault(); }
+  if (performance.now() - finDuGlisse < 80) { e.stopPropagation(); e.preventDefault(); }
 }, true);
 
 scene.addEventListener("focusin", e => {

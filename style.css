@@ -51,6 +51,11 @@ h1 {
 }
 
 
+/* téléphone : un appui part tout de suite, sans attendre un éventuel double appui (zoom).
+   Les effets :hover sont réservés à la vraie souris (@media hover + pointer: fine) : sur iPhone,
+   un survol qui change la page avale le premier appui, il fallait toucher deux fois. */
+a, button { touch-action: manipulation; }
+
 /* 2. EN-TÊTE ET LOGO ------------------------------------------------------- */
 
 header {
@@ -93,8 +98,10 @@ header:not(.header-accueil) .logo {
   transition: color 0.3s;
 }
 
-.bouton-musee:hover {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .bouton-musee:hover {
+    color: var(--accent);
+  }
 }
 
 /* accueil : le même petit bouton, en haut à gauche, vers la boutique */
@@ -136,8 +143,10 @@ header:not(.header-accueil) .logo {
   letter-spacing: 2px;
   text-transform: uppercase;
 }
-.boitier-musee:hover .boitier-legende,
 .boitier-musee:focus-visible .boitier-legende { color: var(--accent); }
+@media (hover: hover) and (pointer: fine) {
+  .boitier-musee:hover .boitier-legende { color: var(--accent); }
+}
 .boitier-musee.parti { visibility: hidden; }   /* la grande vidéo a pris le relais */
 
 /* le boîtier en grand : il s'ouvre, le CD sort et tourne */
@@ -227,9 +236,11 @@ header:not(.header-accueil) .logo {
   transition: filter 0.4s, transform 0.6s;
 }
 
-.carte:hover img {
-  filter: grayscale(1) brightness(0.45);
-  transform: scale(1.05);
+@media (hover: hover) and (pointer: fine) {
+  .carte:hover img {
+    filter: grayscale(1) brightness(0.45);
+    transform: scale(1.05);
+  }
 }
 
 .carte p {
@@ -249,8 +260,10 @@ header:not(.header-accueil) .logo {
   letter-spacing: 9px;
 }
 
-.carte:hover p {
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  .carte:hover p {
+    opacity: 1;
+  }
 }
 
 /* texte de présentation, tout en haut */
@@ -307,8 +320,10 @@ header:not(.header-accueil) .logo {
   transition: color 0.3s;
 }
 
-.carrousel-fleche:hover {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .carrousel-fleche:hover {
+    color: var(--accent);
+  }
 }
 
 .carrousel-points {
@@ -359,8 +374,10 @@ header:not(.header-accueil) .logo {
   transition: filter 0.4s;
 }
 
-.dernier:hover img {
-  filter: grayscale(1) brightness(0.45);
+@media (hover: hover) and (pointer: fine) {
+  .dernier:hover img {
+    filter: grayscale(1) brightness(0.45);
+  }
 }
 
 .dernier h3 {
@@ -373,8 +390,10 @@ header:not(.header-accueil) .logo {
   transition: color 0.4s;
 }
 
-.dernier:hover h3 {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .dernier:hover h3 {
+    color: var(--accent);
+  }
 }
 
 .dernier-meta {
@@ -554,8 +573,10 @@ header:not(.header-accueil) .logo {
   transition: color 0.3s;
 }
 
-.liens a:hover {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .liens a:hover {
+    color: var(--accent);
+  }
 }
 
 /* boutons de tri des projets */
@@ -580,8 +601,10 @@ header:not(.header-accueil) .logo {
   transition: color 0.3s, border-color 0.3s;
 }
 
-.tri button:hover {
-  color: #fff;
+@media (hover: hover) and (pointer: fine) {
+  .tri button:hover {
+    color: #fff;
+  }
 }
 
 .tri button.actif {
@@ -612,9 +635,11 @@ header:not(.header-accueil) .logo {
   transition: filter 0.4s, transform 0.6s;
 }
 
-.projet:hover img {
-  filter: grayscale(1) brightness(0.45);
-  transform: scale(1.05);
+@media (hover: hover) and (pointer: fine) {
+  .projet:hover img {
+    filter: grayscale(1) brightness(0.45);
+    transform: scale(1.05);
+  }
 }
 
 .projet span {
@@ -635,8 +660,10 @@ header:not(.header-accueil) .logo {
   transition: opacity 0.4s;
 }
 
-.projet:hover span {
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  .projet:hover span {
+    opacity: 1;
+  }
 }
 
 
@@ -680,8 +707,10 @@ header:not(.header-accueil) .logo {
   transition: color 0.3s;
 }
 
-#retour:hover {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  #retour:hover {
+    color: var(--accent);
+  }
 }
 
 #media .photo-serie {
@@ -738,8 +767,10 @@ header:not(.header-accueil) .logo {
   transition: color 0.3s;
 }
 
-.equipe a:hover {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .equipe a:hover {
+    color: var(--accent);
+  }
 }
 
 .equipe span {
@@ -766,8 +797,10 @@ header:not(.header-accueil) .logo {
   transition: color 0.3s;
 }
 
-.projet-nav a:hover {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .projet-nav a:hover {
+    color: var(--accent);
+  }
 }
 
 .projet-nav small {
@@ -809,8 +842,10 @@ header:not(.header-accueil) .logo {
   transition: color 0.3s;
 }
 
-.pied a:hover {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .pied a:hover {
+    color: var(--accent);
+  }
 }
 
 /* le mail garde ses minuscules */
@@ -855,8 +890,10 @@ header:not(.header-accueil) .logo {
   border-bottom: 1px solid var(--accent);
 }
 
-.mentions a:hover {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .mentions a:hover {
+    color: var(--accent);
+  }
 }
 
 .mentions .a-completer {
@@ -918,8 +955,10 @@ header:not(.header-accueil) .logo {
   transition: filter 0.4s;
 }
 
-.boutique-grille a:hover img {
-  filter: grayscale(1) brightness(0.7);
+@media (hover: hover) and (pointer: fine) {
+  .boutique-grille a:hover img {
+    filter: grayscale(1) brightness(0.7);
+  }
 }
 
 .boutique-nom {
@@ -931,8 +970,10 @@ header:not(.header-accueil) .logo {
   transition: color 0.3s;
 }
 
-.boutique-grille a:hover .boutique-nom {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .boutique-grille a:hover .boutique-nom {
+    color: var(--accent);
+  }
 }
 
 .boutique-prix {
@@ -989,9 +1030,13 @@ header:not(.header-accueil) .logo {
   transition: opacity 0.3s;
 }
 
-.boutique-miniatures button[aria-pressed="true"],
-.boutique-miniatures button:hover {
+.boutique-miniatures button[aria-pressed="true"] {
   opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .boutique-miniatures button:hover {
+    opacity: 1;
+  }
 }
 
 .boutique-miniatures button[aria-pressed="true"] {
@@ -1088,9 +1133,11 @@ header:not(.header-accueil) .logo {
   transition: background 0.3s, color 0.3s;
 }
 
-.boutique-commander:hover {
-  background: var(--accent);
-  color: #000;
+@media (hover: hover) and (pointer: fine) {
+  .boutique-commander:hover {
+    background: var(--accent);
+    color: #000;
+  }
 }
 
 .boutique-note {
@@ -1162,7 +1209,7 @@ body::after {
 /* 7. ACCESSIBILITÉ --------------------------------------------------------- */
 
 /* écrans tactiles : pas de survol, les titres restent visibles en bas des images */
-@media (hover: none) {
+@media (hover: none), (pointer: coarse) {
   .carte p {
     opacity: 1;
     align-items: flex-end;
