@@ -91,6 +91,19 @@ body {
   height: max(100dvh, calc(100vw / var(--ratio)));
 }
 
+/* ordinateur, fenêtre étroite (ex. la moitié de l'écran) : le hall en entier, posé en bas, le ciel
+   au-dessus. Sinon la cabine, qui ouvre le menu, sort de l'écran et la souris ne peut pas glisser. */
+@media (pointer: fine) and (max-aspect-ratio: 3/2) and (min-width: 701px),
+       (pointer: fine) and (max-aspect-ratio: 3/2) and (orientation: landscape) {
+  .scene.hall {
+    top: auto;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 100vw;
+    height: calc(100vw / var(--ratio));
+  }
+}
+
 .scene-image {
   display: block;
   width: 100%;
@@ -313,6 +326,12 @@ a, button { touch-action: manipulation; }
   height: var(--h);
   pointer-events: none;          /* le vide autour de la main laisse cliquer la salle */
   animation: tc-monte .25s ease-out;
+}
+/* ordinateur, fenêtre étroite : la main rapetisse pour ne pas cacher l'écran de la télé. Elle tient
+   à droite de l'écran (qui finit 17 % de la hauteur après le milieu) ou, au pire, dessous (35vh).
+   Sans effet dès que la fenêtre est plus large que 3/2. */
+@media (pointer: fine) {
+  .telecommande { --h: min(54vh, 92vw, max(35vh, (50vw - 19vh) / 1.0345)); }
 }
 .telecommande[hidden] { display: none; }
 @keyframes tc-monte { from { transform: translateY(60%); } }

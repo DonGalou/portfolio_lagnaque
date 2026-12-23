@@ -196,6 +196,7 @@ function afficherRendu(nomScene, renduModele = RENDU_MODELE) {
     let propre = true;
     imageScene.onload = () => {
       scene.style.setProperty("--ratio", imageScene.naturalWidth / imageScene.naturalHeight);
+      scene.classList.toggle("hall", propre && nomScene === "salle-hall");   // fenêtre étroite : musee.css
       resolve(propre);
     };
     imageScene.onerror = () => {

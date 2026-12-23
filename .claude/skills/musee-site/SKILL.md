@@ -307,6 +307,13 @@ description: Code et données du site La Gnaque — musée en point and click (m
 - Mot « Ici, c'est la petite visite… » dans le hall (`MOT_TELEPHONE`) : faire comprendre que c'est mieux sur PC.
 - **Flèches vertes ▼ qui clignotent : retirées partout** (« ça nous sort du truc »), ne pas les remettre.
 
+## Musée sur ordinateur, fenêtre étroite (24 décembre 2026)
+
+- Fenêtre calée sur la moitié de l'écran : la cabine (seul accès au menu) sortait du hall, la télécommande cachait la télé.
+- Sous 3/2, à la souris seulement : `.scene.hall` (classe posée par `afficherRendu`) montre le hall entier, posé en bas,
+  le ciel au-dessus ; `--h` de `.telecommande` rapetisse pour laisser l'écran de la télé visible (`musee.css`).
+- La barre de favoris rogne seulement un peu le haut et le bas. Firefox et Safari : pas testés.
+
 ## Voir le site
 
 `node outils/serveur-local.js` puis http://localhost:5500/musee/ (site classique : http://localhost:5500/).
