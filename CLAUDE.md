@@ -62,8 +62,9 @@ classique comme « mode classique ».
   mâchoire, logo en lettres, vague de lettres au lieu du câble blanc) ; un seul appui suffit sur téléphone ; musée sur
   téléphone (petit écran en haut, boutons ou projets en bas, vidéos dans YouTube, mot « mieux sur ordinateur »).
 
-- **Pages membre, projet et boutique, 24 décembre** (en ligne) : elles paraissaient fades à côté de l'accueil. Fond en petits caractères (`fond.js`) : nom immense sur la page membre, image du projet sur la page projet,
-  « Bientôt » sur la boutique fermée ; mentions inchangées ; à confirmer par lui sur son téléphone (skill `musee-site`).
+- **Pages membre, projet et boutique, 24 décembre** (en ligne `4240088`, vérifié ; skill `musee-site`) : fond en petites
+  lettres (`fond.js`) : nom du membre, image du projet, « Bientôt ». Mentions inchangées. **Attend son avis** : vrai
+  téléphone, et fond qui bouge pendant une vidéo (à figer sur les pages projet si ça le gêne).
 
 ## Choix faits : ne pas les reproposer
 

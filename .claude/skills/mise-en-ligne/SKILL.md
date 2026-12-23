@@ -28,6 +28,12 @@ description: Git, branches et mise en ligne du site La Gnaque — commits, fusio
   ajouter *Require a pull request* ni *Restrict updates* : risque de bloquer les enregistrements du `/admin`.
 - Ne pas écrire dans le dépôt (public) les points faibles encore ouverts.
 
+## Vérifier après un push (24 décembre 2026)
+
+- Pendant la publication, une page peut être nouvelle alors que ses `.css` / `.js` sont encore anciens (ou en 404), et le
+  navigateur garde ce mélange jusqu'à 4 h. Attendre que **tous** les fichiers changés soient bons (`curl` avec un
+  paramètre au hasard) avant d'ouvrir le site ; sinon Ctrl + F5.
+
 ## Plan du site pour Google (23 décembre 2026)
 
 - `functions/sitemap.xml.js` : fonction Cloudflare Pages (la première du site), lancée à chaque demande de
