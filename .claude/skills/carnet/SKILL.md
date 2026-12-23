@@ -41,6 +41,17 @@ Documents pour l'utilisateur (à garder à jour aussi quand une façon de faire 
    « 22/11 · Rangement du dossier »), d'après ce qui a vraiment été fait, et la ranger dans le
    groupe « La Gnaque » de la barre latérale si elle n'y est pas.
 
+## Fin de discussion : tout ranger (demandé le 23 décembre 2026)
+
+Dès qu'il dit que c'est fini, sans attendre qu'il le demande :
+
+1. Titre et groupe « La Gnaque » (point 6 ci-dessus).
+2. Carnet et mémoire à jour : ce qui est fait, ce qui reste.
+3. Git : supprimer les branches locales déjà fusionnées dans `main` (`git branch -d`, jamais `-D`), signaler
+   ce qui n'est pas commité. Commit et push : toujours avec son accord.
+4. Fichiers temporaires créés pendant la discussion : les enlever. Ses fichiers à lui : demander avant.
+5. Finir par un bilan de quelques lignes.
+
 ## Conseils de consommation (de soi-même, en une ligne, au bon moment, pas à chaque message)
 
 - Proposer une **nouvelle discussion** quand celle-ci s'allonge ou qu'une étape se termine —

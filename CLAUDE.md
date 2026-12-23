@@ -24,7 +24,8 @@ classique comme « mode classique ».
 - **Ne génère aucune image** : c'est lui qui fait tous les visuels. Des scripts Blender qui
   préparent une scène (géométrie, caméra, matériaux) sont acceptés ; le rendu (F12), c'est lui.
 - Rejette ce qui « fait IA » et le rétro trop propre / pastiche. Aime le kitsch sincère des années 90.
-- **À chaque fin de discussion** : lui donner un bon titre « JJ/MM · sujet » (skill `carnet`).
+- **À chaque fin de discussion** : tout ranger de soi-même, sans attendre qu'il le demande (skill `carnet`,
+  « Fin de discussion »).
 - Il surveille sa consommation : lui donner **de soi-même**, en une ligne et au bon moment, des
   conseils pour économiser des tokens (skill `carnet`). Pas à chaque message.
 
@@ -52,6 +53,7 @@ classique comme « mode classique ».
 - **Teaser** (`..\teaser\`, hors du dépôt) : boîtier 3D, jaquette, « économiseur DVD » After Effects.
 - **Rangement du 23 décembre** (branche `rangement/decembre`) : ce carnet raccourci, `_redirects`
   (cache les fichiers de travail aux visiteurs de lagnaque.fr), discussions renommées et rangées.
+- **Enregistrement par le `/admin` revérifié le 23 décembre** après la sécurité : en ligne en 2 minutes environ.
 - **Sécurité, 23 décembre** (en ligne `5397752`) : audit, corrections, `main` protégée sur GitHub (ni suppression
   ni écrasement). Règles à suivre dans le skill `mise-en-ligne`. Suite notée hors du dépôt, qui est public.
 
@@ -73,7 +75,7 @@ classique comme « mode classique ».
 3. **Bruit du lecteur de CD-ROM** (Freesound, CC0, trouvé par lui) → `sons/musee/lecteur-cd.mp3`,
    se branche tout seul. Si envie : `fermer.mp3`, ambiances par salle.
 4. **Teaser DVD** : export de « DVD Insta » à refaire par lui.
-5. Images ajoutées par le `/admin` : souvent lourdes (celle de Garl : 2,2 Mo), les passer dans
+5. Images ajoutées par le `/admin` : souvent lourdes (celle de Garl, allégée le 23 décembre), les passer dans
    `outils/alleger_images.ps1` puis changer leur chemin dans `data/projets.json`.
 6. Plus tard : porte gothique (après la balade photo), poussières de la jaquette, textes du rond du CD,
    disciplines sous les cartes des membres.
