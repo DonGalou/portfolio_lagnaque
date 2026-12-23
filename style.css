@@ -2,10 +2,10 @@
    LA GNAQUE — feuille de style
    1. Base
    2. En-tête et logo
-   3. Accueil (cartes des membres)
+   3. Accueil (cartes des membres, mâchoire de l'ouverture)
    4. Page membre (infos, tri, projets)
    5. Page projet
-   6. Câble et arrivée sur la page membre
+   6. Vague de lettres (de l'accueil à la page membre)
    7. Accessibilité
    8. Mobile
    ========================================================================== */
@@ -70,9 +70,10 @@ header:not(.header-accueil) .logo {
   height: 90px;
 }
 
-/* accueil : logo centré */
+/* accueil : la boutique et le musée dans les coins, de part et d'autre du texte */
 .header-accueil {
   position: relative;
+  padding: 0;
   display: flex;
   justify-content: center;
 }
@@ -183,11 +184,12 @@ header:not(.header-accueil) .logo {
   pointer-events: none;
   transition: opacity .5s;
 }
-.intro-plein.intro-noir::after { opacity: 1; }  /* (pas « .noir » : déjà pris par arrivee.js, opacité 0) */
+.intro-plein.intro-noir::after { opacity: 1; }
 
-/* écrans étroits : le bouton passe sous le logo */
-@media (max-width: 700px) {
+/* écrans étroits : la boutique puis le musée, au-dessus du texte */
+@media (max-width: 900px) {
   .header-accueil {
+    padding: 20px 20px 0;
     flex-direction: column;
     align-items: center;
   }
@@ -205,7 +207,7 @@ header:not(.header-accueil) .logo {
   display: flex;
   justify-content: center;
   gap: 40px;
-  padding: 40px;
+  padding: 36px 40px 40px;
 }
 
 .carte {
@@ -251,19 +253,19 @@ header:not(.header-accueil) .logo {
   opacity: 1;
 }
 
-/* texte de présentation sous les cartes */
+/* texte de présentation, tout en haut */
 .intro {
   max-width: 60ch;
-  margin: 20px auto 80px;
-  padding: 0 40px;
+  margin: 0 auto;
+  padding: 44px 40px 0;
   text-align: center;
 }
 
 .intro p {
-  margin: 0 0 20px;
+  margin: 0;
   font-size: 1.1rem;
-  line-height: 1.8;
-  color: #bbb;
+  line-height: 1.6;
+  color: #eee;
 }
 
 /* derniers projets sous les cartes (10 décembre, d'après son croquis) :
@@ -412,6 +414,86 @@ header:not(.header-accueil) .logo {
   .dernier img,
   .dernier h3 {
     transition: none;
+  }
+}
+
+
+/* 3 bis. ACCUEIL : LA MÂCHOIRE (accueil.js) ---------------------------------- */
+
+/* le logo blanc de l'ouverture : caché dès que la page apparaît */
+.machoire {
+  position: fixed;
+  z-index: -1;
+  left: 50%;
+  top: 0;
+  width: min(104vw, 170vh);
+  aspect-ratio: 3 / 2;
+  transform: translate(-50%, calc(48vh - 50%)) scale(.68);
+  opacity: 0;
+  pointer-events: none;
+}
+.ouverture .machoire { opacity: 1; }
+.machoire img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.machoire.tremble img { filter: url(#tremble); }
+
+/* les trois morceaux du logo (frontières tracées à la main entre les dents et les lettres) */
+.m-haut { --sens: -1; clip-path: polygon(0.00% 0.00%, 0.00% 37.43%, 21.90% 37.43%, 23.81% 32.57%, 27.14% 28.57%, 28.57% 30.71%, 34.29% 30.71%, 44.76% 29.29%, 52.38% 34.00%, 57.14% 34.29%, 60.95% 33.14%, 68.57% 25.71%, 81.90% 25.71%, 86.19% 32.14%, 88.48% 42.86%, 88.48% 49.29%, 100.00% 49.29%, 100.00% 0.00%); }
+.m-lettres { clip-path: polygon(0.00% 37.43%, 21.90% 37.43%, 23.81% 32.57%, 27.14% 28.57%, 28.57% 30.71%, 34.29% 30.71%, 44.76% 29.29%, 52.38% 34.00%, 57.14% 34.29%, 60.95% 33.14%, 68.57% 25.71%, 81.90% 25.71%, 86.19% 32.14%, 88.48% 42.86%, 88.48% 49.29%, 100.00% 49.29%, 100.00% 73.86%, 76.19% 73.86%, 70.48% 71.43%, 65.71% 70.00%, 53.33% 67.14%, 52.86% 63.57%, 44.76% 62.86%, 27.62% 62.86%, 22.38% 60.00%, 20.76% 52.86%, 19.05% 42.86%, 12.38% 38.57%, 0.00% 37.43%); }
+.m-bas { --sens: 1; clip-path: polygon(0.00% 37.43%, 12.38% 38.57%, 19.05% 42.86%, 20.76% 52.86%, 22.38% 60.00%, 27.62% 62.86%, 44.76% 62.86%, 52.86% 63.57%, 53.33% 67.14%, 65.71% 70.00%, 70.48% 71.43%, 76.19% 73.86%, 100.00% 73.86%, 100.00% 100.00%, 0.00% 100.00%); }
+
+/* le coup de mâchoire : elle s'ouvre, attend un instant, claque */
+.mord .m-haut,
+.mord .m-bas { animation: mord 1.7s both; }
+.mord .m-lettres { animation: choc 1.7s both; }
+@keyframes mord {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  60% { transform: translateY(calc(var(--sens) * 11%)); }
+  74% { transform: translateY(calc(var(--sens) * 12%)); animation-timing-function: cubic-bezier(.8, 0, 1, .7); }
+  81% { transform: translateY(calc(var(--sens) * -3%)); animation-timing-function: ease-out; }
+  90%, 100% { transform: none; }
+}
+@keyframes choc {
+  0%, 80% { transform: none; }
+  83% { transform: scale(1.03, .93); }
+  90%, 100% { transform: none; }
+}
+
+/* le fond : le logo en petits caractères, derrière toute la page */
+#fond-lettres {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.ouverture #fond-lettres { visibility: hidden; }
+
+/* le reste de la page apparaît après le claquement */
+.header-accueil > *, .accueil .intro, .accueil .membres, .accueil .derniers, .accueil .pied {
+  transition: opacity .9s;
+}
+.ouverture .header-accueil > *, .ouverture .intro, .ouverture .membres,
+.ouverture .derniers, .ouverture .pied { opacity: 0; }
+
+/* un peu plus clair que sur les autres pages, pour rester lisible sur le fond */
+.accueil .dernier-meta, .accueil .pied, .accueil .pied a { color: #bbb; }
+
+/* écrans moyens : la légende du boîtier arrive au-dessus du troisième portrait */
+@media (min-width: 901px) and (max-width: 1340px) {
+  .membres { padding-top: 56px; }
+}
+@media (max-width: 900px) {
+  .intro { padding-top: 24px; }
+}
+@media (max-width: 700px) {
+  .machoire {
+    width: 160vw;
+    transform: translate(-50%, calc(48vh - 50%)) scale(.6);
   }
 }
 
@@ -1040,56 +1122,19 @@ header:not(.header-accueil) .logo {
 }
 
 
-/* 6. CÂBLE ET ARRIVÉE SUR LA PAGE MEMBRE ----------------------------------- */
+/* 6. VAGUE DE LETTRES (de l'accueil à la page membre, vague.js) ------------- */
 
-/* le câble lumineux (accueil → page membre) */
-#cable {
+#vague {
   position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
+  top: 0;
+  left: 0;
   z-index: 10;
-}
-
-#cable-trait {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 2;
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 6px #fff);
-}
-
-#cable-point {
-  fill: #fff;
-  filter: drop-shadow(0 0 10px #fff);
-  opacity: 0;
-}
-
-/* à l'arrivée : tout est dans le noir, puis s'allume au passage de l'onde
-   (classes ajoutées et retirées par arrivee.js) */
-.noir {
-  opacity: 0;
-  transition: opacity 0.7s;
-}
-
-.noir.allume {
-  opacity: 1;
-}
-
-/* petit flash lumineux autour d'un carré quand l'onde l'atteint */
-.projet.allume {
-  animation: eclair 1.2s ease-out;
-}
-
-@keyframes eclair {
-  0%   { box-shadow: 0 0 60px 10px rgba(255, 255, 255, 0.6); }
-  100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+  pointer-events: none;
 }
 
 /* GRAIN ---------------------------------------------------------------- */
 
-/* voile de bruit qui vibre légèrement sur tout le site, sous le câble */
+/* voile de bruit qui vibre légèrement sur tout le site, sous la vague de lettres */
 body::after {
   content: "";
   position: fixed;
@@ -1142,18 +1187,13 @@ button:focus-visible {
 /* personnes qui demandent moins d'animations */
 @media (prefers-reduced-motion: reduce) {
   .carte img,
-  .projet img,
-  .noir {
+  .projet img {
     transition: none;
   }
 
   .carte:hover img,
   .projet:hover img {
     transform: none;
-  }
-
-  .projet.allume {
-    animation: none;
   }
 }
 

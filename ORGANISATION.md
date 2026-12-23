@@ -9,6 +9,8 @@
 | `data/membres.json` | les membres (modifiés depuis `/admin`) |
 | `data/projets.json` | les œuvres (modifiées depuis `/admin`) |
 | `admin/` | le tableau de bord pour ajouter des membres et des œuvres |
+| `accueil.js` | l'ouverture de l'accueil (coup de mâchoire) et le logo en caractères derrière la page |
+| `vague.js` | les lettres qui avalent l'écran, de l'accueil à la page d'un membre |
 | `images/` | logo, photos des membres, `projets/` (couvertures des œuvres) |
 
 ## Le musée

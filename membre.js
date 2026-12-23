@@ -18,16 +18,9 @@ function trier(liste, mode) {
   return copie;
 }
 
-// lance l'animation d'arrivée une fois les projets affichés
-function lancerArrivee() {
-  const s = document.createElement("script");
-  s.src = "arrivee.js?v=20261225";
-  document.body.appendChild(s);
-}
-
 function introuvable() {
   document.getElementById("nom").textContent = "Membre introuvable";
-  document.documentElement.classList.remove("arrivee");
+  Vague.decouvrir();
 }
 
 chargerMembres().then(membres => {
@@ -69,11 +62,11 @@ chargerMembres().then(membres => {
       );
 
       afficherProjets("recent");
-      lancerArrivee();
+      Vague.decouvrir();
     })
     .catch(() => {
       document.getElementById("projets").innerHTML =
         "<p>Les projets n'ont pas pu être chargés.</p>";
-      document.documentElement.classList.remove("arrivee");
+      Vague.decouvrir();
     });
 }).catch(introuvable);

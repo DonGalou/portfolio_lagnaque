@@ -2,7 +2,7 @@
 
 Ce carnet remplace l'historique des discussions précédentes. Il est volontairement court : le
 détail est dans les **skills** (`.claude/skills/`), à charger selon le sujet (liste en bas).
-État au **23 décembre 2026**.
+État au **24 décembre 2026**.
 
 ## Le projet
 
@@ -36,7 +36,7 @@ classique comme « mode classique ».
 - **Les membres écrivent directement sur `main`** par le `/admin` : `git fetch` + avance rapide avant
   de travailler et avant chaque fusion. Jamais de force ; retour en arrière = `git revert`
   (repères : tags `site-simple` et `avant-musee`).
-- À chaque retouche d'un `.css` ou `.js`, changer le numéro `?v=AAAAMMJJ` **partout** (actuel : `20261225`).
+- À chaque retouche d'un `.css` ou `.js`, changer le numéro `?v=AAAAMMJJ` **partout** (actuel : `20261226`).
 - Le dépôt est public : aucun mot de passe, clé ou e-mail dans les fichiers.
 - `outils/blender/salle_modele.py` **efface toute la scène** : jamais dans une salle aménagée.
 
@@ -56,9 +56,15 @@ classique comme « mode classique ».
 - **Enregistrement par le `/admin` revérifié le 23 décembre** après la sécurité : en ligne en 2 minutes environ.
 - **Sécurité, 23 décembre** (en ligne `5397752`) : audit, corrections, `main` protégée sur GitHub (ni suppression
   ni écrasement). Règles à suivre dans le skill `mise-en-ligne`. Suite notée hors du dépôt, qui est public.
+- **Plan du site pour Google, 23 décembre** (en ligne `ce6a11c`, vérifié) : `/sitemap.xml` fabriqué tout seul
+  d'après `data/`, et `robots.txt` (skill `mise-en-ligne`).
+- **Ouverture de l'accueil classique, 23 décembre** (branche locale `accueil/machoire`, commitée le 24, **pas publiée**) :
+  le logo mord une fois, éclate, et reste en fond en petits caractères (skill `musee-site`). Le **câble blanc** est
+  remplacé par une vague de lettres au nom du membre (`vague.js`) qui se referme sur le clic (son idée).
 
 ## Choix faits : ne pas les reproposer
 
+- Accueil classique : pas de liste numérotée des projets (carrousel gardé), noms des membres **au survol** (« rendre curieux »).
 - Grain animé : sans. Komet : images fixes, pas d'extraits vidéo. Fenêtre YouTube en grand : gardée.
 - Écran pixellisé de la borne : gardé. Tableaux du hall : pas cliquables. Tri « Sélection » : retiré.
 - Par-dessus la scène, seulement « ◀ Retour » et le cartel. Télécommande toujours à l'écran.
@@ -68,6 +74,8 @@ classique comme « mode classique ».
 
 ## À faire
 
+0. **Ouverture de l'accueil** : « pas mal » (son avis) ; essai sur son téléphone (iPhone surtout), puis, avec son
+   accord, fusion dans `main` et publication.
 1. **Textes** : 3 bios et 16 descriptions d'œuvres, à écrire **par les membres** dans le `/admin` (les
    textes provisoires sont masqués en ligne). Rôles et titre de la série photo de Vieille Branche à confirmer.
 2. **Boutique**, quand les t-shirts existeront : photos des deux couleurs, nom, prix, puis
@@ -79,6 +87,9 @@ classique comme « mode classique ».
    `outils/alleger_images.ps1` puis changer leur chemin dans `data/projets.json`.
 6. Plus tard : porte gothique (après la balade photo), poussières de la jaquette, textes du rond du CD,
    disciplines sous les cartes des membres.
+7. **Google Search Console** (facultatif, par lui) : type Domaine, TXT dans le DNS Cloudflare, puis déclarer le sitemap.
+8. Manques proposés le 23 décembre, **sans réponse de lui** : bloc « Travailler avec nous / nous rejoindre » ; champ
+   « Avec / merci à » pour les gens hors collectif ; aperçu de partage propre à chaque projet ; police Perfect DOS à citer dans les mentions.
 
 Questions ouvertes : esthétique de la fenêtre du pupitre, texte de présentation (skill `musee-site`).
 Détail et raisons des décisions passées : `.claude/skills/carnet/historique.md` (à ouvrir si besoin seulement).

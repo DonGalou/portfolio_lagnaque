@@ -17,27 +17,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261225">
-    <script>
-    if (sessionStorage.getItem("cableX")) {
-      document.documentElement.classList.add("arrivee");
-      const s = document.createElement("style");
-      s.textContent = `
-        html.arrivee header a,
-        html.arrivee #nom,
-        html.arrivee #infos,
-        html.arrivee #tri,
-        html.arrivee .projet {
-          opacity: 0 !important;
-          transition: none !important;
-        }
-      `;
-      document.head.appendChild(s);
-
-      // filet de sécurité : si quelque chose plante, la page se rallume toute seule
-      setTimeout(() => document.documentElement.classList.remove("arrivee"), 6000);
-    }
-  </script>
+  <link rel="stylesheet" href="style.css?v=20261226">
+  <!-- venu de l'accueil : l'écran est couvert de lettres, membre.js le découvre -->
+  <script src="vague.js?v=20261226"></script>
+  <script>Vague.couvrir();</script>
 </head>
 <body>
   <header>
@@ -65,13 +48,8 @@
     <span>© La Gnaque · Toulouse</span>
   </footer>
 
-  <svg id="cable">
-    <path id="cable-trait"></path>
-    <circle id="cable-point" r="6"></circle>
-  </svg>
-
-  <script src="donnees.js?v=20261225"></script>
-  <script src="membre.js?v=20261225"></script>
+  <script src="donnees.js?v=20261226"></script>
+  <script src="membre.js?v=20261226"></script>
 
 </body>
 </html>

@@ -183,6 +183,21 @@ Tout se règle en haut de `musee/musee.js`, dans la liste `BOUTIQUE`.
 
 Les commandes arrivent par mail sur contact@lagnaque.fr (pas de paiement sur le site).
 
+## 7 quater. L'ouverture de l'accueil (le coup de mâchoire)
+
+Les réglages sont en haut de `accueil.js`, dans `FOND` :
+
+- `force` : le logo du fond plus ou moins clair (0 = invisible, 1 = blanc) ;
+- `vitesse` : la vitesse des nuages qui remplissent et vident les dents ;
+- `eclat` : la durée de l'éclatement, en millisecondes ;
+- `souris` : la taille de la lueur autour de la souris (0 = sans) ;
+- `largeur` et `hauteur` : la taille des caractères.
+
+L'ouverture ne se joue qu'une fois par visite : pour la revoir, ouvre le site dans un **nouvel onglet**.
+
+Au clic sur un portrait, les lettres avalent l'écran : réglages en haut de `vague.js`, dans `VAGUE`
+(`aller` et `retour` = les durées en millisecondes, `bord` = la largeur du bord effiloché).
+
 ## 8. Quand quelque chose ne marche pas
 
 | Ce que tu vois | La cause habituelle |

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- ESSAI (23 décembre 2026) : le logo en grand, animé, au fond de l'accueil ; copie d'index.html -->
+    <base href="/">
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Gnaque</title>
+    <meta name="description" content="Collectif d'artistes né à Toulouse en 2025 : clips, films, photographie, et la porte ouverte à toutes les autres formes d'art.">
+    <!-- l'aperçu quand on partage le lien (Instagram, WhatsApp…) et l'icône de l'onglet -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="La Gnaque">
+    <meta property="og:title" content="La Gnaque">
+    <meta property="og:description" content="Collectif d'artistes né à Toulouse en 2025 : clips, films, photographie, et la porte ouverte à toutes les autres formes d'art.">
+    <meta property="og:image" content="https://lagnaque.fr/images/partage.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/images/icone.png">
+    <link rel="apple-touch-icon" href="/images/icone.png">
+    <link rel="stylesheet" href="style.css?v=20261225">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
+<script>
+      // la page reste cachée le temps du coup de mâchoire (une fois par visite, pas si « moins d'animations »)
+      if (!sessionStorage.getItem("ouverture-vue") && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+        document.documentElement.classList.add("ouverture");
+    </script>
+    <style>
+      /* la mâchoire : trois fois la même image, chacune ne montre que son morceau */
+      .machoire { --haut: 50vh; position: fixed; z-index: -1; left: 50%; top: 0; width: min(104vw, 170vh); aspect-ratio: 3 / 2;
+        pointer-events: none; opacity: 0;
+        transform: translate(-50%, calc(48vh - 50%)) scale(var(--grand, .68)); }
+      .ouverture .machoire { opacity: 1; }
+      /* le fond : une toile fixe derrière toute la page (dessinée par le script du bas) */
+      #grille { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+      .ouverture #grille { visibility: hidden; }
+      .machoire > div { position: absolute; inset: 0; }
+      .machoire img { width: 100%; height: 100%; display: block; }
+      .m-haut img { clip-path: polygon(0.00% 0.00%, 0.00% 37.43%, 21.90% 37.43%, 23.81% 32.57%, 27.14% 28.57%, 28.57% 30.71%, 34.29% 30.71%, 44.76% 29.29%, 52.38% 34.00%, 57.14% 34.29%, 60.95% 33.14%, 68.57% 25.71%, 81.90% 25.71%, 86.19% 32.14%, 88.48% 42.86%, 88.48% 49.29%, 100.00% 49.29%, 100.00% 0.00%); }
+      .m-lettres img { clip-path: polygon(0.00% 37.43%, 21.90% 37.43%, 23.81% 32.57%, 27.14% 28.57%, 28.57% 30.71%, 34.29% 30.71%, 44.76% 29.29%, 52.38% 34.00%, 57.14% 34.29%, 60.95% 33.14%, 68.57% 25.71%, 81.90% 25.71%, 86.19% 32.14%, 88.48% 42.86%, 88.48% 49.29%, 100.00% 49.29%, 100.00% 73.86%, 76.19% 73.86%, 70.48% 71.43%, 65.71% 70.00%, 53.33% 67.14%, 52.86% 63.57%, 44.76% 62.86%, 27.62% 62.86%, 22.38% 60.00%, 20.76% 52.86%, 19.05% 42.86%, 12.38% 38.57%, 0.00% 37.43%); }
+      .m-bas img { clip-path: polygon(0.00% 37.43%, 12.38% 38.57%, 19.05% 42.86%, 20.76% 52.86%, 22.38% 60.00%, 27.62% 62.86%, 44.76% 62.86%, 52.86% 63.57%, 53.33% 67.14%, 65.71% 70.00%, 70.48% 71.43%, 76.19% 73.86%, 100.00% 73.86%, 100.00% 100.00%, 0.00% 100.00%); }
+
+      /* le coup de mâchoire : elle s'ouvre, attend un instant, claque */
+      .mord .m-haut { --sens: -1; animation: mord 1.7s both; }
+      .mord .m-bas { --sens: 1; animation: mord 1.7s both; }
+      .mord .m-lettres { animation: choc 1.7s both; }
+      @keyframes mord {
+        0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+        60% { transform: translateY(calc(var(--sens) * 11%)); }
+        74% { transform: translateY(calc(var(--sens) * 12%)); animation-timing-function: cubic-bezier(.8, 0, 1, .7); }
+        81% { transform: translateY(calc(var(--sens) * -3%)); animation-timing-function: ease-out; }
+        90%, 100% { transform: none; }
+      }
+      @keyframes choc {
+        0%, 80% { transform: none; }
+        83% { transform: scale(1.03, .93); }
+        90%, 100% { transform: none; }
+      }
+
+      /* le reste de la page : apparaît après */
+      .header-accueil > *, .intro, .membres, .derniers, .pied { transition: opacity .9s; }
+      .ouverture .header-accueil > *, .ouverture .intro, .ouverture .membres,
+      .ouverture .derniers, .ouverture .pied { opacity: 0; }
+
+      .header-accueil { padding: 0; }
+      .bouton-musee, .boitier-musee { z-index: 1; }
+      .intro { margin: 0 auto; padding-top: 44px; }
+      .intro p { margin: 0; color: #eee; line-height: 1.6; }
+      .membres { padding-top: 36px; }
+      .dernier-meta, .pied, .pied a { color: #bbb; }
+      @media (max-width: 700px) {
+        .header-accueil { padding: 20px 20px 0; }
+        .intro { padding-top: 24px; }
+        .machoire { --grand: .6; width: 160vw; }
+      }
+      .essai-choix { position: fixed; left: 12px; bottom: 12px; z-index: 40; display: flex; flex-wrap: wrap; gap: 6px; }
+      .essai-choix button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+      .essai-choix button { padding: 8px 12px; background: #000; color: #fff;
+        border: 1px solid #666; font: 400 .8rem var(--police-texte); cursor: pointer; }
+    </style>
+</head>
+
+<body>
+    <!-- le trait qui tremble, comme redessiné à la main image par image -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tremble" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence id="tremble-bruit" type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="1"/>
+      <feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter></svg>
+    <div class="machoire" id="machoire" aria-hidden="true"><div class="m-haut"><img src="images/logo-grand.webp" alt=""></div><div class="m-lettres"><img src="images/logo-grand.webp" alt=""></div><div class="m-bas"><img src="images/logo-grand.webp" alt=""></div></div>
+    <canvas id="grille" aria-hidden="true"></canvas>
+    <div class="essai-choix"><button data-fond="trame">Trame</button><button data-fond="lettres">Lettres</button><button id="rejouer">Revoir l'ouverture</button></div>
+    <header class="header-accueil">
+         <h1 class="cache">La Gnaque</h1>
+         <!-- la boutique, en haut à gauche (fermée : la page dit « bientôt ») -->
+         <a href="boutique.html" class="bouton-musee bouton-boutique">Boutique</a>
+         <a href="musee/" class="bouton-musee" id="bouton-musee">Entrez dans le musée</a>
+         <!-- l'entrée du musée : le boîtier de CD-ROM qui tourne (intro.js) ; il remplace
+              le bouton dès que sa vidéo joue -->
+         <a href="musee/" class="boitier-musee" id="boitier-musee" hidden>
+           <span class="boitier-fenetre"></span>
+           <span class="boitier-legende">Entrez dans le musée</span>
+         </a>
+    </header>
+        <section class="intro">
+        <p>On s'est réunis à Toulouse en 2025 avec une seule règle : faire, et le faire avec la gnaque. On tourne des clips, on filme, on photographie, et la porte reste ouverte à toutes les autres formes d'art.</p>
+        </section>
+    <!-- les cartes des membres : créées d'après data/membres.json (modifié via /admin) -->
+    <main class="membres" id="cartes"></main>
+    <!-- les derniers projets, les plus récents d'abord (d'après data/projets.json) -->
+    <section class="derniers" id="derniers" hidden>
+      <h2>Derniers projets</h2>
+      <div class="carrousel">
+        <button class="carrousel-fleche" id="derniers-avant" aria-label="Projet précédent">◀</button>
+        <div id="derniers-liste" class="carrousel-liste"></div>
+        <button class="carrousel-fleche" id="derniers-apres" aria-label="Projet suivant">▶</button>
+      </div>
+      <div class="carrousel-points" id="derniers-points"></div>
+    </section>
+  <!-- pied de page (le même sur toutes les pages du site classique) -->
+  <footer class="pied">
+    <a href="mailto:contact@lagnaque.fr">contact@lagnaque.fr</a>
+    <a href="https://www.instagram.com/la_gnaque/" target="_blank" rel="noopener">Instagram</a>
+    <a href="boutique.html">Boutique</a>
+    <a href="mentions.html">Mentions légales et crédits</a>
+    <span>© La Gnaque · Toulouse</span>
+  </footer>
+
+        <svg id="cable">
+      <path id="cable-trait"></path>
+      <circle id="cable-point" r="6"></circle>
+      </svg>
+
+    <!-- le boîtier en grand, qui s'ouvre (intro.js) -->
+    <div class="intro-plein" id="intro-plein" hidden>
+      <div class="intro-cadre"></div>
+      <button class="intro-passer">Passer ▶▶</button>
+    </div>
+
+    <script src="donnees.js?v=20261225"></script>
+    <script src="intro.js?v=20261225"></script>
+    <script>
+      // une carte par membre, puis l'animation du câble (qui a besoin des cartes)
+      chargerMembres().then(membres => {
+        document.getElementById("cartes").innerHTML = Object.values(membres).map(m => `
+          <a href="membre.html?id=${encodeURIComponent(m.id)}" class="carte">
+            <img src="${echapper(m.photo)}" alt="${echapper(m.nom)}">
+            <p>${echapper(m.nom)}</p>
+          </a>`).join("");
+        const s = document.createElement("script");
+        s.src = "transition.js?v=20261225";
+        document.body.appendChild(s);
+      });
+
+      // les derniers projets : combien en montrer
+      const NB_DERNIERS = 6;
+      chargerProjets().then(projets => {
+        const liste = Object.entries(projets)
+          .sort((a, b) => String(b[1].dateTri || b[1].date || "")
+            .localeCompare(String(a[1].dateTri || a[1].date || "")))
+          .slice(0, NB_DERNIERS);
+        if (!liste.length) return;
+        document.getElementById("derniers-liste").innerHTML = liste.map(([id, p]) => {
+          const membre = Object.keys(p.equipe)[0] || "";
+          const meta = [(p.disciplines || []).join(", "), p.date].filter(Boolean).join(", ");
+          return `
+          <a href="projet.html?membre=${encodeURIComponent(membre)}&projet=${encodeURIComponent(id)}" class="dernier">
+            <img src="${echapper(p.image)}" alt="">
+            <div>
+              <h3>${echapper(p.titre)}</h3>
+              ${meta ? `<p class="dernier-meta">${echapper(meta)}</p>` : ""}
+              ${p.description ? `<p class="dernier-texte">${echapper(p.description)}</p>` : ""}
+            </div>
+          </a>`;
+        }).join("");
+        document.getElementById("derniers").hidden = false;
+
+        // carrousel : un projet à la fois, flèches, points, glisser du doigt
+        const diapos = [...document.querySelectorAll(".dernier")];
+        const points = document.getElementById("derniers-points");
+        points.innerHTML = diapos.map((_, i) =>
+          `<button aria-label="Projet ${i + 1}"></button>`).join("");
+        let actuel = 0;
+        function montrer(i) {
+          actuel = (i + diapos.length) % diapos.length;
+          diapos.forEach((d, j) => {
+            d.classList.toggle("actif", j === actuel);
+            d.tabIndex = j === actuel ? 0 : -1;
+          });
+          [...points.children].forEach((p, j) => p.classList.toggle("actif", j === actuel));
+          relancer();
+        }
+
+        // défilement automatique : un projet toutes les DUREE_DIAPO ms ; le compte repart
+        // à zéro après chaque clic, en pause quand la souris est dessus ou au clavier ;
+        // éteint pour les personnes qui demandent moins d'animations
+        const DUREE_DIAPO = 6000;
+        const section = document.getElementById("derniers");
+        const auto = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let minuteur = null, enPause = false;
+        function relancer() {
+          clearTimeout(minuteur);
+          if (auto && !enPause) minuteur = setTimeout(() => montrer(actuel + 1), DUREE_DIAPO);
+        }
+        function pause(oui) { enPause = oui; relancer(); }
+        section.addEventListener("mouseenter", () => pause(true));
+        section.addEventListener("mouseleave", () => pause(false));
+        // au clavier : pause seulement si le focus vient du clavier (pas d'un clic)
+        section.addEventListener("focusin", () => {
+          if (section.querySelector(":focus-visible")) pause(true);
+        });
+        section.addEventListener("focusout", () => pause(false));
+        document.getElementById("derniers-avant").onclick = () => montrer(actuel - 1);
+        document.getElementById("derniers-apres").onclick = () => montrer(actuel + 1);
+        [...points.children].forEach((p, j) => p.onclick = () => montrer(j));
+        let departX = null;
+        const zone = document.getElementById("derniers-liste");
+        zone.addEventListener("touchstart", e => { departX = e.touches[0].clientX; }, { passive: true });
+        zone.addEventListener("touchend", e => {
+          if (departX === null) return;
+          const ecart = e.changedTouches[0].clientX - departX;
+          if (Math.abs(ecart) > 50) montrer(actuel + (ecart < 0 ? 1 : -1));
+          departX = null;
+        });
+        montrer(0);
+      }).catch(() => {});
+    </script>
+    <script>
+      // ESSAI : l'ouverture (un coup de mâchoire, puis la page), et le trait qui tremble
+      const racine = document.documentElement, machoire = document.getElementById("machoire");
+      let fin = null, tremble = null;
+      function montrerPage() {
+        if (!racine.classList.contains("ouverture")) return;
+        clearTimeout(fin);
+        racine.classList.remove("ouverture");
+        sessionStorage.setItem("ouverture-vue", "1");
+        eclater();
+        clearInterval(tremble);                    // le trait ne tremble que pendant l'ouverture
+      }
+      function ouvrir() {
+        machoire.classList.remove("mord");
+        void machoire.offsetWidth;                 // pour pouvoir rejouer l'animation
+        machoire.classList.add("mord");
+        fin = setTimeout(montrerPage, 1410);       // au moment du claquement
+      }
+      if (racine.classList.contains("ouverture")) {
+        // un clic, une touche ou la molette : on passe tout de suite à la page
+        ["pointerdown", "keydown", "wheel", "touchmove"].forEach(e => addEventListener(e, montrerPage, { once: true, passive: true }));
+        const pret = machoire.querySelector("img").decode().catch(() => {});
+        Promise.race([pret, new Promise(r => setTimeout(r, 1500))]).then(() => {
+          if (racine.classList.contains("ouverture")) setTimeout(ouvrir, 350);
+        });
+      }
+      document.getElementById("rejouer").onclick = () => {
+        sessionStorage.removeItem("ouverture-vue");
+        history.scrollRestoration = "manual";
+        location.reload();
+      };
+      // le tremblement : 5 dessins par seconde ; pas sur téléphone (batterie) ni si moins d'animations
+      if (matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.querySelectorAll(".machoire img").forEach(i => i.style.filter = "url(#tremble)");
+        let n = 0;
+        if (racine.classList.contains("ouverture")) tremble = setInterval(() => document.getElementById("tremble-bruit").setAttribute("seed", 1 + (n++ % 4)), 200);
+      }
+
+      // LE FOND : le logo fait de petits signes, traversé par des nuages qui bougent lentement.
+      // « trame » d'après Squares (Codrops), « lettres » d'après ertdfgcvb (Andreas Gysin).
+      const petit = matchMedia("(max-width: 700px)").matches;
+      const FOND = {
+        trame:   { l: petit ? 5 : 6, h: petit ? 5 : 6, force: .5 },     // taille d'une case en px, intensité
+        lettres: { l: petit ? 6 : 8, h: petit ? 10 : 13, force: .5 },
+        images: 15,          // dessins par seconde
+        vitesse: .16,        // vitesse des nuages
+        eclat: 1300,         // durée de l'éclatement en ms
+        souris: 130          // rayon de l'effet de la souris en px (0 = sans)
+      };
+      const SIGNES = " ..,:;-=+*", NOM = "LAGNAQUE";       // les endroits pleins écrivent le nom
+      const TEXTES = ".intro p, .derniers h2, .dernier.actif > div, .carrousel-points button, .pied > *, .boitier-legende, .bouton-boutique";
+      const immobile = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const toile = document.getElementById("grille"), c = toile.getContext("2d");
+      let mode = "trame", cols, rangs, forme = null, hasard, temps = 20, debutEclat = 0, sourisX = -999, sourisY = -999;
+
+      // la trame ordonnée (matrice de Bayer 8 x 8) : à partir de quelle densité une case s'allume
+      const BAYER = new Float32Array(64);
+      for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+        let v = 0;
+        for (let b = 0; b < 3; b++) { const X = x >> b & 1, Y = y >> b & 1; v |= ((X ^ Y) << 1 | Y) << (2 * (2 - b)); }
+        BAYER[y * 8 + x] = (v + .5) / 64;
+      }
+      // les nuages : un bruit doux
+      const tirage = Float32Array.from({ length: 4096 }, Math.random);
+      const alea = (x, y, z) => tirage[(x * 73 + y * 179 + z * 283) & 4095];
+      function bruit(x, y, z) {
+        const X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z);
+        const d = t => t * t * (3 - 2 * t), u = d(x - X), v = d(y - Y), w = d(z - Z);
+        const plan = k => {
+          const a = alea(X, Y, k), b = alea(X + 1, Y, k), e = alea(X, Y + 1, k), g = alea(X + 1, Y + 1, k);
+          return (a + (b - a) * u) * (1 - v) + (e + (g - e) * u) * v;
+        };
+        return plan(Z) * (1 - w) + plan(Z + 1) * w;
+      }
+
+      async function preparer() {
+        const image = machoire.querySelector("img");
+        await image.decode().catch(() => {});
+        const net = Math.min(devicePixelRatio || 1, 2), { l, h } = FOND[mode];
+        cols = Math.ceil(innerWidth / l); rangs = Math.ceil(innerHeight / h);
+        toile.width = innerWidth * net; toile.height = innerHeight * net;
+        c.setTransform(net, 0, 0, net, 0, 0);
+        const t = document.createElement("canvas");
+        t.width = cols; t.height = rangs;
+        const p = t.getContext("2d", { willReadFrequently: true });
+        p.imageSmoothingQuality = "high";
+        p.filter = "blur(" + (mode === "trame" ? 1.3 : .5) + "px)";      // des bords qui s'éparpillent
+        const L = machoire.offsetWidth / l, H = machoire.offsetHeight / h;
+        p.drawImage(image, (cols - L) / 2, (rangs - H) / 2, L, H);
+        const d = p.getImageData(0, 0, cols, rangs).data;
+        forme = Float32Array.from({ length: cols * rangs }, (_, k) => d[k * 4 + 3] / 255);
+        hasard = Float32Array.from({ length: cols * rangs }, Math.random);
+        dessiner();
+      }
+
+      // la place exacte des mots, ligne par ligne (un titre occupe toute la largeur, pas ses mots)
+      function rectanglesDesTextes() {
+        const liste = [], zone = document.createRange();
+        document.querySelectorAll(TEXTES).forEach(e => {
+          const textes = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+          let vide = true;
+          while (textes.nextNode()) {
+            if (!textes.currentNode.data.trim()) continue;
+            zone.selectNodeContents(textes.currentNode);
+            liste.push(...zone.getClientRects());
+            vide = false;
+          }
+          if (vide) liste.push(e.getBoundingClientRect());
+        });
+        return liste;
+      }
+
+      // derrière les textes, le fond s'éclaircit en douceur (0 = vide, 1 = normal)
+      function placeDesTextes() {
+        const { l, h } = FOND[mode], place = new Float32Array(cols * rangs).fill(1), marge = 24, mini = petit ? .16 : 0;
+        rectanglesDesTextes().forEach(b => {
+          if (!b.width || b.bottom < -marge || b.top > innerHeight + marge) return;
+          const y1 = Math.min(rangs, Math.ceil((b.bottom + marge) / h)), x1 = Math.min(cols, Math.ceil((b.right + marge) / l));
+          for (let y = Math.max(0, Math.floor((b.top - marge) / h)); y < y1; y++)
+            for (let x = Math.max(0, Math.floor((b.left - marge) / l)); x < x1; x++) {
+              const dx = Math.max(b.left - x * l, x * l - b.right, 0), dy = Math.max(b.top - y * h, y * h - b.bottom, 0);
+              const v = Math.max(mini, Math.min(1, (Math.hypot(dx, dy) - 4) / (marge - 4)));
+              if (v < place[y * cols + x]) place[y * cols + x] = v;
+            }
+        });
+        return place;
+      }
+
+      function dessiner() {
+        if (!forme || racine.classList.contains("ouverture")) return;
+        const { l, h, force } = FOND[mode], place = placeDesTextes(), W = innerWidth, H = innerHeight;
+        // l'éclatement : du logo blanc du départ vers le grand logo du fond
+        const e = debutEclat ? Math.min((performance.now() - debutEclat) / FOND.eclat, 1) : 1;
+        const suite = 1 - Math.pow(1 - e, 3), taille = (petit ? .6 : .68) + (petit ? .4 : .32) * suite;
+        const souffle = Math.sin(Math.PI * Math.pow(e, .55)) * Math.min(W, H) * .22;
+        c.clearRect(0, 0, W, H);
+        c.fillStyle = "#fff";
+        c.globalAlpha = 1 - (1 - force) * suite;
+        if (mode === "lettres") { c.font = (h - 1) + "px Consolas, Menlo, monospace"; c.textBaseline = "top"; }
+        for (let y = 0; y < rangs; y++) for (let x = 0; x < cols; x++) {
+          const k = y * cols + x;
+          let X = x * l, Y = y * h, v = forme[k];
+          const dx = X - sourisX, dy = Y - sourisY, pres = dx * dx + dy * dy;
+          const lueur = FOND.souris && pres < FOND.souris * FOND.souris * 4 ? Math.exp(-pres / (FOND.souris * FOND.souris)) : 0;
+          if (v < .03 && lueur < .03) continue;
+          const nuage = bruit(X * .006, Y * .006 - temps * .5, temps) * .7 + bruit(X * .018, Y * .018, temps * 1.7 + 9) * .3;
+          const densite = Math.max(.1, Math.min(1, (nuage - .27) * 2.1));
+          v = v * (densite + (1 - densite) * (1 - suite)) + lueur * (.18 + .5 * v) * suite;
+          v *= 1 - (1 - place[k]) * suite;
+          if (e < 1) {
+            const cx = X - W / 2, cy = Y - H / 2, n = Math.hypot(cx, cy) || 1, jet = souffle * hasard[k] * hasard[k];
+            X = W / 2 + cx * taille + cx / n * jet;
+            Y = H * (.48 + .02 * suite) + cy * taille + cy / n * jet;
+          }
+          if (mode === "trame") {
+            if (v > BAYER[(y & 7) * 8 + (x & 7)]) c.fillRect(X + 1, Y + 1, l - 3, h - 3);
+          } else if (v > .06) {
+            const rang = Math.floor(v * 1.45 * SIGNES.length);
+            c.fillText(rang >= SIGNES.length ? NOM[(x + y * 3) & 7] : SIGNES[rang], X, Y);
+          }
+        }
+        if (e === 1) debutEclat = 0;
+      }
+
+      function eclater() {
+        debutEclat = performance.now();
+        const suite = () => { dessiner(); if (debutEclat) requestAnimationFrame(suite); };
+        suite();
+      }
+      function choisirFond(nom) {
+        mode = nom;
+        sessionStorage.setItem("essai-fond", nom);
+        document.querySelectorAll("[data-fond]").forEach(b => b.setAttribute("aria-pressed", b.dataset.fond === nom));
+        return preparer();
+      }
+      document.querySelectorAll("[data-fond]").forEach(b => b.onclick = () => choisirFond(b.dataset.fond));
+      choisirFond(sessionStorage.getItem("essai-fond") === "lettres" ? "lettres" : "trame");
+
+      addEventListener("resize", preparer);
+      let demande = 0;
+      const redessiner = () => { cancelAnimationFrame(demande); demande = requestAnimationFrame(dessiner); };
+      addEventListener("scroll", redessiner, { passive: true });
+      if (!immobile) {
+        if (matchMedia("(pointer: fine)").matches) {
+          addEventListener("pointermove", ev => { sourisX = ev.clientX; sourisY = ev.clientY; }, { passive: true });
+          document.documentElement.addEventListener("pointerleave", () => { sourisX = sourisY = -999; });
+        }
+        setInterval(() => {
+          if (document.hidden || debutEclat) return;
+          temps += FOND.vitesse / FOND.images;
+          dessiner();
+        }, 1000 / (petit ? 8 : FOND.images));
+      } else setInterval(dessiner, 1000);
+    </script>
+</body>
+
+</html>

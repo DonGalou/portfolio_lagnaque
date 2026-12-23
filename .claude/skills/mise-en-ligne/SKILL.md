@@ -28,6 +28,14 @@ description: Git, branches et mise en ligne du site La Gnaque — commits, fusio
   ajouter *Require a pull request* ni *Restrict updates* : risque de bloquer les enregistrements du `/admin`.
 - Ne pas écrire dans le dépôt (public) les points faibles encore ouverts.
 
+## Plan du site pour Google (23 décembre 2026)
+
+- `functions/sitemap.xml.js` : fonction Cloudflare Pages (la première du site), lancée à chaque demande de
+  `/sitemap.xml` ; lit `data/*.json`, donc suit le `/admin`. Boutique listée seulement si `"ouverte": true`.
+- Sa fonction `slug` est une copie de celle de `donnees.js` : changer les deux ensemble. Nouvelle page du site
+  classique : l'ajouter à `pages`.
+- Le serveur local ne lance pas les fonctions : vérifier en ligne. `_headers` ne s'applique pas à leurs réponses.
+
 ## État
 
 **19 décembre 2026 : le musée est en ligne.** `essais/planche-style` fusionnée dans `main` par

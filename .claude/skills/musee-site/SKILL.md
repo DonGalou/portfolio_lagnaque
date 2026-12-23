@@ -107,7 +107,7 @@ description: Code et données du site La Gnaque — musée en point and click (m
 - **Membres** : `data/membres.json` (`{ membres: [{ id, nom, role, bio, photo, liens }] }`),
   géré dans `/admin` (rubrique Membres). `id` = `membre1`, `membre2`… stable, utilisé par
   l'équipe des œuvres. `chargerMembres(racine)` dans `donnees.js` ; l'accueil classique
-  (`index.html`) génère ses cartes puis charge `transition.js` ; le musée numérote les salles
+  (`index.html`) génère ses cartes puis appelle `Vague.brancher` (`vague.js`) ; le musée numérote les salles
   dans l'ordre du fichier. L'ancien `membres.js` est supprimé. Dans `/admin`, le choix
   « Membre » d'une œuvre est un widget `relation` vers cette liste (pas encore testé dans
   Sveltia : il faut un accès au `/admin` en ligne ; le tester à la mise en ligne).
@@ -163,7 +163,7 @@ description: Code et données du site La Gnaque — musée en point and click (m
   `INTRO.cdSorti` entre tout de suite), noir, `musee/`. **20 décembre** : plus de vidéo `cd-tourne`
   séparée ni de boucle (le changement de vidéo et le retour de boucle faisaient un à-coup) ; vidéos
   à **48 images/s** (3,5 Mo en .webm, 298 images lues sans perte au test). **Piège** : le noir de fin
-  s'appelle `intro-noir`, car `.noir` est pris par `arrivee.js` (opacité 0) et faisait réapparaître
+  s'appelle `intro-noir`, car `.noir` était pris par `arrivee.js` (supprimé depuis) (opacité 0) et faisait réapparaître
   l'accueil. Les `.mp4` de secours sortaient à 25 images/s (source `color` de ffmpeg) : `r=${Ips}`.
   Vidéos à fond transparent dans `images/musee/intro/` (`.webm` VP9 alpha + `.mp4` sur noir),
   faites par `outils/intro_videos.ps1` (numéros d'images = calendrier de `boitier_animation.py`).
@@ -196,7 +196,7 @@ description: Code et données du site La Gnaque — musée en point and click (m
 ## Refonte du site classique (décidée le 8 décembre 2026, « grill-me »)
 
 - **Rôle** : vitrine rapide et soignée (pros, festivals, téléphone) ; le musée fait le spectacle.
-- **Garder** : fond noir, câble animé, cartes des membres (cartes **inchangées** pour l'instant,
+- **Garder** : fond noir, ~~câble animé~~ (remplacé le 23 décembre), cartes des membres (cartes **inchangées** pour l'instant,
   pas de disciplines dessous : « on verra plus tard »). Le problème est **esthétique**.
 - **Pas de look années 90** sur le classique : sobre, contemporain ; le boîtier CD fait le pont.
 - **Ses références** : affiches de *DJ Mehdi : Made in France*, *Perfect Days*, *Voyages en Italie*
@@ -244,6 +244,36 @@ description: Code et données du site La Gnaque — musée en point and click (m
   pistes liées au musée (livret de CD-ROM, catalogue d'expo, kitsch 90s) : il veut le classique
   **sans rapport avec le musée** et **sobre** ; titres toujours visibles sous les vignettes des
   pages membres (essayé puis retiré : **il préfère le titre au survol**).
+
+## Ouverture et fond de l'accueil classique (23 décembre 2026)
+
+- **Parcours de ses choix** : inspirations de sites de collectifs → « logo stylisé / animé en fond » → un seul
+  coup de mâchoire puis tout apparaît → logo vraiment en fond, **pas de vide en haut** → le plein gênait la
+  lecture → contour et ASCII comparés, puis références : ses préférées sont *Squares* (Codrops, trame de
+  Bayer) et *ertdfgcvb.xyz* (Andreas Gysin). Choix final : **« Lettres »** (contre « Trame »).
+- **Où** : `accueil.js` (réglages `FOND` en tête), section « 3 bis » de `style.css`, petit script dans le
+  `<head>` d'`index.html` (classe `ouverture` sur `<html>`, retirée au bout de 7 s si `accueil.js` manque).
+  Image `images/logo-grand.webp` = `logo.png` recadré (2100 × 1400 à partir de 800, 600) et réduit.
+- **Morsure** : trois `<img>` identiques découpées par `clip-path` (dents du haut, lettres, dents du bas),
+  animation `mord` ; le claquement est à 1410 ms (`CLAQUEMENT`) : changer les deux ensemble.
+- **Fond** : toile `#fond-lettres`, signes selon la densité, « LAGNAQUE » aux endroits pleins, nuages de bruit,
+  lueur autour de la souris. Il s'efface autour des mots (`TEXTES`, mesurés **ligne par ligne**, pas par bloc :
+  sinon le vide prend toute la largeur, son reproche). Nouveau texte sur l'accueil : l'ajouter à `TEXTES`.
+- Une fois par visite (`sessionStorage["ouverture-vue"]`), passée par clic / touche / molette ; rien si « moins
+  d'animations ». Pour la revoir : nouvel onglet.
+- Phrase de présentation en haut, à la place du petit logo ; petit logo gardé sur les autres pages.
+- Essai avec les deux versions : `essais/accueil-logo.html`. Limite connue : sur téléphone, les photos cachent
+  presque toute la mâchoire en fond.
+
+## De l'accueil au membre : la vague de lettres (23 décembre 2026)
+
+- Le **câble blanc** n'avait « plus trop d'intérêt » avec la mâchoire (son avis) : `transition.js` et
+  `arrivee.js` supprimés, remplacés par `vague.js` (réglages `VAGUE` en tête, style `#vague`, section 6).
+- Au clic sur une carte, les lettres inondent l'écran **depuis les bords et se referment sur le clic** (0,7 s ; son idée,
+  contre l'inverse essayé d'abord) et écrivent le **nom du
+  membre** ; sur sa page elles s'ouvrent à partir du même point (0,6 s). Lien entre les pages : `sessionStorage["vague"]`.
+- `vague.js` est dans le `<head>` de `membre.html` exprès : l'écran est couvert dès le premier affichage.
+  Rien si « moins d'animations » ; filet de sécurité à 2,5 s.
 
 ## Voir le site
 
