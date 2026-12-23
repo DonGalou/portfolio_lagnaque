@@ -1,11 +1,10 @@
 # Organisation du dossier — La Gnaque
 
-## Le site classique (en ligne aujourd'hui) — ne pas déplacer
+## Le site classique — ne pas déplacer
 
 | Fichier / dossier | Rôle |
 |---|---|
 | `index.html`, `membre.html`, `projet.html`, `mentions.html` | les pages du site (accueil, membre, projet, mentions légales et crédits) |
-| `essais/` | pages d'essai (ex. choix des polices du 8 décembre), pas liées au site |
 | `style.css`, `*.js` à la racine | l'apparence et le fonctionnement du site |
 | `data/membres.json` | les membres (modifiés depuis `/admin`) |
 | `data/projets.json` | les œuvres (modifiées depuis `/admin`) |
@@ -49,7 +48,16 @@
 | `outils/blender/` | les scripts Blender (`salle_modele.py`, `salle_hall.py`, `mesurer_zones.py`, `titre_chrome.py`, `puce_etoile.py`) |
 | `outils/photoshop/` | les scripts Photoshop (`tableaux_hall.jsx` : détoure et rallonge les cadres, pose les peintures sur le hall) |
 | `outils/serveur-local.js` | pour voir le site sur ton ordinateur : `node outils/serveur-local.js` |
-| `essais/` | les anciennes pages d'essai (planche de style, squelette) |
+| `essais/` | les anciennes pages d'essai (planche de style, squelette, choix des polices), pas liées au site |
+| `_redirects` | réglage de Cloudflare : empêche d'ouvrir les fichiers de travail sur lagnaque.fr |
+
+## À côté du dossier du site (sur ton ordinateur seulement)
+
+| Dossier | Contenu |
+|---|---|
+| `..\teaser\` | le CD-ROM (boîtier Blender, jaquette, dos, rond) et les teasers After Effects |
+| `..\teaser\JACQUETTE\` | les images exportées ; `dvd.aep` s'en sert : ne pas renommer |
+| `..\Site Dur\` | les premiers essais (vidéos FMV, Premiere, masques) |
 
 ## Pour voir le musée sur ton ordinateur
 

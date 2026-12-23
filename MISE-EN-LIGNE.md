@@ -1,7 +1,9 @@
 # Plan de mise en ligne du musée — La Gnaque
 
-Rédigé le 16 novembre 2026. **Rien n'est fait** : ce plan attend ton accord, étape par étape.
-Rien ne sera poussé sur GitHub sans que tu l'aies dit dans la discussion.
+> **Plan terminé : le musée est en ligne depuis le 19 décembre 2026.** Gardé comme archive ;
+> l'état actuel est dans `CLAUDE.md`.
+
+Rédigé le 16 novembre 2026.
 
 ---
 

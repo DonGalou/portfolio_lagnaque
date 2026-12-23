@@ -12,7 +12,9 @@ description: Git, branches et mise en ligne du site La Gnaque — commits, fusio
 - Commiter seulement quand il le demande. Il sait ce qu'est un commit (point de sauvegarde
   local) et la différence avec « pousser » (mise en ligne) ; rappeler en une phrase ce que fait
   la commande avant de la proposer.
-- `main` = site en ligne, intact, marqué par le tag `site-simple`.
+- `main` = site en ligne (musée compris) ; l'ancien site est marqué par les tags `site-simple` et `avant-musee`.
+- `_redirects` (23 décembre) renvoie à l'accueil les visiteurs qui ouvrent un fichier de travail sur
+  lagnaque.fr ; y ajouter tout nouveau dossier ou document de travail à la racine.
 
 ## État
 
@@ -36,7 +38,7 @@ avant de travailler, et avant tout push. Ce qui suit est l'historique d'avant la
   skills, `travail/`). Ne jamais y écrire de mot de passe, clé, e-mail ou téléphone.
 - `gh` (GitHub CLI) n'est pas installé.
 
-## Attention `/admin`
+## Attention `/admin` (historique d'avant le 19 décembre)
 
 Les nouveaux champs (disciplines, durée, rôles, rubrique Membres) ne sont pas en ligne. Tant que
 la branche n'est pas fusionnée, éviter de modifier les œuvres dans le `/admin` en ligne : il écrit

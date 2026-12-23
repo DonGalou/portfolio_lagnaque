@@ -17,6 +17,9 @@ Le carnet remplace l'historique des discussions : une nouvelle discussion ne sai
 | `.claude/skills/mise-en-ligne/` | Git, publication, `/admin` en ligne, poids des images | à la demande |
 | `.claude/skills/carnet/` | ce mode d'emploi | à la demande |
 
+`historique.md` (à côté de ce fichier) = l'ancien carnet complet, archivé le 23 décembre 2026 : y ajouter
+le détail d'une étape finie au lieu de le garder dans `CLAUDE.md`, qui doit rester sous 10 Ko environ.
+
 Documents pour l'utilisateur (à garder à jour aussi quand une façon de faire change) :
 `GUIDE.md` (gestes courants), `ORGANISATION.md` (plan du dossier), `MISE-EN-LIGNE.md` (plan de publication).
 

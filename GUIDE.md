@@ -128,8 +128,7 @@ Dans `/admin` (le tableau de bord du site) : *Projets > ajouter*. Remplis :
 - **Disciplines** (une ou plusieurs) et **Durée** (ex. `3:24`, films et musique seulement) ;
 - **Équipe** : pour chaque membre, le **Rôle (texte affiché)** et les **Rôles** à cocher.
 
-⚠️ Les champs Disciplines, Durée et Rôles n'existent que sur la branche d'essai tant qu'elle
-n'est pas mise en ligne. D'ici là, demande à Claude de les ajouter directement dans le fichier.
+Enregistrer = c'est publié sur lagnaque.fr une ou deux minutes après.
 
 ---
 
@@ -146,9 +145,6 @@ sa salle dans le musée (numérotée dans l'ordre de la liste), et dans le choix
 de l'équipe des œuvres. Ensuite, quand tu veux :
 - sa salle en 3D : `travail/blender/salle-<son nom>.blend` (voir 3) ;
 - son titre chromé : `titre-travaux-<son nom>.png` (voir 4).
-
-⚠️ Comme pour les œuvres : la rubrique Membres n'existe que sur la branche d'essai tant qu'elle
-n'est pas mise en ligne. D'ici là, demande à Claude d'ajouter le membre dans `data/membres.json`.
 
 ---
 
@@ -183,7 +179,7 @@ Tout se règle en haut de `musee/musee.js`, dans la liste `BOUTIQUE`.
    vide = « Prix sur demande »), les tailles, le texte, et pour chaque couleur les noms des photos.
    Pour un 2e t-shirt, copie tout le bloc `{ … },` (la grille apparaît dès 2 t-shirts).
 3. **« NOUVEAU ! »** : `nouveau: true` dans le t-shirt ; efface-le pour retirer l'étiquette.
-4. **Ouvrir la boutique** : `BOUTIQUE_OUVERTE = false` → `true` (sinon elle affiche « BIENTÔT ! »).
+4. **Ouvrir la boutique** : dans `data/boutique.json`, `"ouverte": false` → `true` (sinon elle affiche « BIENTÔT ! »).
 
 Les commandes arrivent par mail sur contact@lagnaque.fr (pas de paiement sur le site).
 

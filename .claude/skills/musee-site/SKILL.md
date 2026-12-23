@@ -137,7 +137,7 @@ description: Code et données du site La Gnaque — musée en point and click (m
     musée) + pied de page ; fermée = la page dit « bientôt ». Pas encore dans `/admin` (à lui de dire).
     Avant : en dur en haut de `musee.js` : `BOUTIQUE` (nom,
     `photos` ou `couleurs: [{ nom, fond, encre, photos }]`, prix vide = « Prix sur demande »,
-    tailles, texte, `nouveau`), dossier `images/musee/boutique/`. **`BOUTIQUE_OUVERTE = false`** =
+    tailles, texte, `nouveau`), dossier `images/musee/boutique/`. **`"ouverte": false`** dans `data/boutique.json` =
     page « BIENTÔT ! » (`BOUTIQUE_VIDE` dessous) ; les t-shirts restent prêts, cachés.
   - **Un seul t-shirt** = on arrive droit sur sa fiche, sans liens vers le catalogue ; dès 2, grille
     de 4 par rangée (encadré crème du titre **retiré** : « sert à rien »).

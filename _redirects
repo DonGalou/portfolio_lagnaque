@@ -1,0 +1,12 @@
+# Cloudflare Pages : les fichiers de travail du dépôt ne s'ouvrent pas sur lagnaque.fr (retour à l'accueil).
+# Ils restent lisibles sur GitHub, le dépôt étant public.
+/travail/* / 302
+/outils/* / 302
+/essais/* / 302
+/.claude/* / 302
+/.agents/* / 302
+/CLAUDE.md / 302
+/GUIDE.md / 302
+/ORGANISATION.md / 302
+/MISE-EN-LIGNE.md / 302
+/skills-lock.json / 302
