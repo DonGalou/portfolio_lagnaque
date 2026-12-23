@@ -11,6 +11,7 @@
       "dateTri": "2026",
       "description": "Courte description du projet.",
       "image": "images/projets/projet1.webp",
+      "photos": [],
       "video": "https://www.youtube.com/embed/Zu1YHeufs30",
       "equipe": [
         {
@@ -35,6 +36,7 @@
       "dateTri": "2026-04",
       "description": "Courte description du projet.",
       "image": "images/projets/projet2.webp",
+      "photos": [],
       "video": "https://www.youtube.com/embed/1mkN8tyl9mM",
       "equipe": [
         {
@@ -68,6 +70,7 @@
       "dateTri": "2025",
       "description": "Cette vidéo afin d'introduire le projet La Gnaque. Merci mamitianne et Nesty <3.",
       "image": "images/projets/projet3.webp",
+      "photos": [],
       "video": "https://www.youtube.com/embed/gzXr2zrnv50",
       "equipe": [
         {
@@ -101,6 +104,7 @@
       "dateTri": "2026",
       "description": "Courte description du projet.",
       "image": "images/projets/projet4.webp",
+      "photos": [],
       "video": "https://www.youtube.com/embed/kaZNVLk64JU",
       "equipe": [
         {
@@ -132,6 +136,7 @@
       "dateTri": "2025-06",
       "description": "Courte description du projet.",
       "image": "images/projets/projet5.webp",
+      "photos": [],
       "video": "https://www.youtube.com/embed/5qE-zwVjTIY",
       "equipe": [
         {
@@ -163,6 +168,7 @@
       "dateTri": "2026-10",
       "description": "Courte description du projet.",
       "image": "images/projets/projet6.webp",
+      "photos": [],
       "video": "https://www.youtube.com/embed/cL3gle0Tg54",
       "equipe": [
         {
@@ -195,6 +201,7 @@
       "dateTri": "2026-10",
       "description": "Courte description du projet.",
       "image": "images/projets/projet7.webp",
+      "photos": [],
       "video": "https://www.youtube.com/embed/rzOq_om6s8k",
       "equipe": [
         {
@@ -219,6 +226,7 @@
       "dateTri": "2026-07",
       "description": "Courte description du projet.",
       "image": "images/projets/projet8.webp",
+      "photos": [],
       "video": "https://www.youtube.com/embed/oqfMSzuLx4w",
       "equipe": [
         {
@@ -244,6 +252,7 @@
       "dateTri": "2026-07",
       "description": "Courte description du projet.",
       "image": "images/projets/projet9.webp",
+      "photos": [],
       "video": "https://www.youtube.com/embed/UcdBw7JUna4",
       "equipe": [
         {
@@ -269,6 +278,7 @@
       "dateTri": "2026-07",
       "description": "Courte description du projet.",
       "image": "images/projets/projet10.webp",
+      "photos": [],
       "video": "https://www.youtube.com/embed/8od1_ioJT-I",
       "equipe": [
         {
@@ -294,6 +304,7 @@
       "dateTri": "2026-07",
       "description": "Courte description du projet.",
       "image": "images/projets/projet11.webp",
+      "photos": [],
       "video": "https://www.youtube.com/embed/Wj-S497ydg4",
       "equipe": [
         {
@@ -319,6 +330,7 @@
       "dateTri": "2025-02",
       "description": "Courte description du projet.",
       "image": "images/projets/projet12.webp",
+      "photos": [],
       "video": "https://www.youtube.com/embed/-K93EI_FISo",
       "equipe": [
         {
@@ -354,6 +366,7 @@
       "dateTri": "2026-03",
       "description": "Courte description du projet.",
       "image": "images/projets/projet13.webp",
+      "photos": [],
       "video": "https://www.youtube.com/embed/mdZsa8i9A3k",
       "equipe": [
         {
@@ -385,6 +398,7 @@
       "dateTri": "2026-07",
       "description": "Courte description du projet.",
       "image": "images/projets/projet14.webp",
+      "photos": [],
       "video": "https://www.youtube.com/embed/CDj9DHmaQKA",
       "equipe": [
         {
@@ -419,6 +433,7 @@
       "dateTri": "2025-12-19",
       "description": "Courte description du projet.",
       "image": "images/projets/projet15.webp",
+      "photos": [],
       "video": "https://www.youtube.com/embed/ZFJgiz7sLg8",
       "equipe": [
         {
@@ -444,6 +459,7 @@
       "dateTri": "2025-11-28",
       "description": "Courte description du projet.",
       "image": "images/projets/projet16.webp",
+      "photos": [],
       "video": "https://www.youtube.com/embed/tDdEyuI2suc",
       "equipe": [
         {
@@ -464,6 +480,7 @@
       "disciplines": [
         "Photo"
       ],
+      "duree": "",
       "date": "2025",
       "dateTri": "2025",
       "description": "Courte description du projet.",
@@ -488,6 +505,31 @@
           "role": "Photographe",
           "roles": [
             "Photographie"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Pays Basque et les amis",
+      "type": "video",
+      "disciplines": [
+        "Clip"
+      ],
+      "duree": "3:14",
+      "date": "2024",
+      "dateTri": "2024-07",
+      "description": "Vlog avec les copains trinquille",
+      "image": "/images/projets/Capture d'écran 2026-12-23 181950.png",
+      "photos": [],
+      "video": "https://www.youtube.com/watch?v=XVKdt8COVtE",
+      "equipe": [
+        {
+          "membre": "membre1",
+          "role": "Réalisateur, cadreur, monteur",
+          "roles": [
+            "Réalisation",
+            "Cadrage",
+            "Montage"
           ]
         }
       ]
