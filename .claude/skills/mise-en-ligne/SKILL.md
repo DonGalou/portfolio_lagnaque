@@ -24,6 +24,9 @@ description: Git, branches et mise en ligne du site La Gnaque — commits, fusio
 - `admin/index.html` : Sveltia CMS en **version fixe + empreinte** ; il ne se met plus à jour seul. Pour changer
   de version : numéro et empreinte `integrity` ensemble (`openssl dgst -sha384 -binary fichier | openssl base64 -A`),
   puis tester le `/admin`. Regarder de temps en temps les correctifs de sécurité de Sveltia.
+- Règle GitHub « Protection main » (Rulesets) : *Restrict deletions* + *Block force pushes*, rien d'autre. Ne pas
+  ajouter *Require a pull request* ni *Restrict updates* : risque de bloquer les enregistrements du `/admin`.
+- Ne pas écrire dans le dépôt (public) les points faibles encore ouverts.
 
 ## État
 

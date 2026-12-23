@@ -52,6 +52,8 @@ classique comme « mode classique ».
 - **Teaser** (`..\teaser\`, hors du dépôt) : boîtier 3D, jaquette, « économiseur DVD » After Effects.
 - **Rangement du 23 décembre** (branche `rangement/decembre`) : ce carnet raccourci, `_redirects`
   (cache les fichiers de travail aux visiteurs de lagnaque.fr), discussions renommées et rangées.
+- **Sécurité, 23 décembre** (en ligne `5397752`) : audit, corrections, `main` protégée sur GitHub (ni suppression
+  ni écrasement). Règles à suivre dans le skill `mise-en-ligne`. Suite notée hors du dépôt, qui est public.
 
 ## Choix faits : ne pas les reproposer
 
