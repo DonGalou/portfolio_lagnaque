@@ -330,6 +330,25 @@ function construireZones(zones, actions, principale) {
 // de l'écran. On le fait défiler à gauche et à droite pour regarder autour.
 // (souris : rien ne change ; clavier : la zone qui reçoit le focus est ramenée à l'écran)
 // ------------------------------------------------------------
+// Téléphone tenu droit (24 décembre) : la salle entière dans un petit écran en haut, les commandes
+// dessous (musee.css, « Téléphone tenu droit »). La même condition que dans musee.css.
+const telDroit = matchMedia("(max-width: 700px) and (orientation: portrait)");
+let lieuActuel = null;
+// place la salle : sur le petit écran, zoomée sur le sujet du lieu (loupe : zoom, et le point
+// à centrer en % du rendu) ; ailleurs, comme avant, calée sur son point d'intérêt (cadrage)
+function cadrer() {
+  const l = lieuActuel, loupe = telDroit.matches && l?.loupe;
+  scene.style.setProperty("--zoom", loupe ? loupe.zoom : 1);
+  const cache = Math.max(0, (scene.offsetHeight - innerWidth * 9 / 16) / 2);
+  const monte = loupe ? (50 - loupe.y) / 100 * scene.offsetHeight : 0;
+  scene.style.setProperty("--monte", Math.min(cache, Math.max(-cache, monte)) + "px");
+  const tactile = matchMedia("(pointer: coarse)").matches;
+  const x = loupe ? loupe.x : tactile && l?.cadrage;
+  poserDecalage(x ? (50 - x) / 100 * scene.offsetWidth : 0);
+  montrerIndiceGlisser();
+}
+telDroit.addEventListener("change", cadrer);
+
 let decalage = 0;
 let aDejaGlisse = false;
 const decalageMax = () => Math.max(0, (scene.offsetWidth - innerWidth) / 2);
@@ -343,7 +362,7 @@ function poserDecalage(x) {
 // l'indice n'apparaît que sur écran tactile, quand une bonne part de la salle est cachée,
 // et seulement tant que la personne n'a pas encore glissé
 function montrerIndiceGlisser() {
-  $("glisser").hidden = aDejaGlisse || !matchMedia("(pointer: coarse)").matches
+  $("glisser").hidden = aDejaGlisse || telDroit.matches || !matchMedia("(pointer: coarse)").matches
     || decalageMax() < innerWidth * 0.15;
 }
 
@@ -405,7 +424,7 @@ let declencheur = null;
 
 // tant qu'une fenêtre est ouverte, le reste de la page est inactif ("inert") :
 // le clavier (Tab) et les lecteurs d'écran restent dans la fenêtre
-const arrierePlan = () => [scene, $("plaque"), $("telecommande"), document.querySelector(".barre"),
+const arrierePlan = () => [scene, $("commandes"), $("plaque"), $("telecommande"), document.querySelector(".barre"),
                            document.querySelector(".ciel")];
 function figerArrierePlan(fige) {
   arrierePlan().forEach(el => { if (el) el.inert = fige; });
@@ -484,7 +503,7 @@ const MENU = [
   { nom: "Mode classique", lien: () => lienClassique },   // la page classique du lieu actuel
   // couper / remettre le son (son.js) ; le nom change avec l'état
   { nom: () => Son.etiquette(), son: true,
-    faire: a => { Son.basculer(); a.textContent = Son.etiquette(); } }
+    faire: a => { Son.basculer(); a.textContent = Son.etiquette(); afficherCommandes(!$("commandes").hidden); } }
 ];
 // actif : le nom de l'entrée qui correspond à la fenêtre ouverte (mise en avant)
 function afficherMenu(actif) {
@@ -501,6 +520,27 @@ $("menu-fenetre").onclick = e => {
   if (!a) return;
   e.preventDefault();
   MENU[a.dataset.menu].faire(a);
+};
+
+// ---------- Les commandes (téléphone tenu droit, dans le hall) ----------
+// Sous le petit écran : une salle par membre, puis les mêmes entrées que le menu et la boutique.
+function afficherCommandes(montrer) {
+  const nav = $("commandes");
+  nav.hidden = !montrer;
+  if (!montrer) return;
+  const bouton = (nom, i) => `<button data-menu="${i}">${echapper(nom)}</button>`;
+  nav.innerHTML = Object.values(membresParSlug).map(m =>
+      `<a class="large" href="#${m.slug}"><small>Salle ${nn(m.numero)}</small>${echapper(m.nom)}</a>`).join("")
+    + `<button data-boutique>La boutique</button>`
+    + MENU.map((e, i) => e.nom === "Accueil" ? ""
+      : e.lien ? `<a href="${echapper(e.lien())}">${echapper(e.nom)}</a>`
+      : bouton(e.son ? e.nom() : e.nom, i)).join("");
+}
+$("commandes").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if ("boutique" in b.dataset) ouvrirBoutique();
+  else MENU[b.dataset.menu].faire(b);
 };
 
 // ---------- La fenêtre "Ses travaux" : trier et filtrer dans la colonne ----------
@@ -1014,7 +1054,8 @@ function lieuMembre(m, depart) {
     plaque: plaqueMembre(m),
     principale: [],   // pas de ▼ : la main qui tient la télécommande suffit
     modele: MODELE_MEMBRE,
-    cadrage: 56,      // au téléphone : la vue s'ouvre entre la télé et la télécommande
+    cadrage: 56,      // téléphone couché, tablette : la vue s'ouvre entre la télé et la télécommande
+    loupe: { zoom: 1.7, x: 50, y: 58 },   // téléphone droit : la Komet en gros dans le petit écran
     // une salle sans projet : la télé reste éteinte, rien à cliquer
     // (la télécommande posée dans la salle n'est plus cliquable : on l'a déjà en main)
     actions: chaines.length ? {
@@ -1289,10 +1330,9 @@ async function aller() {
   const zones = await chargerZones(renduPropre ? [l.scene, modele.zones] : [modele.zones]);
   construireZones(zones, l.actions, l.principale);
   // chaque lieu commence centré ; sur écran tactile, calé sur son point d'intérêt
-  // (cadrage, en %), puisqu'on peut ensuite glisser du doigt pour voir le reste
-  const tactile = matchMedia("(pointer: coarse)").matches;
-  poserDecalage(tactile && l.cadrage ? (50 - l.cadrage) / 100 * scene.offsetWidth : 0);
-  montrerIndiceGlisser();
+  lieuActuel = l;
+  cadrer();
+  afficherCommandes(!m);
   afficherBarre(l.lieu, l.retour, l.classique);
   afficherPlaque(l.plaque);
   document.title = l.lieu + " — La Gnaque";

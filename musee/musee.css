@@ -29,6 +29,10 @@ body {
   overflow: hidden;           /* le musée est une seule "image", pas de défilement */
 }
 
+/* le cadre de la scène n'existe que sur téléphone tenu droit, et les commandes aussi */
+.cadre { display: contents; }
+.commandes { display: none; }
+
 /* ---------- Le ciel ----------
    ciel-fond.png      : le fond noir (fixe)
    ciel-etoiles.png   : petites étoiles sur fond NOIR, 2048 x 1152, qui dérivent
@@ -75,6 +79,7 @@ body {
 .scene {
   --ratio: 1.7778;
   --decalage: 0px;
+  --monte: 0px;                      /* téléphone tenu droit : cadrage en hauteur (musee.js) */
   position: fixed;
   left: 50%;
   top: 50%;
@@ -1012,6 +1017,104 @@ a, button { touch-action: manipulation; }
   /* la plaque passe en haut, dans le ciel, sous « Retour », pour ne pas cacher le pupitre */
   .plaque { top: 52px; bottom: auto; right: 16px; max-width: none; font-size: 12px; padding: 8px 12px; }
   .plaque strong { font-size: 14px; }
+}
+
+/* ---------- Téléphone tenu droit (24 décembre) ----------
+   La salle entière dans un petit écran en haut (16/9), les commandes dessous : les gros boutons
+   dans le hall ; le cartel et une grande télécommande dans la salle d'un membre.
+   (même condition que telDroit dans musee.js) */
+@media (max-width: 700px) and (orientation: portrait) {
+  :root { --haut: 48px; --ecran: 56.25vw; }      /* la barre, puis la hauteur du petit écran */
+
+  .cadre {
+    display: block;
+    position: fixed;
+    top: var(--haut);
+    left: 0;
+    width: 100vw;
+    height: var(--ecran);
+    overflow: hidden;
+  }
+  .ciel { inset: var(--haut) 0 auto; height: var(--ecran); }
+  .scene {
+    position: absolute;
+    transform: translate(calc(-50% + var(--decalage)), calc(-50% + var(--monte)));
+    width: calc(max(100vw, var(--ecran) * var(--ratio)) * var(--zoom, 1));
+    height: calc(max(var(--ecran), 100vw / var(--ratio)) * var(--zoom, 1));
+  }
+
+  /* la barre : le nom du lieu se voit, il n'est plus par-dessus la scène */
+  .barre { top: 0; left: 12px; right: 12px; height: var(--haut); }
+  .barre-lien { order: -1; font-size: 16px; padding: 10px 6px 10px 0; background: none; }
+  .barre-lieu {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    margin-left: auto;
+    text-overflow: ellipsis;
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  /* le hall : les gros boutons */
+  .commandes:not([hidden]) {
+    position: fixed;
+    inset: calc(var(--haut) + var(--ecran)) 0 0;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    gap: 8px;
+    padding: 12px;
+    background: #26233a;
+  }
+  .avec-tuile .commandes { background: #26233a url("../images/musee/interface/tuile.png") 0 0 / 128px 128px repeat; }
+  .commandes a, .commandes button {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 6px 12px;
+    border: 2px outset #777;
+    background: #000;
+    color: var(--vert);
+    font: italic bold 14px Arial, sans-serif;
+    text-align: left;
+    text-decoration: none;
+  }
+  .commandes a:active, .commandes button:active { border-style: inset; color: #fff; }
+  .commandes .large { grid-column: 1 / -1; min-height: 52px; font-size: 18px; }
+  .commandes small { width: 76px; color: #ddd; font: 13px Verdana, sans-serif; }
+
+  /* la salle d'un membre : le cartel, réduit au projet (la barre dit déjà la salle)… */
+  .plaque {
+    top: calc(var(--haut) + var(--ecran) + 8px);
+    left: 12px;
+    right: 12px;
+    max-height: 100px;
+    overflow-y: auto;
+  }
+  .plaque:has(.plaque-oeuvre) > :not(.plaque-oeuvre) { display: none; }
+  .plaque-oeuvre { margin: 0; padding: 0; border: 0; }
+  .plaque ul { margin-top: 2px; }
+  .plaque li { display: inline; }
+  .plaque li + li::before { content: " · "; }
+  /* …et la télécommande en grand : ses touches font environ 40 px, le bas de la main sort de
+     l'écran. Sur un écran court elle rétrécit, pour ne pas passer sur le cartel. */
+  .telecommande {
+    --h: min(124vw, calc((100dvh - var(--haut) - var(--ecran) - 112px) / .56));
+    left: calc(45vw - var(--h) * .29);
+    bottom: calc(var(--h) * -.4);
+  }
+}
+
+/* téléphone couché : la grande image, et la télécommande assez grosse pour le doigt */
+@media (max-height: 450px) and (orientation: landscape) {
+  .telecommande {
+    --h: 130vh;
+    left: calc(100vw - var(--h) * .6);
+    bottom: calc(var(--h) * -.36);
+  }
 }
 
 /* ---------- Écrans peu hauts (téléphone en paysage) : plaque plus compacte ---------- */

@@ -282,6 +282,14 @@ description: Code et données du site La Gnaque — musée en point and click (m
   pour `mouseover`. Le clavier (`:focus-visible`) reste hors de ce bloc. Pas de Safari ici : à confirmer par lui.
 - Après un glisser dans une salle, les appuis ne sont ignorés que 80 ms (400 avant).
 
+## Musée sur téléphone : petit écran en haut (24 décembre 2026, essai à valider)
+
+- Son avis : « horrible à utiliser » tenu droit (un quart de la salle visible). Remplace le glisser du 17 novembre.
+- **Tenu droit** (`telDroit` dans `musee.js` = la même condition que dans `musee.css`, changer les deux) : `.cadre` 16/9
+  sous la barre ; hall = salle entière + `#commandes` (`afficherCommandes` : salles, boutique, entrées de `MENU`) ; membre =
+  `loupe` du lieu (zoom et point centré), cartel réduit au projet, grande télécommande (touches ~46 px).
+- **Couché** : comme avant, télécommande agrandie. Tablette et ordinateur : inchangés (`.cadre` = `display: contents`).
+
 ## Voir le site
 
 `node outils/serveur-local.js` puis http://localhost:5500/musee/ (site classique : http://localhost:5500/).

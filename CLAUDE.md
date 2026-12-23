@@ -36,7 +36,7 @@ classique comme « mode classique ».
 - **Les membres écrivent directement sur `main`** par le `/admin` : `git fetch` + avance rapide avant
   de travailler et avant chaque fusion. Jamais de force ; retour en arrière = `git revert`
   (repères : tags `site-simple` et `avant-musee`).
-- À chaque retouche d'un `.css` ou `.js`, changer le numéro `?v=AAAAMMJJ` **partout** (actuel : `20261227`).
+- À chaque retouche d'un `.css` ou `.js`, changer le numéro `?v=AAAAMMJJ` **partout** (actuel : `20261228`).
 - Le dépôt est public : aucun mot de passe, clé ou e-mail dans les fichiers.
 - `outils/blender/salle_modele.py` **efface toute la scène** : jamais dans une salle aménagée.
 
@@ -61,6 +61,8 @@ classique comme « mode classique ».
 - **Ouverture de l'accueil classique, 23 décembre** (branche locale `accueil/machoire`, commitée le 24, **pas publiée**) :
   le logo mord une fois, éclate, et reste en fond en petits caractères (skill `musee-site`). Le **câble blanc** est
   remplacé par une vague de lettres au nom du membre (`vague.js`) qui se referme sur le clic (son idée).
+- **Musée sur téléphone, 24 décembre** (branche `musee/telephone`, partie de `accueil/machoire`, poussée pour essai, **pas
+  publiée**) : petit écran en haut, commandes en bas (skill `musee-site`). Essai à valider par lui.
 
 ## Choix faits : ne pas les reproposer
 
@@ -74,7 +76,7 @@ classique comme « mode classique ».
 
 ## À faire
 
-0. **Ouverture de l'accueil** : « pas mal » (son avis) ; essai sur son téléphone (iPhone surtout), puis, avec son
+0. **Ouverture de l'accueil** : « pas mal » (son avis) ; **validée sur son téléphone le 24** (un seul appui suffit) ; avec son
    accord, fusion dans `main` et publication.
 1. **Textes** : 3 bios et 16 descriptions d'œuvres, à écrire **par les membres** dans le `/admin` (les
    textes provisoires sont masqués en ligne). Rôles et titre de la série photo de Vieille Branche à confirmer.

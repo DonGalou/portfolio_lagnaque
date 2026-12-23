@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/images/icone.png">
   <link rel="apple-touch-icon" href="/images/icone.png">
-  <link rel="stylesheet" href="musee.css?v=20261227">
+  <link rel="stylesheet" href="musee.css?v=20261228">
 </head>
 <body>
 
@@ -35,6 +35,8 @@
   </div>
 
   <!-- la scène : le rendu + les zones cliquables posées par-dessus, en % -->
+  <!-- (le cadre ne sert qu'au téléphone tenu droit : un petit écran, en haut) -->
+  <div class="cadre">
   <main class="scene" id="scene">
     <img id="image-scene" class="scene-image" alt="">
     <!-- les calques posés sur le rendu (ex. la cabine et le portant du hall, en photo),
@@ -57,6 +59,10 @@
     <!-- les zones cliquables de ce lieu (créées par musee.js d'après zones-*.json) -->
     <div class="zones" id="zones"></div>
   </main>
+  </div>
+
+  <!-- téléphone tenu droit : dans le hall, les gros boutons sous le petit écran (musee.js, « Les commandes ») -->
+  <nav class="commandes" id="commandes" aria-label="Le musée" hidden></nav>
 
   <!-- la plaque du lieu (nom de la salle, ou cartel de l'œuvre) -->
   <aside class="plaque" id="plaque" hidden></aside>
@@ -154,8 +160,8 @@
   <!-- le grain "à l'ancienne", par-dessus tout l'écran (musee.js, "Le grain") -->
   <div class="grain" id="grain" aria-hidden="true"></div>
 
-  <script src="../donnees.js?v=20261227"></script>
-  <script src="son.js?v=20261227"></script>
-  <script src="musee.js?v=20261227"></script>
+  <script src="../donnees.js?v=20261228"></script>
+  <script src="son.js?v=20261228"></script>
+  <script src="musee.js?v=20261228"></script>
 </body>
 </html>
