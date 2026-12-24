@@ -288,6 +288,17 @@ description: Code et données du site La Gnaque — musée en point and click (m
 - **Boutique fermée** : `Fond.nom("Bientôt")` sert de titre, la phrase dessous ; sur téléphone le petit titre italique
   revient (les textes mangent le mot). Boutique ouverte (`?apercu`) : pas de fond, page inchangée.
 
+## Site classique sur téléphone : les lettres dans les photos (24 décembre 2026, mis en ligne à sa demande)
+
+- Son avis : « on voit pas le fond, faire un truc avec les images ». Sous 700 px seulement ; ordinateur inchangé.
+- **`photos.js`** (réglages `PHOTOS`) : les photos arrivent en bas de l'écran écrites en lettres et deviennent la vraie
+  photo en montant (cartes, projets d'un membre, photos d'un projet ; pas le carrousel). Effet : « pas mal ».
+- **`fond.js`** : nom du membre en lettres dans l'en-tête (`bandeTel`), image du projet en haut derrière le titre (`imageTel`).
+- **Disposition** (section 9 de `style.css`) : accueil = boutique à gauche, boîtier à droite, membres en quinconce, nom debout
+  à côté ; membre = rôle et liens sur une ligne, projets un grand / deux petits ; projet = vidéo juste sous le titre, équipe
+  dessous sur deux colonnes (série photo : infos au-dessus, sinon elles arrivent après toutes les photos).
+- Panneau du navigateur caché : le fond des projets semble absent à la 1re capture (fondu en pause), en prendre deux.
+
 ## Téléphone : « il faut toucher deux fois » (24 décembre 2026)
 
 - Sur iPhone, un `:hover` qui change la page (surtout `visibility`, comme le ▼ des zones) avale le premier appui.

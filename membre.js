@@ -28,7 +28,7 @@ chargerMembres().then(membres => {
   if (!membre) return introuvable();
 
   document.getElementById("nom").textContent = membre.nom;
-  const nomEcrit = Fond.nom(membre.nom);   // immense, en fond (fond.js)
+  const nomEcrit = Fond.nom(membre.nom, document.querySelector("header"));   // immense, en fond (fond.js)
   document.title = `${membre.nom} — La Gnaque`;
 
   document.getElementById("infos").innerHTML = `
@@ -52,6 +52,7 @@ chargerMembres().then(membres => {
               <span>${echapper(p.titre)}</span>
             </a>`)
           .join("");
+        Photos.brancher(document.querySelectorAll(".projet img"));   // téléphone : les photos en lettres
 
         document.querySelectorAll("#tri button").forEach(b =>
           b.classList.toggle("actif", b.dataset.mode === mode)

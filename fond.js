@@ -7,6 +7,8 @@ const Fond = (() => {
     largeurTel: 6, hauteurTel: 10,       // la même, sur téléphone
     part: .94, partHaut: .8,             // place prise par le nom : part de la largeur, de la hauteur (au plus)
     etire: 1.7,                          // étirement maximal des lettres en hauteur (1 = aucun)
+    bandeTel: 95,                        // téléphone, page membre : hauteur d'un mot du nom, en px
+    imageTel: 340,                       // téléphone, page projet : hauteur de l'image en px
     force: .5,                           // intensité du nom (0 = invisible, 1 = blanc)
     forceImage: .34,                     // la même, pour l'image d'un projet
     plein: .26,                          // part de l'écran remplie par une image, au plus (les images claires sont calmées)
@@ -25,14 +27,20 @@ const Fond = (() => {
   const petit = matchMedia("(max-width: 700px)");
   const police = "500 100px Jost, sans-serif";
 
-  let toile, c, mots, image = null, lettres, forme = null, cols, rangs, l, h, W = 0, H = 0;
+  let toile, c, mots, entete = null, bande = false, image = null, lettres, forme = null, cols, rangs, l, h, W = 0, H = 0;
   let temps = 0, sourisX = -999, sourisY = -999;
 
   // le nom ou l'image, ramené à la grille : ce qu'il remplit dans chaque case
   function preparer() {
     // sur téléphone, la barre d'adresse qui se cache change la hauteur : on ne refait rien
     if (forme && petit.matches && innerWidth === W) return;
-    W = innerWidth; H = innerHeight;
+    // sur téléphone, le contenu cache le fond : le nom du membre passe en grand dans l'en-tête,
+    // l'image du projet en haut de page, derrière le titre (elles défilent avec la page)
+    bande = petit.matches && !!(entete || image);
+    if (entete) (bande ? entete : document.body)[bande ? "append" : "prepend"](toile);
+    toile.classList.toggle("en-tete", bande && !image);
+    toile.classList.toggle("haut", bande && !!image);
+    W = innerWidth; H = !bande ? innerHeight : image ? FOND.imageTel : 30 + FOND.bandeTel * mots.length;
     l = petit.matches ? FOND.largeurTel : FOND.largeur;
     h = petit.matches ? FOND.hauteurTel : FOND.hauteur;
     cols = Math.ceil(W / l); rangs = Math.ceil(H / h);
@@ -61,8 +69,8 @@ const Fond = (() => {
     const etale = gris.map(v => Math.max(0, Math.min(1, (v - noir) / Math.max(.05, blanc - noir))));
     // image claire : on creuse les gris moyens jusqu'à ce qu'elle ne remplisse plus trop l'écran
     const moyenne = g => etale.reduce((t, v) => t + Math.pow(v, g), 0) / etale.length;
-    let creux = 1;
-    while (creux < 4 && moyenne(creux) > FOND.plein) creux += .25;
+    let creux = bande ? .5 : 1;            // sur téléphone, plus claire : elle est petite
+    while (creux < 4 && moyenne(creux) > (bande ? .42 : FOND.plein)) creux += .25;
     return etale.map(v => Math.pow(v, creux));
   }
 
@@ -77,7 +85,7 @@ const Fond = (() => {
       return { mot, ex, gauche: m.actualBoundingBoxLeft, cap: ex * 100 * CAPITALE };
     });
     // étirées en hauteur pour remplir l'écran, sans dépasser ni trop déformer
-    const espace = B * .05, dispo = B * FOND.partHaut - espace * (lignes.length - 1);
+    const espace = B * (bande ? .1 : .05), dispo = B * FOND.partHaut - espace * (lignes.length - 1);
     const etire = Math.min(FOND.etire, dispo / lignes.reduce((s, k) => s + k.cap, 0));
     let y = (B - lignes.reduce((s, k) => s + k.cap * etire, 0) - espace * (lignes.length - 1)) / 2;
     lignes.forEach(k => {
@@ -95,7 +103,10 @@ const Fond = (() => {
   // derrière les textes, le fond s'éclaircit en douceur (0 = vide, 1 = normal)
   function placeDesTextes() {
     const place = new Float32Array(cols * rangs).fill(1), zone = document.createRange();
-    const effacer = (b, marge, reste) => {
+    if (bande && !image) return place;
+    const decale = bande ? scrollY : 0;  // la bande défile avec la page, les mesures sont prises à l'écran
+    const effacer = (r, marge, reste) => {
+      const b = { left: r.left, right: r.right, width: r.width, top: r.top + decale, bottom: r.bottom + decale };
       if (!b.width || b.bottom < -marge || b.top > H + marge) return;
       const y1 = Math.min(rangs, Math.ceil((b.bottom + marge) / h)), x1 = Math.min(cols, Math.ceil((b.right + marge) / l));
       for (let y = Math.max(0, Math.floor((b.top - marge) / h)); y < y1; y++)
@@ -105,11 +116,13 @@ const Fond = (() => {
           if (v < place[y * cols + x]) place[y * cols + x] = v;
         }
     };
-    document.querySelectorAll(".projet-infos").forEach(e => effacer(e.getBoundingClientRect(), 110, FOND.infos));
+    if (!bande) document.querySelectorAll(".projet-infos").forEach(e => effacer(e.getBoundingClientRect(), 110, FOND.infos));
     document.querySelectorAll(TEXTES).forEach(e => {
       if (e.firstChild) zone.selectNodeContents(e);
-      for (const b of e.firstChild ? zone.getClientRects() : [e.getBoundingClientRect()]) effacer(b, 24, 0);
+      for (const b of e.firstChild ? zone.getClientRects() : [e.getBoundingClientRect()]) effacer(b, bande ? 14 : 24, 0);
     });
+    // la bande s'éteint doucement vers le bas
+    if (bande) for (let k = 0; k < place.length; k++) place[k] *= Math.min(1, (rangs - Math.floor(k / cols)) / (rangs * .45));
     return place;
   }
 
@@ -118,7 +131,7 @@ const Fond = (() => {
     const place = placeDesTextes(), r2 = FOND.souris * FOND.souris;
     c.clearRect(0, 0, W, H);
     c.fillStyle = "#fff";
-    c.globalAlpha = image ? FOND.forceImage : FOND.force;
+    c.globalAlpha = bande ? .85 : image ? FOND.forceImage : FOND.force;
     const calme = image ? .6 : .2;       // les nuages mangent moins l'image que le nom : elle doit se reconnaître
     c.font = (h - 1) + "px Consolas, Menlo, monospace";
     c.textBaseline = "top";
@@ -148,8 +161,10 @@ const Fond = (() => {
     return true;
   }
 
-  // le nom d'un membre ; la promesse est tenue quand il est dessiné
-  function nom(texte) {
+  // le nom d'un membre ; la promesse est tenue quand il est dessiné.
+  // Avec un en-tête : sur téléphone, le nom s'y écrit au lieu d'aller derrière la page
+  function nom(texte, dans) {
+    entete = dans || null;
     if (!poser(texte)) return Promise.resolve();
     // la police d'abord, sans l'attendre plus d'une seconde
     const jost = document.fonts.load(police, lettres.join("")).catch(() => {});
@@ -162,12 +177,13 @@ const Fond = (() => {
     if (!adresse || !poser(titre)) return;
     toile.classList.add("attend");
     const i = new Image();
-    i.src = adresse;
-    i.decode().then(() => {
+    i.onload = () => {
       image = i;
-      animer();
+      try { animer(); } catch (e) { return toile.remove(); }
       toile.classList.remove("attend");
-    }).catch(() => toile.remove());
+    };
+    i.onerror = () => toile.remove();
+    i.src = adresse;
   }
 
   function animer() {

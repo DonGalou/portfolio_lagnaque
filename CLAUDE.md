@@ -36,7 +36,7 @@ classique comme « mode classique ».
 - **Les membres écrivent directement sur `main`** par le `/admin` : `git fetch` + avance rapide avant
   de travailler et avant chaque fusion. Jamais de force ; retour en arrière = `git revert`
   (repères : tags `site-simple` et `avant-musee`).
-- À chaque retouche d'un `.css` ou `.js`, changer le numéro `?v=AAAAMMJJ` **partout** (actuel : `20270106`).
+- À chaque retouche d'un `.css` ou `.js`, changer le numéro `?v=AAAAMMJJ` **partout** (actuel : `20270108`).
 - Le dépôt est public : aucun mot de passe, clé ou e-mail dans les fichiers.
 - `outils/blender/salle_modele.py` **efface toute la scène** : jamais dans une salle aménagée.
 
@@ -66,6 +66,8 @@ classique comme « mode classique ».
   lettres (`fond.js`) : nom du membre, image du projet, « Bientôt ». Mentions inchangées. **Attend son avis** : vrai
   téléphone, et fond qui bouge pendant une vidéo (à figer sur les pages projet si ça le gêne).
 - **Musée en fenêtre étroite sur ordinateur, 24 décembre** : hall entier, télécommande réduite (en ligne `08780ec`, vérifié ; skill `musee-site`).
+- **Site classique sur téléphone, 24 décembre** (mis en ligne à sa demande ; skill `musee-site`) : les photos arrivent écrites
+  en lettres (`photos.js`), nouvelle disposition des pages accueil, membre et projet. **Attend son avis** sur son vrai téléphone.
 
 ## Choix faits : ne pas les reproposer
 

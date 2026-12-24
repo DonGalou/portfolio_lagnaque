@@ -14,7 +14,7 @@
   const CLAQUEMENT = 1410;               // moment du claquement (animation « mord » de style.css) en ms
   const SIGNES = " ..,:;-=+*", NOM = "LAGNAQUE";   // du plus vide au plus plein ; les endroits pleins écrivent le nom
   // les textes autour desquels le fond s'efface
-  const TEXTES = ".intro p, .derniers h2, .dernier.actif > div, .carrousel-points button, .pied > *, .boitier-legende, .bouton-boutique";
+  const TEXTES = ".intro p, .carte p, .derniers h2, .dernier.actif > div, .carrousel-points button, .pied > *, .boitier-legende, .bouton-boutique";
 
   const racine = document.documentElement;
   const machoire = document.getElementById("machoire");

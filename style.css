@@ -542,6 +542,16 @@ header:not(.header-accueil) .logo {
   transition: opacity 1.2s;
 }
 .fond-page.attend { opacity: 0; }
+/* téléphone, page membre : le nom en lettres dans l'en-tête */
+.fond-page.en-tete { position: static; }
+/* téléphone, page projet : l'image en lettres en haut de page, derrière le titre */
+.fond-page.haut { position: absolute; }
+/* téléphone : les photos écrites en lettres (photos.js) */
+.photo-lettres {
+  position: absolute;
+  pointer-events: none;
+}
+#media { position: relative; }
 /* page courte : le pied de page reste en bas */
 .page-lettres {
   display: flex;
@@ -1379,13 +1389,13 @@ button:focus-visible {
   .membres {
     flex-direction: column;
     align-items: center;
-    gap: 24px;
-    padding: 20px;
+    gap: 0;
+    padding: 32px 0 20px;
   }
 
+  /* les photos sur toute la largeur, l'une contre l'autre */
   .carte {
     width: 100%;
-    max-width: 320px;
   }
 
   .carte p {
@@ -1395,6 +1405,24 @@ button:focus-visible {
 
   .fiche {
     padding: 20px;
+  }
+
+  .projets {
+    margin: 0 -20px;
+    gap: 0;
+  }
+
+  /* le nom est écrit en lettres juste dessous (fond.js) : celui-ci reste pour les lecteurs d'écran */
+  header:has(.en-tete) {
+    padding: 20px 0 0;
+  }
+
+  header:has(.en-tete) h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
   }
 
   #infos {
@@ -1419,5 +1447,123 @@ button:focus-visible {
 
   .projet-nav a {
     font-size: 1.3rem;
+  }
+}
+
+
+/* 9. TÉLÉPHONE, SITE CLASSIQUE : LA DISPOSITION ------------------------------ */
+@media (max-width: 700px) {
+
+  /* accueil : la boutique à gauche et le boîtier à droite, sur la même ligne, puis le texte */
+  .header-accueil {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px 20px 0;
+  }
+
+  .boitier-musee { width: 124px; }
+
+  .intro {
+    padding: 20px 20px 0;
+    text-align: left;
+  }
+
+  /* les membres en quinconce : une photo à gauche, la suivante à droite, le nom debout à côté */
+  .membres { padding: 36px 0 20px; }
+
+  .carte {
+    display: grid;
+    grid-template-columns: 1fr 72px;
+  }
+
+  .carte:nth-child(even) { grid-template-columns: 72px 1fr; }
+
+  .carte:nth-child(even) img { order: 1; }
+
+  .carte p {
+    position: static;
+    padding: 0;
+    align-items: center;
+    background: none;
+    opacity: 1;
+    writing-mode: vertical-rl;
+    white-space: nowrap;
+  }
+
+  /* page membre : le rôle et les liens sur une ligne, la présentation dessous */
+  .fiche { gap: 28px; }
+
+  #infos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px 20px;
+  }
+
+  #infos p { margin: 0; }
+
+  #infos p:not(.role) {
+    order: 1;
+    width: 100%;
+  }
+
+  .liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+
+  .liens li { margin: 0; }
+
+  .tri { justify-content: space-between; }
+
+  /* les projets : un grand, deux petits, un grand… ; un dernier tout seul prend la largeur */
+  .projet:nth-child(3n + 1),
+  .projet:last-child:nth-child(3n + 2) { grid-column: 1 / -1; }
+
+  .projet:nth-child(3n + 1) img,
+  .projet:last-child:nth-child(3n + 2) img { aspect-ratio: 16 / 10; }
+
+  .projet span { padding: 14px; }
+
+  /* page projet : la vidéo juste après le titre, l'équipe dessous
+     (une série photo garde les infos au-dessus, sinon elles arrivent après toutes les photos) */
+  #retour { margin-bottom: 24px; }
+
+  .projet-grille { gap: 28px; }
+
+  .projet-grille:has(iframe) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .projet-grille:has(iframe) .projet-infos,
+  .projet-grille:has(iframe) #details { display: contents; }
+
+  .projet-grille:has(iframe) #media { order: 1; }
+
+  .projet-grille:has(iframe) .projet-texte,
+  .projet-grille:has(iframe) .equipe { order: 2; }
+
+  .projet-grille:has(iframe) .projet-meta { margin-bottom: 24px; }
+
+  .projet-grille:has(iframe) .projet-texte { margin: 28px 0 0; }
+
+  .projet-grille:has(iframe) .equipe { margin-top: 28px; }
+
+  /* la vidéo et les photos sur toute la largeur */
+  #media { margin: 0 -20px; }
+
+  #media .photo-serie { margin-bottom: 0; }
+
+  /* l'équipe sur deux colonnes */
+  .equipe {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
   }
 }

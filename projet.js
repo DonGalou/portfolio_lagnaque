@@ -31,6 +31,7 @@ Promise.all([chargerProjets(), chargerMembres()])
         ? photos.map((p, i) =>
             `<img class="photo-serie" src="${echapper(p)}" alt="${echapper(projet.titre)}, photo ${i + 1}" loading="lazy">`).join("")
         : `<img src="${echapper(projet.image)}" alt="${echapper(projet.titre)}">`;
+    Photos.brancher(document.querySelectorAll("#media img"), projet.titre);   // téléphone : les photos en lettres
 
     // « Clip · 2026 · 1:46 » : seulement ce qui est rempli
     const meta = [(projet.disciplines || []).join(", "), projet.date, projet.duree]
