@@ -15,7 +15,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/images/icone.png">
     <link rel="apple-touch-icon" href="/images/icone.png">
-    <link rel="stylesheet" href="style.css?v=20270109">
+    <link rel="stylesheet" href="style.css?v=20270110">
     <script>
       // l'ouverture : la page reste cachée le temps du coup de mâchoire (accueil.js), une fois par
       // visite, jamais si « moins d'animations » ; si accueil.js manque, elle s'affiche quand même
@@ -88,11 +88,11 @@
       <button class="intro-passer">Passer ▶▶</button>
     </div>
 
-    <script src="donnees.js?v=20270109"></script>
-    <script src="intro.js?v=20270109"></script>
-    <script src="accueil.js?v=20270109"></script>
-    <script src="vague.js?v=20270109"></script>
-    <script src="photos.js?v=20270109"></script>
+    <script src="donnees.js?v=20270110"></script>
+    <script src="intro.js?v=20270110"></script>
+    <script src="accueil.js?v=20270110"></script>
+    <script src="vague.js?v=20270110"></script>
+    <script src="photos.js?v=20270110"></script>
     <script>
       // une carte par membre, puis la vague de lettres au clic (vague.js)
       chargerMembres().then(membres => {
@@ -104,6 +104,7 @@
         Vague.brancher(document.querySelectorAll(".carte"));
         Photos.brancher(document.querySelectorAll(".carte img"));   // téléphone : les photos en lettres
         Photos.colorer(document.querySelectorAll(".carte img"));    // et en couleur au milieu de l'écran
+        Photos.lettrer(document.querySelectorAll(".carte img"));    // ordinateur : tout en lettres, la photo au survol
       });
 
       // les derniers projets : combien en montrer
@@ -129,6 +130,7 @@
         }).join("");
         document.getElementById("derniers").hidden = false;
         Photos.colorer(document.querySelectorAll(".dernier img"));
+        Photos.lettrer(document.querySelectorAll(".dernier img"));
 
         // carrousel : un projet à la fois, flèches, points, glisser du doigt
         const diapos = [...document.querySelectorAll(".dernier")];

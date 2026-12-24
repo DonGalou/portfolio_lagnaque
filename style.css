@@ -1581,3 +1581,25 @@ button:focus-visible {
   .projet img.couleur,
   .dernier img.couleur { filter: none; }
 }
+
+
+/* 11. ORDINATEUR : LES PHOTOS TOUT EN LETTRES, LA VRAIE PHOTO AU SURVOL (photos.js, lettrer) */
+.dernier { position: relative; }
+
+.en-lettres { opacity: 0; }   /* la toile est dessinée par-dessus, à la même place */
+
+.photo-ecrite {
+  position: absolute;
+  pointer-events: none;
+  transition: filter 0.4s;
+}
+
+/* assombrie sous le nom, pour le lire */
+.carte:hover .photo-ecrite,
+.projet:hover .photo-ecrite { filter: brightness(0.6); }
+
+.carte:focus-visible .photo-ecrite,
+.projet:focus-visible .photo-ecrite { filter: brightness(0.6); }
+
+.carte:focus-visible p,
+.projet:focus-visible span { opacity: 1; }

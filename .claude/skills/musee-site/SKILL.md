@@ -305,6 +305,25 @@ description: Code et données du site La Gnaque — musée en point and click (m
   au repos (`--photo-repos` en tête de `style.css`), couleur au survol. Pages projet : toujours en couleur.
 - Écran tactile : `Photos.colorer` (`photos.js`) met en couleur la rangée la plus proche du milieu de l'écran (classe `couleur`).
 
+- **Ordinateur, étape suivante le même jour** : `Photos.lettrer` (réglages `LETTRES` dans `photos.js`), photos **tout en lettres
+  grises** sur l'accueil, le carrousel et les pages membre ; la vraie photo en couleur se révèle au survol depuis la souris.
+  Parcours : noir et blanc → voile sombre (inspi Tendance Floue) → « le problème c'est le format rectangulaire » → bords en
+  lettres → « pourquoi pas sur toute la photo » → **son choix : tout en lettres et sans couleurs**. Essais : `essais/photos-voile.html`.
+  Réserve dite : sans survol, on ne voit aucune vraie photo. Sous 700 px et au doigt : inchangé.
+- Portrait de Garl éclairci à sa demande : `images/membre1-clair.webp` (courbe ffmpeg depuis l'original).
+
+## Idée à faire : le nom du membre dans le logo (24 décembre 2026, rien de codé)
+
+- Ses mots : « on ait le logo du coup et que là où il y a les photos, on peut cliquer sur les membres de l'asso et genre le
+  texte dans le logo change avec le nom du membre ». Compris : sur l'accueil, la mâchoire en lettres reste, et « LA GNAQUE »
+  entre les dents se réécrit en « GARL », « NIEMAR », « VIEILLE BRANCHE ».
+- À lui demander avant de coder : le nom change **au survol ou au clic** ; après le clic, on va sur la page du membre (vague)
+  ou on reste sur l'accueil ; les photos restent-elles, ou sont-elles remplacées par autre chose (elles cachent une partie
+  du logo) ; que voit-on sur téléphone.
+- Pistes : `accueil.js` dessine déjà le logo case par case ; `Fond.nom` (`fond.js`) sait déjà écrire un nom en lettres.
+  Dans `logo-grand.webp`, dents et texte sont une seule image : séparer les dents des lettres (la morsure les découpe déjà
+  par `clip-path` : dents du haut, lettres, dents du bas).
+
 ## Téléphone : « il faut toucher deux fois » (24 décembre 2026)
 
 - Sur iPhone, un `:hover` qui change la page (surtout `visibility`, comme le ▼ des zones) avale le premier appui.

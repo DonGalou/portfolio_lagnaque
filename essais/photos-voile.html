@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Essai : noir et blanc ou voile</title>
+  <style>
+    body { margin: 0; height: 100vh; display: flex; flex-direction: column; background: #000; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; background: #222; }
+    button { padding: 6px 12px; border: 1px solid #666; background: none; color: #ddd; font: 14px sans-serif; cursor: pointer; }
+    button.actif { background: #C8B48A; color: #000; }
+    .ecart { width: 16px; }
+    iframe { flex: 1; width: 100%; border: 0; }
+  </style>
+</head>
+<body>
+  <nav id="barre"></nav>
+  <iframe id="site" src="../index.html" title="Le site"></iframe>
+  <script>
+    // photo au repos, puis photo au survol (en couleur, le nom doit rester lisible)
+    const VERSIONS = {
+      "Noir et blanc": ["grayscale(1) brightness(1.05)", "brightness(.5)"],
+      "Voile léger": ["saturate(.6) brightness(.65)", "brightness(.7)"],
+      "Voile fort": ["saturate(.4) brightness(.5)", "brightness(.65)"]
+    };
+    const PAGES = { "Accueil": "../index.html", "Garl": "../membre.html?id=membre1",
+      "Niemar": "../membre.html?id=membre2", "Vieille Branche": "../membre.html?id=membre3" };
+    const site = document.getElementById("site"), barre = document.getElementById("barre");
+    let choix = "Voile léger", forme = "Tout en lettres";
+    const FORMES = ["Rectangle", "Bords en lettres", "Très rongé", "Tout en lettres"];
+
+    // bords rongés : au centre la photo, puis ses lettres dans ses couleurs, puis plus rien
+    const SIGNES = ".,:;-=+*", l = 8, h = 13;
+    const alea = (x, y) => Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1;
+    function bruit(x, y) {   // taches douces entre 0 et 1
+      const a = Math.floor(x), b = Math.floor(y), u = x - a, v = y - b;
+      const p = u * u * (3 - 2 * u), q = v * v * (3 - 2 * v);
+      return (alea(a, b) * (1 - p) + alea(a + 1, b) * p) * (1 - q) + (alea(a, b + 1) * (1 - p) + alea(a + 1, b + 1) * p) * q;
+    }
+    function ronger(img, rang) {
+      const doc = img.ownerDocument, W = img.offsetWidth, H = img.offsetHeight;
+      if (!W || !img.naturalWidth) return;
+      const cols = Math.ceil(W / l), rangs = Math.ceil(H / h), net = Math.min(devicePixelRatio || 1, 2);
+      const bord = Math.min(W, H) * (forme === "Très rongé" ? .42 : .26);
+      const toile = () => { const t = doc.createElement("canvas"); t.width = Math.round(W * net); t.height = Math.round(H * net);
+        const c = t.getContext("2d"); c.scale(net, net); return [t, c]; };
+      const mini = doc.createElement("canvas"); mini.width = cols; mini.height = rangs;
+      const m = mini.getContext("2d"), e = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+      const lg = img.naturalWidth * e / l, ht = img.naturalHeight * e / h;
+      m.imageSmoothingQuality = "high";
+      m.drawImage(img, (W / l - lg) / 2, (H / h - ht) / 2, lg, ht);
+      const d = m.getImageData(0, 0, cols, rangs).data;
+      const [masque, cm] = toile(), [lettres, cl] = toile();
+      cl.font = (h - 1) + "px Consolas, Menlo, monospace"; cl.textBaseline = "top";
+      const mot = [...(img.alt || "LAGNAQUE").toUpperCase().replace(/[^\p{L}\p{N}]/gu, "")];
+      for (let y = 0; y < rangs; y++) for (let x = 0; x < cols; x++) {
+        const dist = Math.min((x + .5) * l, W - (x + .5) * l, (y + .5) * h, H - (y + .5) * h) / bord;
+        const t = dist - .75 * bruit(x * l / 46 + rang * 17, y * h / 46 + rang * 5) - .25 * alea(x + rang, y);
+        if (t > 0) { cm.fillRect(x * l, y * h, l, h); continue; }
+        if (t < -.42) continue;
+        const k = (y * cols + x) * 4, lum = (d[k] * .3 + d[k + 1] * .59 + d[k + 2] * .11) / 255, n = Math.min(1, lum * 1.5 + .15);
+        const plus = 1.5;   // les lettres sont fines : on les éclaircit
+        cl.fillStyle = `rgb(${d[k] * plus + 30},${d[k + 1] * plus + 30},${d[k + 2] * plus + 30})`;
+        cl.globalAlpha = 1 + t * 1.6;
+        cl.fillText(n > .75 ? mot[(x + y * 3) % mot.length] : SIGNES[Math.floor(n / .75 * (SIGNES.length - .01))], x * l, y * h);
+      }
+      img.style.maskImage = `url(${masque.toDataURL()})`;
+      img.style.maskSize = "100% 100%";
+      lettres.className = "essai-lettres";
+      lettres.style.cssText = `position:absolute;left:${img.offsetLeft}px;top:${img.offsetTop}px;width:${W}px;height:${H}px;pointer-events:none;filter:var(--photo-repos)`;
+      img.after(lettres);
+    }
+    // toute la photo en lettres ; au survol elle se révèle à partir de la souris
+    const TOUT = { l: 5, h: 8, teinte: .5, duree: 550 };   // taille d'une lettre, couleur derrière elle, durée en ms
+    let fin = new AbortController();
+    function ecrireTout(img) {
+      const doc = img.ownerDocument, W = img.offsetWidth, H = img.offsetHeight, { l, h } = TOUT;
+      if (!W || !img.naturalWidth) return;
+      const cols = Math.ceil(W / l), rangs = Math.ceil(H / h), net = Math.min(devicePixelRatio || 1, 2);
+      const toile = (w, ht, z) => { const t = doc.createElement("canvas"); t.width = Math.round(w * z); t.height = Math.round(ht * z);
+        const c = t.getContext("2d"); c.scale(z, z); c.imageSmoothingQuality = "high"; return [t, c]; };
+      const e = Math.max(W / img.naturalWidth, H / img.naturalHeight), lg = img.naturalWidth * e, ht = img.naturalHeight * e;
+      const [photo, cp] = toile(W, H, net);
+      cp.drawImage(img, (W - lg) / 2, (H - ht) / 2, lg, ht);
+      const [mini, m] = toile(cols, rangs, 1);
+      m.drawImage(img, (W - lg) / 2 / l, (H - ht) / 2 / h, lg / l, ht / h);
+      const d = m.getImageData(0, 0, cols, rangs).data;
+      const gris = Float32Array.from({ length: cols * rangs }, (_, k) => (d[k * 4] * .3 + d[k * 4 + 1] * .59 + d[k * 4 + 2] * .11) / 255);
+      const tri = gris.slice().sort(), noir = tri[Math.floor(tri.length * .05)], blanc = tri[Math.floor(tri.length * .97)];
+      const [lettres, cl] = toile(W, H, net);
+      cl.fillStyle = "#050505"; cl.fillRect(0, 0, W, H);   // cache les lettres du fond
+      cl.font = "bold " + (h + 0) + "px Consolas, Menlo, monospace"; cl.textBaseline = "top";
+      const mot = [...(img.alt || "LAGNAQUE").toUpperCase().replace(/[^\p{L}\p{N}]/gu, "")];
+      for (let y = 0; y < rangs; y++) for (let x = 0; x < cols; x++) {
+        const k = (y * cols + x) * 4, v = Math.pow(Math.max(0, Math.min(1, (gris[k / 4] - noir) / Math.max(.05, blanc - noir))), .75);
+        const max = Math.max(d[k], d[k + 1], d[k + 2], 1), clair = (70 + 185 * v) / max;   // garde la teinte, éclaircit
+        cl.fillStyle = `rgb(${d[k] * clair},${d[k + 1] * clair},${d[k + 2] * clair})`;
+        cl.globalAlpha = TOUT.teinte * v;
+        cl.fillRect(x * l, y * h, l, h);
+        cl.globalAlpha = .25 + .75 * v;
+        if (v > .04) cl.fillText(v > .6 ? mot[(x + y * 3) % mot.length] : SIGNES[Math.floor(v / .6 * (SIGNES.length - .01))], x * l, y * h);
+      }
+      const [vue, c] = toile(W, H, net);
+      let part = 0, but = 0, avant = 0, sx = W / 2, sy = H / 2;
+      function dessiner() {
+        c.clearRect(0, 0, W, H);
+        if (part >= 1) return c.drawImage(photo, 0, 0, W, H);
+        c.drawImage(lettres, 0, 0, W, H);
+        if (part <= 0) return;
+        const loin = Math.hypot(Math.max(sx, W - sx), Math.max(sy, H - sy));
+        for (let y = 0; y < rangs; y++) for (let x = 0; x < cols; x++) {
+          if (Math.hypot(x * l - sx, y * h - sy) / loin * .7 + alea(x, y) * .3 > part) continue;
+          c.clearRect(x * l, y * h, l, h);
+          c.drawImage(photo, x * l * net, y * h * net, l * net, h * net, x * l, y * h, l, h);
+        }
+      }
+      function avancer(t) {
+        const pas = Math.min(50, t - avant) / TOUT.duree; avant = t;
+        part = but ? Math.min(1, part + pas) : Math.max(0, part - pas);
+        dessiner();
+        if (part !== but && vue.isConnected) requestAnimationFrame(avancer);
+      }
+      const lien = img.closest("a"), signal = fin.signal;
+      const aller = (vers, ev) => {
+        if (ev && ev.clientX !== undefined) { const b = vue.getBoundingClientRect(); sx = ev.clientX - b.left; sy = ev.clientY - b.top; }
+        const arret = part === but; but = vers;
+        if (arret && part !== but) { avant = performance.now(); requestAnimationFrame(avancer); }
+      };
+      lien.addEventListener("mouseenter", ev => aller(1, ev), { signal });
+      lien.addEventListener("mouseleave", ev => aller(0, ev), { signal });
+      lien.addEventListener("focus", () => lien.matches(":focus-visible") && aller(1), { signal });
+      lien.addEventListener("blur", () => aller(0), { signal });
+      dessiner();
+      if (lien.matches(":hover")) aller(1);   // la souris était déjà dessus
+      img.style.opacity = 0;
+      vue.className = "essai-lettres essai-tout";
+      vue.style.cssText = `position:absolute;left:${img.offsetLeft}px;top:${img.offsetTop}px;width:${W}px;height:${H}px;pointer-events:none`;
+      img.after(vue);
+    }
+    function former() {
+      const doc = site.contentDocument;
+      fin.abort(); fin = new AbortController();
+      doc.querySelectorAll(".essai-lettres").forEach(t => t.remove());
+      doc.querySelectorAll(".carte img, .projet img, .dernier img").forEach((img, i) => {
+        img.style.maskImage = ""; img.style.opacity = "";
+        if (forme === "Rectangle") return;
+        if (img.complete) forme === "Tout en lettres" ? ecrireTout(img) : ronger(img, i); else img.addEventListener("load", former, { once: true });
+      });
+      barre.querySelectorAll("[data-forme]").forEach(b => b.classList.toggle("actif", b.dataset.forme === forme));
+    }
+
+    function appliquer() {
+      const doc = site.contentDocument;
+      let style = doc.getElementById("essai");
+      if (!style) { style = doc.createElement("style"); style.id = "essai"; doc.head.append(style); }
+      const [repos, survol] = VERSIONS[choix];
+      style.textContent = `:root { --photo-repos: ${repos}; }
+        @media (hover: hover) and (pointer: fine) {
+          .carte:hover img, .projet:hover img { filter: ${survol}; }
+          .carte p, .projet span { text-shadow: 0 0 4px #000, 0 0 18px #000, 0 0 30px #000; }
+        }
+        ${forme === "Rectangle" ? "" : ".carte:hover img, .projet:hover img { transform: none !important; } .dernier { position: relative; }"}
+        .essai-tout { transition: filter .4s; ${choix === "Noir et blanc" ? "filter: grayscale(1);" : choix === "Voile fort" ? "filter: saturate(.6) brightness(.75);" : ""} }
+        .carte:hover .essai-tout, .projet:hover .essai-tout { filter: brightness(.7); }
+        .dernier:hover .essai-tout { filter: none; }`;
+      barre.querySelectorAll("[data-version]").forEach(b => b.classList.toggle("actif", b.dataset.version === choix));
+    }
+    for (const v in VERSIONS) {
+      const b = document.createElement("button");
+      b.textContent = b.dataset.version = v;
+      b.onclick = () => { choix = v; appliquer(); };
+      barre.append(b);
+    }
+    const ecart = () => barre.append(Object.assign(document.createElement("span"), { className: "ecart" }));
+    ecart();
+    for (const v of FORMES) {
+      const b = document.createElement("button");
+      b.textContent = b.dataset.forme = v;
+      b.onclick = () => { forme = v; appliquer(); former(); };
+      barre.append(b);
+    }
+    ecart();
+    for (const p in PAGES) {
+      const b = document.createElement("button");
+      b.textContent = p;
+      b.onclick = () => { site.src = PAGES[p]; };
+      barre.append(b);
+    }
+    // les photos arrivent après la page (data/*.json) : on attend qu'elles soient là
+    site.addEventListener("load", () => {
+      appliquer();
+      const doc = site.contentDocument;
+      let attente;
+      const relancer = () => { clearTimeout(attente); attente = setTimeout(former, 150); };
+      new MutationObserver(l => l.some(m => [...m.addedNodes].some(n => n.className !== "essai-lettres" && n.nodeType === 1)) && relancer())
+        .observe(doc.querySelector("#cartes, #projets"), { childList: true });
+      relancer();
+      setTimeout(former, 1500);
+    });
+    addEventListener("resize", () => setTimeout(former, 200));
+  </script>
+</body>
+</html>

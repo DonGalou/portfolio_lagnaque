@@ -36,7 +36,7 @@ classique comme « mode classique ».
 - **Les membres écrivent directement sur `main`** par le `/admin` : `git fetch` + avance rapide avant
   de travailler et avant chaque fusion. Jamais de force ; retour en arrière = `git revert`
   (repères : tags `site-simple` et `avant-musee`).
-- À chaque retouche d'un `.css` ou `.js`, changer le numéro `?v=AAAAMMJJ` **partout** (actuel : `20270109`).
+- À chaque retouche d'un `.css` ou `.js`, changer le numéro `?v=AAAAMMJJ` **partout** (actuel : `20270110`).
 - Le dépôt est public : aucun mot de passe, clé ou e-mail dans les fichiers.
 - `outils/blender/salle_modele.py` **efface toute la scène** : jamais dans une salle aménagée.
 
@@ -68,7 +68,9 @@ classique comme « mode classique ».
 - **Musée en fenêtre étroite sur ordinateur, 24 décembre** : hall entier, télécommande réduite (en ligne `08780ec`, vérifié ; skill `musee-site`).
 - **Site classique sur téléphone, 24 décembre** (en ligne `491721e`, vérifié ; skill `musee-site`) : les photos arrivent écrites
   en lettres (`photos.js`), nouvelle disposition des pages accueil, membre et projet. **Attend son avis** sur son vrai téléphone.
-- **Photos en noir et blanc, 24 décembre** (skill `musee-site`) : couleur au survol, ou au milieu de l'écran sur téléphone. Phrase d'accueil raccourcie à sa demande (« le faire avec la gnaque » : gênant). En ligne.
+- **Photos en noir et blanc, 24 décembre** (skill `musee-site`) : couleur au survol, ou au milieu de l'écran sur téléphone. Phrase d'accueil raccourcie à sa demande (« le faire avec la gnaque » : gênant). En ligne (`494c1a9`, vérifié).
+- **Photos tout en lettres sur ordinateur, 24 décembre** (skill `musee-site`) : lettres grises, la photo au survol ; portrait de Garl
+  éclairci. En ligne.
 
 ## Choix faits : ne pas les reproposer
 
@@ -83,6 +85,9 @@ classique comme « mode classique ».
 
 ## À faire
 
+0. **Prochaine discussion** : **son idée du 24 décembre pour l'accueil** : garder le logo, là où il y a les photos
+   pouvoir cliquer sur les membres, et le texte **dans le logo** (« LA GNAQUE ») devient le nom du membre. Détail et
+   questions à lui poser : skill `musee-site`, « Idée à faire ».
 1. **Textes** : 3 bios et 16 descriptions d'œuvres, à écrire **par les membres** dans le `/admin` (les
    textes provisoires sont masqués en ligne). Rôles et titre de la série photo de Vieille Branche à confirmer.
 2. **Boutique**, quand les t-shirts existeront : photos des deux couleurs, nom, prix, puis

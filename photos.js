@@ -1,6 +1,7 @@
 // Sur téléphone, les photos cachent le fond : les petits caractères passent donc dans les photos.
 // Elles arrivent en bas de l'écran écrites en lettres, et deviennent la vraie photo en montant.
-// Rien sur ordinateur, ni pour ceux qui demandent moins d'animations.
+// Pas d'arrivée en lettres pour ceux qui demandent moins d'animations.
+// Sur ordinateur (à la souris) : les photos sont tout en lettres grises, et la vraie photo apparaît au survol (lettrer).
 const Photos = (() => {
   // ---- RÉGLAGES ----
   const PHOTOS = {
@@ -148,5 +149,150 @@ const Photos = (() => {
     recolorer();
   }
 
-  return { brancher, colorer };
+  // ---- ORDINATEUR : la photo tout en lettres, révélée au survol à partir de la souris ----
+  const LETTRES = {
+    largeur: 5, hauteur: 8,              // taille d'un caractère en px (plus petit = on reconnaît mieux la photo)
+    teinte: .45,                         // gris posé derrière chaque lettre (0 = lettres seules)
+    duree: 550                           // durée de la révélation en ms
+  };
+  const souris = matchMedia("(hover: hover) and (pointer: fine)");
+  const surOrdi = () => souris.matches && !petit.matches;
+  let ecrites = [], delai = 0, tailles = null;
+
+  // une toile de w × ht px, dessinée z fois plus fine
+  function toileDe(w, ht, z) {
+    const t = document.createElement("canvas");
+    t.width = Math.round(w * z); t.height = Math.round(ht * z);
+    const c = t.getContext("2d", { willReadFrequently: z === 1 });
+    c.scale(z, z);
+    c.imageSmoothingQuality = "high";
+    return [t, c];
+  }
+
+  // prépare les deux images : la photo recadrée comme à l'écran, et la même en lettres
+  function preparer(o, W, H) {
+    const { img, mot } = o, l = LETTRES.largeur, h = LETTRES.hauteur;
+    const cols = Math.ceil(W / l), rangs = Math.ceil(H / h), net = Math.min(devicePixelRatio || 1, 2);
+    const e = Math.max(W / img.naturalWidth, H / img.naturalHeight), lg = img.naturalWidth * e, ht = img.naturalHeight * e;
+    const [mini, m] = toileDe(cols, rangs, 1);
+    m.drawImage(img, (W - lg) / 2 / l, (H - ht) / 2 / h, lg / l, ht / h);
+    const d = m.getImageData(0, 0, cols, rangs).data;   // refusé si la photo vient d'un autre site
+    const gris = Float32Array.from({ length: cols * rangs }, (_, k) =>
+      (d[k * 4] * .3 + d[k * 4 + 1] * .59 + d[k * 4 + 2] * .11) / 255);
+    const tri = gris.slice().sort(), noir = tri[Math.floor(tri.length * .05)], blanc = tri[Math.floor(tri.length * .97)];
+
+    const [photo, cp] = toileDe(W, H, net), [lettres, c] = toileDe(W, H, net);
+    cp.drawImage(img, (W - lg) / 2, (H - ht) / 2, lg, ht);
+    c.fillStyle = "#050505";                            // cache les lettres du fond de page
+    c.fillRect(0, 0, W, H);
+    c.font = "bold " + h + "px Consolas, Menlo, monospace";
+    c.textBaseline = "top";
+    for (let y = 0; y < rangs; y++) for (let x = 0; x < cols; x++) {
+      const v = Math.pow(Math.max(0, Math.min(1, (gris[y * cols + x] - noir) / Math.max(.05, blanc - noir))), .75);
+      if (v < .04) continue;
+      const g = 60 + 170 * v, rang = Math.floor(v / .6 * SIGNES.length);
+      c.fillStyle = `rgb(${g}, ${g}, ${g})`;
+      c.globalAlpha = LETTRES.teinte * v;
+      c.fillRect(x * l, y * h, l, h);
+      c.globalAlpha = .25 + .75 * v;
+      c.fillText(rang >= SIGNES.length ? mot[(x + y * 3) % mot.length] : SIGNES[rang], x * l, y * h);
+    }
+    const [toile, vue] = toileDe(W, H, net);
+    toile.className = "photo-ecrite";
+    toile.setAttribute("aria-hidden", "true");
+    toile.style.cssText = `left: ${img.offsetLeft}px; top: ${img.offsetTop}px; width: ${W}px; height: ${H}px`;
+    if (o.toile) o.toile.remove();
+    img.after(toile);
+    Object.assign(o, { toile, vue, photo, lettres, cols, rangs, net, W, H });
+  }
+
+  // part : 0 = en lettres, 1 = la vraie photo
+  function montrer(o) {
+    const { vue, photo, lettres, cols, rangs, net, W, H, part } = o, l = LETTRES.largeur, h = LETTRES.hauteur;
+    vue.clearRect(0, 0, W, H);
+    vue.drawImage(part >= 1 ? photo : lettres, 0, 0, W, H);
+    if (part <= 0 || part >= 1) return;
+    const loin = Math.hypot(Math.max(o.x, W - o.x), Math.max(o.y, H - o.y));
+    for (let y = 0; y < rangs; y++) for (let x = 0; x < cols; x++) {
+      const hasard = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1;
+      if (Math.hypot(x * l - o.x, y * h - o.y) / loin * .7 + hasard * .3 > part) continue;
+      vue.drawImage(photo, x * l * net, y * h * net, l * net, h * net, x * l, y * h, l, h);
+    }
+  }
+
+  function avancer(o, t) {
+    if (!o.toile) { o.bouge = false; return; }   // fenêtre rétrécie pendant l'animation
+    const pas = immobile ? 1 : Math.min(50, t - o.avant) / LETTRES.duree;
+    o.avant = t;
+    o.part = o.but ? Math.min(1, o.part + pas) : Math.max(0, o.part - pas);
+    montrer(o);
+    if (o.part !== o.but && o.toile.isConnected) requestAnimationFrame(s => avancer(o, s));
+    else o.bouge = false;
+  }
+
+  function aller(o, but, ev) {
+    o.but = but;
+    if (!o.toile) return;
+    if (ev && ev.type.startsWith("mouse")) {
+      const b = o.toile.getBoundingClientRect();
+      o.x = ev.clientX - b.left; o.y = ev.clientY - b.top;
+    }
+    if (o.bouge || o.part === but) return;
+    o.bouge = true;
+    o.avant = performance.now();
+    requestAnimationFrame(s => avancer(o, s));
+  }
+
+  // écrit (ou réécrit après un changement de taille) une photo ; sinon laisse la photo normale
+  function ecrireUne(o) {
+    const { img } = o, W = img.offsetWidth, H = img.offsetHeight;
+    if (!surOrdi()) {
+      if (o.toile) o.toile.remove();
+      o.toile = null; o.W = 0;
+      img.classList.remove("en-lettres");
+      return;
+    }
+    img.classList.add("en-lettres");
+    if (!img.complete || !W || (o.W === W && o.H === H)) return;
+    try {
+      preparer(o, W, H);
+      if (!o.placee) { o.x = W / 2; o.y = H / 2; o.placee = true; }
+      montrer(o);
+      aller(o, o.lien.matches(":hover") ? 1 : o.but);
+    } catch (e) {
+      img.classList.remove("en-lettres");
+      o.perdue = true;
+    }
+  }
+
+  function refaire() {
+    clearTimeout(delai);
+    delai = setTimeout(() => {
+      ecrites = ecrites.filter(o => o.img.isConnected && !o.perdue);
+      ecrites.forEach(ecrireUne);
+    }, 150);
+  }
+
+  function lettrer(images) {
+    if (!tailles) {
+      tailles = new ResizeObserver(refaire);   // la taille de chaque photo, plus sûr que celle de la fenêtre
+      souris.addEventListener("change", refaire);
+    }
+    ecrites = ecrites.filter(o => o.img.isConnected);
+    images.forEach(img => {
+      const lien = img.closest("a"), titre = lien.querySelector("h3");
+      const mot = (img.alt || (titre ? titre.textContent : "")).toUpperCase().replace(/[^\p{L}\p{N}]/gu, "") || "LAGNAQUE";
+      const o = { img, lien, mot: [...mot], part: 0, but: 0 };
+      ecrites.push(o);
+      tailles.observe(img);
+      lien.addEventListener("mouseenter", ev => aller(o, 1, ev));
+      lien.addEventListener("mouseleave", ev => aller(o, 0, ev));
+      lien.addEventListener("focus", () => { if (lien.matches(":focus-visible")) aller(o, 1); });
+      lien.addEventListener("blur", () => aller(o, 0));
+      img.addEventListener("load", () => ecrireUne(o), { once: true });
+      ecrireUne(o);
+    });
+  }
+
+  return { brancher, colorer, lettrer };
 })();
