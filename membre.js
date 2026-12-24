@@ -53,6 +53,7 @@ chargerMembres().then(membres => {
             </a>`)
           .join("");
         Photos.brancher(document.querySelectorAll(".projet img"));   // téléphone : les photos en lettres
+        Photos.colorer(document.querySelectorAll(".projet img"));    // et en couleur au milieu de l'écran
 
         document.querySelectorAll("#tri button").forEach(b =>
           b.classList.toggle("actif", b.dataset.mode === mode)

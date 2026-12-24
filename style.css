@@ -17,6 +17,7 @@
    titres et noms en Cormorant Garamond fin et italique, tout le reste en Jost fin,
    une seule couleur d'accent, le beige du dos du boîtier */
 :root {
+  --photo-repos: grayscale(1) brightness(1.05);  /* photos au repos : dans le ton des lettres ; la couleur vient au survol */
   --accent: #C8B48A;
   --police-titre: "Cormorant Garamond", serif;
   --police-texte: "Jost", sans-serif;
@@ -233,17 +234,19 @@ header:not(.header-accueil) .logo {
   width: 100%;
   aspect-ratio: 3 / 4;
   object-fit: cover;
+  filter: var(--photo-repos);
   transition: filter 0.4s, transform 0.6s;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .carte:hover img {
-    filter: grayscale(1) brightness(0.45);
+    filter: brightness(0.5);   /* en couleur, un peu assombrie pour lire le nom */
     transform: scale(1.05);
   }
 }
 
 .carte p {
+  text-shadow: 0 0 14px rgba(0, 0, 0, 0.9);
   position: absolute;
   inset: 0;
   margin: 0;
@@ -371,12 +374,13 @@ header:not(.header-accueil) .logo {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  filter: var(--photo-repos);
   transition: filter 0.4s;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .dernier:hover img {
-    filter: grayscale(1) brightness(0.45);
+    filter: none;
   }
 }
 
@@ -674,17 +678,19 @@ header:not(.header-accueil) .logo {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
+  filter: var(--photo-repos);
   transition: filter 0.4s, transform 0.6s;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .projet:hover img {
-    filter: grayscale(1) brightness(0.45);
+    filter: brightness(0.5);   /* en couleur, un peu assombrie pour lire le nom */
     transform: scale(1.05);
   }
 }
 
 .projet span {
+  text-shadow: 0 0 14px rgba(0, 0, 0, 0.9);
   position: absolute;
   inset: 0;
   display: flex;
@@ -1566,4 +1572,12 @@ button:focus-visible {
     grid-template-columns: 1fr 1fr;
     gap: 0 20px;
   }
+}
+
+
+/* 10. ÉCRAN TACTILE : PAS DE SURVOL, LA COULEUR VIENT AU MILIEU DE L'ÉCRAN (photos.js) */
+@media (hover: none), (pointer: coarse) {
+  .carte img.couleur,
+  .projet img.couleur,
+  .dernier img.couleur { filter: none; }
 }

@@ -299,6 +299,12 @@ description: Code et données du site La Gnaque — musée en point and click (m
   dessous sur deux colonnes (série photo : infos au-dessus, sinon elles arrivent après toutes les photos).
 - Panneau du navigateur caché : le fond des projets semble absent à la 1re capture (fondu en pause), en prendre deux.
 
+## Photos en noir et blanc au repos (24 décembre 2026)
+
+- Son avis : avec les lettres grises, « les couleurs jurent ». Accueil (cartes, carrousel) et pages membre : noir et blanc
+  au repos (`--photo-repos` en tête de `style.css`), couleur au survol. Pages projet : toujours en couleur.
+- Écran tactile : `Photos.colorer` (`photos.js`) met en couleur la rangée la plus proche du milieu de l'écran (classe `couleur`).
+
 ## Téléphone : « il faut toucher deux fois » (24 décembre 2026)
 
 - Sur iPhone, un `:hover` qui change la page (surtout `visibility`, comme le ▼ des zones) avale le premier appui.

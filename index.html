@@ -15,7 +15,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/images/icone.png">
     <link rel="apple-touch-icon" href="/images/icone.png">
-    <link rel="stylesheet" href="style.css?v=20270108">
+    <link rel="stylesheet" href="style.css?v=20270109">
     <script>
       // l'ouverture : la page reste cachée le temps du coup de mâchoire (accueil.js), une fois par
       // visite, jamais si « moins d'animations » ; si accueil.js manque, elle s'affiche quand même
@@ -59,7 +59,7 @@
          </a>
     </header>
     <section class="intro">
-      <p>On s'est réunis à Toulouse en 2025 avec une seule règle : faire, et le faire avec la gnaque. On tourne des clips, on filme, on photographie, et la porte reste ouverte à toutes les autres formes d'art.</p>
+      <p>La Gnaque, c'est un collectif né à Toulouse en 2025. On tourne des clips, on filme, on photographie, et la porte reste ouverte à toutes les autres formes d'art.</p>
     </section>
     <!-- les cartes des membres : créées d'après data/membres.json (modifié via /admin) -->
     <main class="membres" id="cartes"></main>
@@ -88,11 +88,11 @@
       <button class="intro-passer">Passer ▶▶</button>
     </div>
 
-    <script src="donnees.js?v=20270108"></script>
-    <script src="intro.js?v=20270108"></script>
-    <script src="accueil.js?v=20270108"></script>
-    <script src="vague.js?v=20270108"></script>
-    <script src="photos.js?v=20270108"></script>
+    <script src="donnees.js?v=20270109"></script>
+    <script src="intro.js?v=20270109"></script>
+    <script src="accueil.js?v=20270109"></script>
+    <script src="vague.js?v=20270109"></script>
+    <script src="photos.js?v=20270109"></script>
     <script>
       // une carte par membre, puis la vague de lettres au clic (vague.js)
       chargerMembres().then(membres => {
@@ -103,6 +103,7 @@
           </a>`).join("");
         Vague.brancher(document.querySelectorAll(".carte"));
         Photos.brancher(document.querySelectorAll(".carte img"));   // téléphone : les photos en lettres
+        Photos.colorer(document.querySelectorAll(".carte img"));    // et en couleur au milieu de l'écran
       });
 
       // les derniers projets : combien en montrer
@@ -127,6 +128,7 @@
           </a>`;
         }).join("");
         document.getElementById("derniers").hidden = false;
+        Photos.colorer(document.querySelectorAll(".dernier img"));
 
         // carrousel : un projet à la fois, flèches, points, glisser du doigt
         const diapos = [...document.querySelectorAll(".dernier")];

@@ -121,5 +121,32 @@ const Photos = (() => {
     }, 1000 / PHOTOS.images);
   }
 
-  return { brancher };
+  // écran tactile : la rangée de photos la plus proche du milieu de l'écran passe en couleur
+  // (classe « couleur », style.css) ; en bas de page le milieu descend, pour atteindre les dernières
+  let aColorer = [], attente = 0;
+  function choisir() {
+    aColorer = aColorer.filter(img => img.isConnected);
+    const reste = document.documentElement.scrollHeight - innerHeight - scrollY;
+    const milieu = innerHeight * (.5 + .4 * Math.max(0, 1 - reste / (innerHeight * .4)));
+    const places = aColorer.map(img => {
+      const b = img.getBoundingClientRect();
+      return b.height ? Math.abs((b.top + b.bottom) / 2 - milieu) : Infinity;
+    });
+    const proche = Math.min(...places);
+    aColorer.forEach((img, i) => img.classList.toggle("couleur", places[i] < proche + 2));
+  }
+  function recolorer() {
+    cancelAnimationFrame(attente);
+    attente = requestAnimationFrame(choisir);
+  }
+  function colorer(images) {
+    if (!aColorer.length) {
+      addEventListener("scroll", recolorer, { passive: true });
+      addEventListener("resize", recolorer);
+    }
+    aColorer.push(...images);
+    recolorer();
+  }
+
+  return { brancher, colorer };
 })();
