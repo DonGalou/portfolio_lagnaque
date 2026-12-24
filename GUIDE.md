@@ -202,6 +202,9 @@ Au clic sur un portrait, les lettres avalent l'écran : réglages en haut de `va
 Le fond des pages membre, projet et boutique : réglages en haut de `fond.js`, dans `FOND`
 (`force` = le nom en grand, `forceImage` = l'image d'un projet, plus petit = plus discret).
 
+Sur téléphone, les photos arrivent écrites en lettres : réglages en haut de `photos.js`, dans `PHOTOS`
+(`ligne` = la hauteur de l'écran où la photo se révèle, `force` = plus petit, plus discret).
+
 ## 8. Quand quelque chose ne marche pas
 
 | Ce que tu vois | La cause habituelle |

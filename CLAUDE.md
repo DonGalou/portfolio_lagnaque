@@ -66,7 +66,7 @@ classique comme « mode classique ».
   lettres (`fond.js`) : nom du membre, image du projet, « Bientôt ». Mentions inchangées. **Attend son avis** : vrai
   téléphone, et fond qui bouge pendant une vidéo (à figer sur les pages projet si ça le gêne).
 - **Musée en fenêtre étroite sur ordinateur, 24 décembre** : hall entier, télécommande réduite (en ligne `08780ec`, vérifié ; skill `musee-site`).
-- **Site classique sur téléphone, 24 décembre** (mis en ligne à sa demande ; skill `musee-site`) : les photos arrivent écrites
+- **Site classique sur téléphone, 24 décembre** (en ligne `491721e`, vérifié ; skill `musee-site`) : les photos arrivent écrites
   en lettres (`photos.js`), nouvelle disposition des pages accueil, membre et projet. **Attend son avis** sur son vrai téléphone.
 
 ## Choix faits : ne pas les reproposer
