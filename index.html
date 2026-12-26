@@ -15,7 +15,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/images/icone.png">
     <link rel="apple-touch-icon" href="/images/icone.png">
-    <link rel="stylesheet" href="style.css?v=20270110">
+    <link rel="stylesheet" href="style.css?v=20270111">
     <script>
       // l'ouverture : la page reste cachée le temps du coup de mâchoire (accueil.js), une fois par
       // visite, jamais si « moins d'animations » ; si accueil.js manque, elle s'affiche quand même
@@ -46,6 +46,8 @@
       <img class="m-bas" src="images/logo-grand.webp" alt="">
     </div>
     <canvas id="fond-lettres" aria-hidden="true"></canvas>
+    <!-- le premier écran : le texte, le logo (dessiné par accueil.js à la place de #gueule), les membres -->
+    <div class="vitrine">
     <header class="header-accueil">
          <h1 class="cache">La Gnaque</h1>
          <!-- la boutique, en haut à gauche (fermée : la page dit « bientôt ») -->
@@ -61,8 +63,10 @@
     <section class="intro">
       <p>La Gnaque, c'est un collectif né à Toulouse en 2025. On tourne des clips, on filme, on photographie, et la porte reste ouverte à toutes les autres formes d'art.</p>
     </section>
-    <!-- les cartes des membres : créées d'après data/membres.json (modifié via /admin) -->
+    <div class="gueule" id="gueule" aria-hidden="true"></div>
+    <!-- les noms des membres : créés d'après data/membres.json (modifié via /admin) -->
     <main class="membres" id="cartes"></main>
+    </div>
     <!-- les derniers projets, les plus récents d'abord (d'après data/projets.json) -->
     <section class="derniers" id="derniers" hidden>
       <h2>Derniers projets</h2>
@@ -88,23 +92,22 @@
       <button class="intro-passer">Passer ▶▶</button>
     </div>
 
-    <script src="donnees.js?v=20270110"></script>
-    <script src="intro.js?v=20270110"></script>
-    <script src="accueil.js?v=20270110"></script>
-    <script src="vague.js?v=20270110"></script>
-    <script src="photos.js?v=20270110"></script>
+    <script src="donnees.js?v=20270111"></script>
+    <script src="intro.js?v=20270111"></script>
+    <script src="noms-formes.js?v=20270111"></script>
+    <script src="noms-logo.js?v=20270111"></script>
+    <script src="accueil.js?v=20270111"></script>
+    <script src="vague.js?v=20270111"></script>
+    <script src="photos.js?v=20270111"></script>
     <script>
-      // une carte par membre, puis la vague de lettres au clic (vague.js)
+      // un nom par membre, puis la vague de lettres au clic (vague.js)
       chargerMembres().then(membres => {
         document.getElementById("cartes").innerHTML = Object.values(membres).map(m => `
           <a href="membre.html?id=${encodeURIComponent(m.id)}" class="carte">
-            <img src="${echapper(m.photo)}" alt="${echapper(m.nom)}">
-            <p>${echapper(m.nom)}</p>
+            <p class="carte-nom">${echapper(m.nom)}</p>
           </a>`).join("");
         Vague.brancher(document.querySelectorAll(".carte"));
-        Photos.brancher(document.querySelectorAll(".carte img"));   // téléphone : les photos en lettres
-        Photos.colorer(document.querySelectorAll(".carte img"));    // et en couleur au milieu de l'écran
-        Photos.lettrer(document.querySelectorAll(".carte img"));    // ordinateur : tout en lettres, la photo au survol
+        Logo.brancher(document.querySelectorAll(".carte"));         // leur nom dans le logo
       });
 
       // les derniers projets : combien en montrer

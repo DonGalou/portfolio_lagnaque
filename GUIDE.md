@@ -188,7 +188,7 @@ Les commandes arrivent par mail sur contact@lagnaque.fr (pas de paiement sur le 
 
 Les réglages sont en haut de `accueil.js`, dans `FOND` :
 
-- `force` : le logo du fond plus ou moins clair (0 = invisible, 1 = blanc) ;
+- `force` : le logo plus ou moins clair en haut de page (0 = invisible, 1 = blanc), `forceBas` : quand on descend ;
 - `vitesse` : la vitesse des nuages qui remplissent et vident les dents ;
 - `eclat` : la durée de l'éclatement, en millisecondes ;
 - `souris` : la taille de la lueur autour de la souris (0 = sans) ;
@@ -196,7 +196,12 @@ Les réglages sont en haut de `accueil.js`, dans `FOND` :
 
 L'ouverture ne se joue qu'une fois par visite : pour la revoir, ouvre le site dans un **nouvel onglet**.
 
-Au clic sur un portrait, les lettres avalent l'écran : réglages en haut de `vague.js`, dans `VAGUE`
+Le nom des membres s'écrit dans le logo : leur place se règle en haut de `noms-logo.js`, dans `NOM`.
+Nouveau membre : son nom s'écrit tout seul avec des lettres de secours ; pour avoir l'écriture du logo, l'ajouter dans
+`outils/noms_logo.ps1` et lancer ce script (ou me le demander).
+Les noms défilent tout seuls : la durée de chacun est `TOUR`, en bas de `accueil.js`.
+
+Au clic sur un nom, les lettres avalent l'écran : réglages en haut de `vague.js`, dans `VAGUE`
 (`aller` et `retour` = les durées en millisecondes, `bord` = la largeur du bord effiloché).
 
 Le fond des pages membre, projet et boutique : réglages en haut de `fond.js`, dans `FOND`

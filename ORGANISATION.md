@@ -10,6 +10,7 @@
 | `data/projets.json` | les œuvres (modifiées depuis `/admin`) |
 | `admin/` | le tableau de bord pour ajouter des membres et des œuvres |
 | `accueil.js` | l'ouverture de l'accueil (coup de mâchoire) et le logo en caractères derrière la page |
+| `noms-logo.js`, `noms-formes.js` | le nom des membres dans le logo de l'accueil (formes fabriquées par `outils/noms_logo.ps1`) |
 | `vague.js` | les lettres qui avalent l'écran, de l'accueil à la page d'un membre |
 | `fond.js` | le fond en petites lettres des pages membre, projet et boutique |
 | `photos.js` | sur téléphone, les photos écrites en lettres qui deviennent de vraies photos |

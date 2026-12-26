@@ -213,60 +213,68 @@ header:not(.header-accueil) .logo {
 
 /* 3. ACCUEIL : CARTES DES MEMBRES ------------------------------------------ */
 
+/* le premier écran : le logo prend toute la place entre le texte et les membres */
+.vitrine {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.gueule {
+  flex: 1;
+  min-height: 260px;
+  margin: 12px 20px;
+}
+
+.gueule.cliquable { cursor: pointer; }   /* un nom est écrit dans le logo : il ouvre la page du membre */
+
+/* les membres : leur nom, qui s'écrit aussi en grand dans le logo (accueil.js) */
 .membres {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 40px;
-  padding: 36px 40px 40px;
+  gap: 8px 34px;
+  padding: 0 40px 40px;
 }
 
+/* façon terminal : un bloc clair balaie le nom choisi, ses lettres se mélangent (melanger, accueil.js) */
 .carte {
-  position: relative;
-  display: block;
-  width: 280px;
-  overflow: hidden;
-  color: #fff;
+  padding: 7px 12px;
+  color: #ccc;
+  background: linear-gradient(#ddd, #ddd) no-repeat 0 0 / 0 100%;
+  font: bold 17px Consolas, Menlo, monospace;
   text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  transition: background-size 0.2s ease-out, color 0.1s 0.08s;
 }
 
-.carte img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  filter: var(--photo-repos);
-  transition: filter 0.4s, transform 0.6s;
+.carte::before {
+  content: ">";
+  content: ">" / "";          /* pas lu à voix haute (navigateurs récents) */
+  margin-right: 10px;
+  opacity: 0.5;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .carte:hover img {
-    filter: brightness(0.5);   /* en couleur, un peu assombrie pour lire le nom */
-    transform: scale(1.05);
-  }
+.carte.choisie {
+  color: #000;
+  background-size: 100% 100%;
 }
 
-.carte p {
-  text-shadow: 0 0 14px rgba(0, 0, 0, 0.9);
+.carte-nom {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+}
+
+.carte-nom[data-melange] { color: transparent; }
+.carte-nom[data-melange]::after {
+  content: attr(data-melange);
+  content: attr(data-melange) / "";
   position: absolute;
   inset: 0;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.4s;
-  text-align: center;
-  color: var(--accent);
-  font-size: 1.5rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 9px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .carte:hover p {
-    opacity: 1;
-  }
+  color: #000;
 }
 
 /* texte de présentation, tout en haut */
@@ -506,10 +514,6 @@ header:not(.header-accueil) .logo {
 /* un peu plus clair que sur les autres pages, pour rester lisible sur le fond */
 .accueil .dernier-meta, .accueil .pied, .accueil .pied a { color: #bbb; }
 
-/* écrans moyens : la légende du boîtier arrive au-dessus du troisième portrait */
-@media (min-width: 901px) and (max-width: 1340px) {
-  .membres { padding-top: 56px; }
-}
 @media (max-width: 900px) {
   .intro { padding-top: 24px; }
 }
@@ -1282,12 +1286,6 @@ body::after {
 
 /* écrans tactiles : pas de survol, les titres restent visibles en bas des images */
 @media (hover: none), (pointer: coarse) {
-  .carte p {
-    opacity: 1;
-    align-items: flex-end;
-    padding-bottom: 20px;
-    background: linear-gradient(transparent 60%, rgba(0, 0, 0, 0.85));
-  }
 
   .projet span {
     opacity: 1;
@@ -1305,12 +1303,10 @@ button:focus-visible {
 
 /* personnes qui demandent moins d'animations */
 @media (prefers-reduced-motion: reduce) {
-  .carte img,
   .projet img {
     transition: none;
   }
 
-  .carte:hover img,
   .projet:hover img {
     transform: none;
   }
@@ -1337,10 +1333,6 @@ button:focus-visible {
 }
 
 @media (max-width: 900px) {
-  .membres {
-    flex-wrap: wrap;
-  }
-
   .fiche {
     grid-template-columns: 1fr;
     padding: 40px;
@@ -1390,23 +1382,6 @@ button:focus-visible {
   .logo {
     height: 110px;
     margin-right: 0;
-  }
-
-  .membres {
-    flex-direction: column;
-    align-items: center;
-    gap: 0;
-    padding: 32px 0 20px;
-  }
-
-  /* les photos sur toute la largeur, l'une contre l'autre */
-  .carte {
-    width: 100%;
-  }
-
-  .carte p {
-    font-size: 1.2rem;
-    letter-spacing: 6px;
   }
 
   .fiche {
@@ -1475,27 +1450,14 @@ button:focus-visible {
     text-align: left;
   }
 
-  /* les membres en quinconce : une photo à gauche, la suivante à droite, le nom debout à côté */
-  .membres { padding: 36px 0 20px; }
+  /* les membres, sous le logo */
+  .gueule { min-height: 230px; margin: 8px 0; }
 
-  .carte {
-    display: grid;
-    grid-template-columns: 1fr 72px;
-  }
+  .membres { gap: 6px 2px; padding: 0 8px 28px; }
 
-  .carte:nth-child(even) { grid-template-columns: 72px 1fr; }
+  .carte { padding: 10px 7px; font-size: 13px; letter-spacing: 0; }
 
-  .carte:nth-child(even) img { order: 1; }
-
-  .carte p {
-    position: static;
-    padding: 0;
-    align-items: center;
-    background: none;
-    opacity: 1;
-    writing-mode: vertical-rl;
-    white-space: nowrap;
-  }
+  .carte::before { margin-right: 5px; }
 
   /* page membre : le rôle et les liens sur une ligne, la présentation dessous */
   .fiche { gap: 28px; }
@@ -1577,7 +1539,6 @@ button:focus-visible {
 
 /* 10. ÉCRAN TACTILE : PAS DE SURVOL, LA COULEUR VIENT AU MILIEU DE L'ÉCRAN (photos.js) */
 @media (hover: none), (pointer: coarse) {
-  .carte img.couleur,
   .projet img.couleur,
   .dernier img.couleur { filter: none; }
 }
@@ -1595,11 +1556,8 @@ button:focus-visible {
 }
 
 /* assombrie sous le nom, pour le lire */
-.carte:hover .photo-ecrite,
 .projet:hover .photo-ecrite { filter: brightness(0.6); }
 
-.carte:focus-visible .photo-ecrite,
 .projet:focus-visible .photo-ecrite { filter: brightness(0.6); }
 
-.carte:focus-visible p,
 .projet:focus-visible span { opacity: 1; }

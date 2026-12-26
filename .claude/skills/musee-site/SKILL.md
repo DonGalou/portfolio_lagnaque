@@ -312,17 +312,27 @@ description: Code et données du site La Gnaque — musée en point and click (m
   Réserve dite : sans survol, on ne voit aucune vraie photo. Sous 700 px et au doigt : inchangé.
 - Portrait de Garl éclairci à sa demande : `images/membre1-clair.webp` (courbe ffmpeg depuis l'original).
 
-## Idée à faire : le nom du membre dans le logo (24 décembre 2026, rien de codé)
+## Le nom du membre dans le logo (26 décembre 2026, branche `accueil/noms-logo`)
 
-- Ses mots : « on ait le logo du coup et que là où il y a les photos, on peut cliquer sur les membres de l'asso et genre le
-  texte dans le logo change avec le nom du membre ». Compris : sur l'accueil, la mâchoire en lettres reste, et « LA GNAQUE »
-  entre les dents se réécrit en « GARL », « NIEMAR », « VIEILLE BRANCHE ».
-- À lui demander avant de coder : le nom change **au survol ou au clic** ; après le clic, on va sur la page du membre (vague)
-  ou on reste sur l'accueil ; les photos restent-elles, ou sont-elles remplacées par autre chose (elles cachent une partie
-  du logo) ; que voit-on sur téléphone.
-- Pistes : `accueil.js` dessine déjà le logo case par case ; `Fond.nom` (`fond.js`) sait déjà écrire un nom en lettres.
-  Dans `logo-grand.webp`, dents et texte sont une seule image : séparer les dents des lettres (la morsure les découpe déjà
-  par `clip-path` : dents du haut, lettres, dents du bas).
+- Son idée du 24 décembre. **Ses choix** : photos en petit sous le logo (remplacées par les noms), logo visible en entier ; ordinateur = survol
+  (le nom s'écrit), clic = page du membre avec la vague ; téléphone = les noms défilent **tout seuls**, un seul appui ouvre.
+- **Page** : `.vitrine` = premier écran (texte, `#gueule` vide, membres). `accueil.js` cale le logo dans `#gueule` (`mesurer`) ;
+  sur téléphone les lettres prennent la largeur, des dents dépassent. Le logo reste fixe et pâlit en descendant (`forceBas`).
+- **Police du logo = Skribblugh** (Tom Chalky, 2021 ; installée sur son PC), retrouvée par comparaison, puis penchée et hérissée
+  dans le logo. Version gratuite = usage non commercial (FontSpace) : **ne jamais publier le fichier de la police**. Dit une fois :
+  vérifier la licence du logo avant les t-shirts.
+- **`noms-formes.js`** : les noms des membres convertis en formes par `outils/noms_logo.ps1` (y ajouter tout nouveau membre, relancer).
+  **`noms-logo.js`** les pose sur la pente entre les dents ; nom pas converti = alphabet de secours tracé au trait.
+- « On sait pas qu'il faut cliquer » : noms qui défilent aussi sur ordinateur (`TOUR`), grand nom du logo cliquable
+  (`.gueule.cliquable`). Style des noms : **terminal** (« c'est carré »), un bloc clair balaie le nom et ses lettres se mélangent
+  (`melanger`) ; inspiré de *Hover Animations for Terminal-like Typography* (Codrops). Écartés : simple soulignement doré,
+  générique de film, crochets qui se referment, contours dans la police du logo.
+- `Logo.ecrire(nom)` (`""` = LA GNAQUE), `Logo.brancher(cartes)` ; **aucun gris derrière les lettres** (refusé deux fois),
+  et la souris n'allume que le logo, plus de rond de points dans le vide ;
+  les noms des membres sont lisibles parce que leurs signes sont plus pleins (`noms`).
+- **Pas de photos sur l'accueil : trois noms sous le logo** (`.carte-nom`), son choix final. Photos refusées sous toutes ces formes,
+  ne pas reproposer : tout en lettres (« on reconnaît pas et c'est pas beau »), en dents du logo (« kitsch à mort »), fondues dans
+  le noir. Seule piste restante : trois nouveaux portraits faits ensemble. Carrousel et pages membre : inchangés.
 
 ## Téléphone : « il faut toucher deux fois » (24 décembre 2026)
 
