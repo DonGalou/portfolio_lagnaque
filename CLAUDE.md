@@ -84,6 +84,8 @@ classique comme « mode classique ».
 
 - Accueil classique : pas de liste numérotée des projets (carrousel gardé), **pas de photos des membres**, leurs noms sous le logo (26 décembre).
 - Accueil : LA GNAQUE reste affichée, un nom seulement au survol ; **pas de défilement automatique des noms** (26 décembre).
+- Pas de bloc « Travailler avec nous / nous rejoindre » : ils préfèrent d'abord rencontrer les gens, et voir si ça matche.
+  Pas de champ « Avec / merci à » (27 décembre).
 - Grain animé : sans. Komet : images fixes, pas d'extraits vidéo. Fenêtre YouTube en grand : gardée.
 - Écran pixellisé de la borne : gardé. Tableaux du hall : pas cliquables. Tri « Sélection » : retiré.
 - Par-dessus la scène, seulement « ◀ Retour » et le cartel. Télécommande toujours à l'écran, sauf sur téléphone (24 décembre).
@@ -100,16 +102,13 @@ classique comme « mode classique ».
    `"ouverte": true` dans `data/boutique.json` (sert au musée et au site classique).
 3. **Bruit du lecteur de CD-ROM** (Freesound, CC0, trouvé par lui) → `sons/musee/lecteur-cd.mp3`,
    se branche tout seul. Si envie : `fermer.mp3`, ambiances par salle.
-4. **Teaser DVD** : export de « DVD Insta » à refaire par lui.
-5. Images ajoutées par le `/admin` : souvent lourdes (celle de Garl, allégée le 23 décembre), les passer dans
+4. Images ajoutées par le `/admin` : souvent lourdes (celle de Garl, allégée le 23 décembre), les passer dans
    `outils/alleger_images.ps1` puis changer leur chemin dans `data/projets.json`.
-6. Plus tard : porte gothique (après la balade photo), poussières de la jaquette, textes du rond du CD,
+5. Plus tard : porte gothique (après la balade photo), poussières de la jaquette, textes du rond du CD,
    disciplines sous les cartes des membres.
-7. **Search Console** : regarder avec lui « Indexation → Pages » vers le 3 janvier 2027. Lien lagnaque.fr à mettre dans les bios Instagram et YouTube.
-8. Manques proposés le 23 décembre, **sans réponse de lui** : bloc « Travailler avec nous / nous rejoindre » ; champ
-   « Avec / merci à » pour les gens hors collectif ; police Perfect DOS à citer dans les mentions.
-9. **Tester sous Safari**, sur un Mac d'un membre : le boîtier du CD-ROM y aura peut-être un fond noir. Firefox 162 : testé le
-   27 décembre, tout marche ; seul le ciel des salles du musée y est moins fluide (mesuré en mode invisible, à confirmer à l'œil).
+6. **Search Console** : regarder avec lui « Indexation → Pages » vers le 3 janvier 2027. Lien lagnaque.fr à mettre dans les bios Instagram et YouTube.
+7. **Navigateurs** : Safari testé par lui sur un Mac (dit le 27 décembre). Firefox 162 : testé le 27 décembre, tout marche ;
+   seul le ciel des salles du musée y est moins fluide (mesuré en mode invisible, à confirmer à l'œil).
 
 Questions ouvertes : esthétique de la fenêtre du pupitre, texte de présentation (skill `musee-site`).
 Détail et raisons des décisions passées : `.claude/skills/carnet/historique.md` (à ouvrir si besoin seulement).
