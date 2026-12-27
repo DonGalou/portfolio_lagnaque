@@ -78,6 +78,7 @@ classique comme « mode classique ».
 - **Fluidité, 27 décembre** (en ligne ; skill `musee-site`) : lettres des fonds recopiées en pixels (`lettres.js`) ; arrivée sur un membre : son grand nom seul, puis les photos une fois chargées.
 - **Google et partage, 27 décembre** : Search Console validé par lui, sitemap lu (24 pages) ; les 24 pages vérifiées en ligne (titre,
   description, adresse officielle) ; aperçu WhatsApp d'un projet vu par lui, « c bon » (skill `mise-en-ligne`).
+- **Relais de connexion du `/admin`, 27 décembre** : passé en 1.5.0, en service ; connexion confirmée par lui.
 
 ## Choix faits : ne pas les reproposer
 
