@@ -12,7 +12,7 @@ const Logo = (() => {
     dents: .2, lettres: .6,              // ce que les nuages laissent au moins des dents, des lettres (1 = tout)
     noms: 1,                             // la même, pour le nom d'un membre : plus plein, pour bien le lire
     change: 450,                         // durée du passage d'un nom à l'autre en ms
-    images: 15, imagesTel: 8,            // dessins par seconde
+    images: 30, imagesTel: 15,           // dessins par seconde
     vitesse: .16,                        // vitesse des nuages
     souris: 130,                         // rayon de l'effet de la souris en px (0 = sans)
     eclat: 1300                          // durée de l'éclatement du logo en ms
@@ -63,7 +63,7 @@ const Logo = (() => {
   }
 
   // ---- LE FOND ----
-  let l, h, cols, rangs, forme = null, hasard, temps = 20, debutEclat = 0, sourisX = -999, sourisY = -999;
+  let l, h, cols, rangs, planche, forme = null, hasard, temps = 20, debutEclat = 0, sourisX = -999, sourisY = -999;
   let W = 0, H = 0, cadre = null, dents, noms = {}, nom = "", avant = "", debutNom = 0;
 
   // les nuages : un bruit doux
@@ -133,7 +133,7 @@ const Logo = (() => {
     const net = Math.min(devicePixelRatio || 1, 2);
     toile.width = W * net; toile.height = H * net;
     toile.style.width = W + "px"; toile.style.height = H + "px";
-    c.setTransform(net, 0, 0, net, 0, 0);
+    planche = Lettres.planche(W, H, l, h, net);
     noms = {};
     dents = ramener(p => morceau(p, false));
     forme = formeDuNom(nom);
@@ -183,18 +183,14 @@ const Logo = (() => {
     const echelle = machoire.offsetWidth * (petit.matches ? .6 : .68) / (IMAGE.l * cadre.e);   // comme .machoire (style.css)
     const milieuX = cadre.x + IMAGE.l * cadre.e / 2, milieuY = cadre.y + IMAGE.h * cadre.e / 2;
     const souffle = Math.sin(Math.PI * Math.pow(e, .55)) * Math.min(W, H) * .22;
-    c.clearRect(0, 0, W, H);
-    c.fillStyle = "#fff";
+    planche.vider();
     const descente = Math.min(1, scrollY / (H * .4));   // 0 = en haut de page, 1 = devant les derniers projets
     const haut = petit.matches ? FOND.forceTel : FOND.force, force = haut + (FOND.forceBas - haut) * descente;
     const opacite = 1 - (1 - force) * suite;
-    c.globalAlpha = opacite;
     // d'un nom à l'autre : les cases changent une à une, au hasard
     const change = debutNom && !immobile ? Math.min((performance.now() - debutNom) / FOND.change, 1) : 1;
     const ancien = formeDuNom(avant), motNouveau = lettresDe(nom), motAncien = lettresDe(avant);
     if (change === 1) debutNom = 0;
-    c.font = (h - 1) + "px Consolas, Menlo, monospace";
-    c.textBaseline = "top";
     for (let y = 0; y < rangs; y++) for (let x = 0; x < cols; x++) {
       const k = y * cols + x;
       const reste = change <= hasard[k], lettre = reste ? ancien[k] : forme[k];
@@ -213,9 +209,10 @@ const Logo = (() => {
       }
       if (v > .06) {
         const rang = Math.floor(v * 1.45 * SIGNES.length), mot = reste ? motAncien : motNouveau;
-        c.fillText(rang >= SIGNES.length ? mot[(x + y * 3) % mot.length] : SIGNES[rang], X, Y);
+        planche.poser(rang >= SIGNES.length ? mot[(x + y * 3) % mot.length] : SIGNES[rang], X, Y, opacite);
       }
     }
+    planche.montrer(c);
     if (e === 1) debutEclat = 0;
   }
 
@@ -254,11 +251,11 @@ const Logo = (() => {
       racine.addEventListener("pointerleave", () => { sourisX = sourisY = -999; });
     }
     const images = petit.matches ? FOND.imagesTel : FOND.images;
-    setInterval(() => {
-      if (document.hidden || debutEclat) return;
-      temps += FOND.vitesse / images;
+    Lettres.rythmer(images, passe => {
+      if (debutEclat) return;
+      temps += FOND.vitesse * passe;
       dessiner();
-    }, 1000 / images);
+    });
   }
 
   // ---- LES MEMBRES : leur nom dans le logo ----

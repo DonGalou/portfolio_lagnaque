@@ -36,7 +36,7 @@ classique comme « mode classique ».
 - **Les membres écrivent directement sur `main`** par le `/admin` : `git fetch` + avance rapide avant
   de travailler et avant chaque fusion. Jamais de force ; retour en arrière = `git revert`
   (repères : tags `site-simple` et `avant-musee`).
-- À chaque retouche d'un `.css` ou `.js`, changer le numéro `?v=AAAAMMJJ` **partout** (actuel : `20270112`).
+- À chaque retouche d'un `.css` ou `.js`, changer le numéro `?v=AAAAMMJJ` **partout** (actuel : `20270115`).
 - Le dépôt est public : aucun mot de passe, clé ou e-mail dans les fichiers.
 - `outils/blender/salle_modele.py` **efface toute la scène** : jamais dans une salle aménagée.
 
@@ -74,6 +74,8 @@ classique comme « mode classique ».
 
 - **Noms des membres dans le logo, 26 décembre** (en ligne ; skill `musee-site`) :
   les noms sous le logo, façon terminal, plus de photos des membres, « LA GNAQUE » devient le nom au survol (« c'est bien »).
+
+- **Fluidité, 27 décembre** (en ligne ; skill `musee-site`) : lettres des fonds recopiées en pixels (`lettres.js`) ; arrivée sur un membre : son grand nom seul, puis les photos une fois chargées.
 
 ## Choix faits : ne pas les reproposer
 

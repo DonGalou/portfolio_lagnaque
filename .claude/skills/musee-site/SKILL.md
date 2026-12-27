@@ -272,6 +272,9 @@ description: Code et données du site La Gnaque — musée en point and click (m
   membre** ; sur sa page elles s'ouvrent à partir du même point (0,6 s). Lien entre les pages : `sessionStorage["vague"]`.
 - `vague.js` est dans le `<head>` de `membre.html` exprès : l'écran est couvert dès le premier affichage.
   Rien si « moins d'animations » ; filet de sécurité à 2,5 s.
+- **27 décembre**, sa demande : à l'arrivée, on voit d'abord **le grand nom seul** (plus clair, `forceSeul` dans `fond.js`), puis le reste
+  se pose devant quand les photos du premier écran sont chargées (`Vague.montrer`, classe `nom-seul`) : 0,7 s au moins, 8 s au plus
+  (`VAGUE.seul`, `VAGUE.attente`). Seulement en venant de l'accueil. Musée : le noir attendait déjà l'image de la salle.
 
 ## Pages membre, projet et boutique : le fond en petits caractères (24 décembre 2026, en ligne)
 
@@ -359,6 +362,17 @@ description: Code et données du site La Gnaque — musée en point and click (m
 - Sous 3/2, à la souris seulement : `.scene.hall` (classe posée par `afficherRendu`) montre le hall entier, posé en bas,
   le ciel au-dessus ; `--h` de `.telecommande` rapetisse pour laisser l'écran de la télé visible (`musee.css`).
 - La barre de favoris rogne seulement un peu le haut et le bas. Firefox et Safari : pas testés.
+
+## Fluidité (27 décembre 2026, en ligne)
+
+- Sa demande : « rendre le tout plus fluide ». Ce qui ramait : `fillText` répété des milliers de fois à chaque image défilée.
+- **`lettres.js`** (à charger avant `accueil.js`, `fond.js`, `photos.js`) : `Lettres.planche` grave chaque signe une fois puis
+  recopie ses pixels ; `Lettres.rythmer` remplace `setInterval`. Ne pas revenir à `fillText` pour un fond animé.
+- Mesuré en 1920 × 1080 (Chrome invisible, écran 144 Hz), images/s en défilant : accueil 34 → 138, page membre 51 → 144.
+  Téléphone simulé (processeur ÷ 4) : accueil 19 → 55, membre environ 100 → 127, pire à-coup 180 → 100 ms.
+- Fonds à 30 dessins/s (15 avant), 15 sur téléphone (8 avant).
+- Page projet avec vidéo : 48 images/s, à cause du lecteur YouTube (142 sans lui). Piste : image fixe, lecteur chargé au clic.
+- Ciel du musée et bande de la télé déplacés par `transform` (pour Firefox ; pas remesuré dans Firefox).
 
 ## Voir le site
 

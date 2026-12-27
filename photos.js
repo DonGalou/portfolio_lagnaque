@@ -36,18 +36,15 @@ const Photos = (() => {
     lettres.width = o.toile.width = Math.round(W * net);
     lettres.height = o.toile.height = Math.round(H * net);
     const c = lettres.getContext("2d");
-    c.scale(net, net);
-    c.fillStyle = "#000";
-    c.fillRect(0, 0, W, H);
-    c.fillStyle = "#fff";
-    c.font = (h - 1) + "px Consolas, Menlo, monospace";
-    c.textBaseline = "top";
+    const planche = Lettres.planche(W, H, l, h, net);
     for (let y = 0; y < rangs; y++) for (let x = 0; x < cols; x++) {
       const v = Math.max(0, Math.min(1, (gris[y * cols + x] - noir) / Math.max(.05, blanc - noir)));
       const rang = Math.floor(v * 1.3 * SIGNES.length);
-      c.globalAlpha = PHOTOS.force * (.35 + .65 * v);
-      c.fillText(rang >= SIGNES.length ? mot[(x + y * 3) % mot.length] : SIGNES[rang], x * l, y * h);
+      planche.poser(rang >= SIGNES.length ? mot[(x + y * 3) % mot.length] : SIGNES[rang], x * l, y * h, PHOTOS.force * (.35 + .65 * v));
     }
+    planche.montrer(c);
+    c.globalCompositeOperation = "destination-over";   // le noir, derrière les lettres
+    c.fillRect(0, 0, lettres.width, lettres.height);
     o.toile.style.width = W + "px"; o.toile.style.height = H + "px";
     Object.assign(o, { lettres, cols, rangs, net, W, H });
   }
@@ -68,9 +65,14 @@ const Photos = (() => {
     liste.forEach(o => {
       const { img, toile } = o, b = img.getBoundingClientRect();
       const entiere = b.bottom < ligne - PHOTOS.passage / 2;   // déjà toute révélée
-      if (!petit.matches || !img.complete || !img.naturalWidth || !b.height || entiere || b.top > innerHeight + 200)
+      if (!petit.matches || !img.complete || !img.naturalWidth || !b.height || entiere || b.top > innerHeight + 400)
         return oublier(o);
       if (!o.lettres || o.W !== b.width || o.H !== b.height) {
+        // la photo est décodée à part, d'avance : sinon le défilement se bloque un instant
+        if (!o.decodee) {
+          if (o.decodee === undefined) { o.decodee = false; img.decode().catch(() => {}).then(() => { o.decodee = true; redessiner(); }); }
+          return;
+        }
         try { ecrire(o, b.width, b.height); } catch (e) { toile.remove(); o.perdue = true; return; }
       }
       toile.style.left = img.offsetLeft + "px"; toile.style.top = img.offsetTop + "px";
@@ -160,10 +162,10 @@ const Photos = (() => {
   let ecrites = [], delai = 0, tailles = null;
 
   // une toile de w × ht px, dessinée z fois plus fine
-  function toileDe(w, ht, z) {
+  function toileDe(w, ht, z, lue = false) {
     const t = document.createElement("canvas");
     t.width = Math.round(w * z); t.height = Math.round(ht * z);
-    const c = t.getContext("2d", { willReadFrequently: z === 1 });
+    const c = t.getContext("2d", { willReadFrequently: lue });
     c.scale(z, z);
     c.imageSmoothingQuality = "high";
     return [t, c];
@@ -174,7 +176,7 @@ const Photos = (() => {
     const { img, mot } = o, l = LETTRES.largeur, h = LETTRES.hauteur;
     const cols = Math.ceil(W / l), rangs = Math.ceil(H / h), net = Math.min(devicePixelRatio || 1, 2);
     const e = Math.max(W / img.naturalWidth, H / img.naturalHeight), lg = img.naturalWidth * e, ht = img.naturalHeight * e;
-    const [mini, m] = toileDe(cols, rangs, 1);
+    const [mini, m] = toileDe(cols, rangs, 1, true);
     m.drawImage(img, (W - lg) / 2 / l, (H - ht) / 2 / h, lg / l, ht / h);
     const d = m.getImageData(0, 0, cols, rangs).data;   // refusé si la photo vient d'un autre site
     const gris = Float32Array.from({ length: cols * rangs }, (_, k) =>
@@ -203,20 +205,25 @@ const Photos = (() => {
     toile.style.cssText = `left: ${img.offsetLeft}px; top: ${img.offsetTop}px; width: ${W}px; height: ${H}px`;
     if (o.toile) o.toile.remove();
     img.after(toile);
-    Object.assign(o, { toile, vue, photo, lettres, cols, rangs, net, W, H });
+    Object.assign(o, { toile, vue, photo, lettres, cols, rangs, net, W, H, vus: null });
   }
 
   // part : 0 = en lettres, 1 = la vraie photo
   function montrer(o) {
     const { vue, photo, lettres, cols, rangs, net, W, H, part } = o, l = LETTRES.largeur, h = LETTRES.hauteur;
-    vue.clearRect(0, 0, W, H);
-    vue.drawImage(part >= 1 ? photo : lettres, 0, 0, W, H);
-    if (part <= 0 || part >= 1) return;
+    if (part <= 0 || part >= 1 || !o.vus) {
+      vue.clearRect(0, 0, W, H);
+      vue.drawImage(part >= 1 ? photo : lettres, 0, 0, W, H);
+      o.vus = new Uint8Array(cols * rangs).fill(part >= 1 ? 1 : 0);   // les cases où l'on voit la photo
+      if (part <= 0 || part >= 1) return;
+    }
     const loin = Math.hypot(Math.max(o.x, W - o.x), Math.max(o.y, H - o.y));
     for (let y = 0; y < rangs; y++) for (let x = 0; x < cols; x++) {
       const hasard = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1;
-      if (Math.hypot(x * l - o.x, y * h - o.y) / loin * .7 + hasard * .3 > part) continue;
-      vue.drawImage(photo, x * l * net, y * h * net, l * net, h * net, x * l, y * h, l, h);
+      const voir = Math.hypot(x * l - o.x, y * h - o.y) / loin * .7 + hasard * .3 > part ? 0 : 1;
+      if (o.vus[y * cols + x] === voir) continue;   // seules les cases qui changent sont redessinées
+      o.vus[y * cols + x] = voir;
+      vue.drawImage(voir ? photo : lettres, x * l * net, y * h * net, l * net, h * net, x * l, y * h, l, h);
     }
   }
 

@@ -1255,6 +1255,15 @@ header:not(.header-accueil) .logo {
   pointer-events: none;
 }
 
+/* à l'arrivée sur un membre : son grand nom d'abord, seul, puis le reste se pose devant (vague.js, fond.js) */
+.page-lettres main, .page-lettres .pied, .page-lettres header > :not(canvas) {
+  transition: opacity .7s, visibility .7s;
+}
+.nom-seul main, .nom-seul .pied, .nom-seul header > :not(canvas) {
+  opacity: 0;
+  visibility: hidden;
+}
+
 /* GRAIN ---------------------------------------------------------------- */
 
 /* voile de bruit qui vibre légèrement sur tout le site, sous la vague de lettres */

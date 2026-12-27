@@ -21,6 +21,7 @@ function trier(liste, mode) {
 function introuvable() {
   document.getElementById("nom").textContent = "Membre introuvable";
   Vague.decouvrir();
+  Vague.montrer();
 }
 
 chargerMembres().then(membres => {
@@ -29,6 +30,7 @@ chargerMembres().then(membres => {
 
   document.getElementById("nom").textContent = membre.nom;
   const nomEcrit = Fond.nom(membre.nom, document.querySelector("header"));   // immense, en fond (fond.js)
+  nomEcrit.then(Vague.decouvrir);        // on le voit d'abord seul, puis le reste vient devant (Vague.montrer)
   document.title = `${membre.nom} — La Gnaque`;
 
   document.getElementById("infos").innerHTML = `
@@ -66,11 +68,11 @@ chargerMembres().then(membres => {
       );
 
       afficherProjets("recent");
-      nomEcrit.then(Vague.decouvrir);
+      nomEcrit.then(() => Vague.montrer(document.querySelectorAll(".projet img")));
     })
     .catch(() => {
       document.getElementById("projets").innerHTML =
         "<p>Les projets n'ont pas pu être chargés.</p>";
-      Vague.decouvrir();
+      nomEcrit.then(() => Vague.montrer());
     });
 }).catch(introuvable);

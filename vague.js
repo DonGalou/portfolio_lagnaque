@@ -5,6 +5,8 @@ const Vague = (() => {
   // ---- RÉGLAGES ----
   const VAGUE = {
     aller: 700, retour: 600,             // durées en ms
+    seul: 700,                           // temps où le grand nom reste seul, une fois la page découverte, en ms
+    attente: 8000,                       // il reste seul le temps que les photos chargent, mais jamais plus longtemps (ms)
     bord: .18,                           // largeur du bord effiloché (part de la distance totale)
     largeur: 8, hauteur: 13,             // taille d'un caractère en px (comme FOND dans accueil.js)
     largeurTel: 6, hauteurTel: 10        // la même, sur téléphone
@@ -110,7 +112,7 @@ const Vague = (() => {
       animer(VAGUE.aller, t => dessiner(t), () => {
         try { sessionStorage.setItem("vague", JSON.stringify(depart)); } catch (e) {}
         location.href = carte.href;
-        setTimeout(retirer, 6000);       // si la page suivante ne vient pas, on rend l'écran
+        setTimeout(retirer, 20000);      // si la page suivante ne vient pas, on rend l'écran
       });
     }));
   }
@@ -118,7 +120,10 @@ const Vague = (() => {
   addEventListener("pageshow", e => { if (e.persisted) retirer(); });
 
   // ---- L'ARRIVÉE : sur la page du membre ----
-  let dessinerArrivee = null;
+  // on voit d'abord le grand nom du fond, seul (classe « nom-seul », style.css et fond.js), puis ce qui va devant
+  const racine = document.documentElement;
+  let dessinerArrivee = null, ouverte = Promise.resolve();
+  const devant = () => racine.classList.remove("nom-seul");
   function couvrir() {
     try {
       const depart = JSON.parse(sessionStorage.getItem("vague"));
@@ -126,15 +131,24 @@ const Vague = (() => {
       if (!depart || immobile) return;
       dessinerArrivee = mur(depart.nom, depart.x, depart.y);
       dessinerArrivee(0, true);
-      setTimeout(decouvrir, 2500);       // filet de sécurité : la page se découvre quoi qu'il arrive
-    } catch (e) { retirer(); }
+      racine.classList.add("nom-seul");
+      // filet de sécurité : la page se découvre quoi qu'il arrive
+      setTimeout(() => { decouvrir(); devant(); }, VAGUE.attente);
+    } catch (e) { retirer(); devant(); }
+  }
+  // montre ce qui va devant le nom, quand les photos du premier écran sont prêtes (ou introuvables)
+  function montrer(images = []) {
+    if (!racine.classList.contains("nom-seul")) return;
+    const visibles = [...images].filter(i => i.getBoundingClientRect().top < innerHeight);
+    Promise.all(visibles.map(i => i.decode().catch(() => {}))).then(() => ouverte).then(devant);
   }
   function decouvrir() {
     if (!dessinerArrivee) return;
     const dessiner = dessinerArrivee;
     dessinerArrivee = null;
-    animer(VAGUE.retour, t => dessiner(t * t * (3 - 2 * t), true), retirer);
+    ouverte = new Promise(r => animer(VAGUE.retour, t => dessiner(t * t * (3 - 2 * t), true),
+      () => { retirer(); setTimeout(r, VAGUE.seul); }));
   }
 
-  return { brancher, couvrir, decouvrir };
+  return { brancher, couvrir, decouvrir, montrer };
 })();

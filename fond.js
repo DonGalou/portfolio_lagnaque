@@ -10,10 +10,12 @@ const Fond = (() => {
     bandeTel: 95,                        // téléphone, page membre : hauteur d'un mot du nom, en px
     imageTel: 340,                       // téléphone, page projet : hauteur de l'image en px
     force: .5,                           // intensité du nom (0 = invisible, 1 = blanc)
+    forceSeul: .9,                       // la même, quand il est encore seul à l'écran (nom-seul, vague.js)
+    pose: .7,                            // temps que met le reste de la page à se poser devant, en secondes (comme style.css)
     forceImage: .34,                     // la même, pour l'image d'un projet
     plein: .26,                          // part de l'écran remplie par une image, au plus (les images claires sont calmées)
     infos: .22,                          // ce qui reste du fond derrière la colonne des infos d'un projet (1 = tout)
-    images: 15, imagesTel: 8,            // dessins par seconde
+    images: 30, imagesTel: 15,           // dessins par seconde
     vitesse: .5,                         // vitesse des nuages
     souris: 130                          // rayon de l'effet de la souris en px (0 = sans)
   };
@@ -27,7 +29,9 @@ const Fond = (() => {
   const petit = matchMedia("(max-width: 700px)");
   const police = "500 100px Jost, sans-serif";
 
-  let toile, c, mots, entete = null, bande = false, image = null, lettres, forme = null, cols, rangs, l, h, W = 0, H = 0;
+  let toile, c, planche, mots, entete = null, bande = false, image = null, lettres, forme = null, cols, rangs, l, h, W = 0, H = 0;
+  const seul = () => document.documentElement.classList.contains("nom-seul");
+  let devant = seul() ? 0 : 1;           // 0 = le nom est seul, 1 = le reste de la page est devant
   let temps = 0, sourisX = -999, sourisY = -999;
 
   // le nom ou l'image, ramené à la grille : ce qu'il remplit dans chaque case
@@ -52,7 +56,7 @@ const Fond = (() => {
     t.width = cols; t.height = rangs;
     const p = t.getContext("2d", { willReadFrequently: true });
     forme = image ? dessinerImage(p) : dessinerNom(p);
-    c.setTransform(net, 0, 0, net, 0, 0);
+    planche = Lettres.planche(W, H, l, h, net);
     dessiner();
   }
 
@@ -129,12 +133,9 @@ const Fond = (() => {
   function dessiner() {
     if (!forme) return;
     const place = placeDesTextes(), r2 = FOND.souris * FOND.souris;
-    c.clearRect(0, 0, W, H);
-    c.fillStyle = "#fff";
-    c.globalAlpha = bande ? .85 : image ? FOND.forceImage : FOND.force;
+    planche.vider();
+    const opacite = bande ? .85 : image ? FOND.forceImage : FOND.forceSeul + (FOND.force - FOND.forceSeul) * devant;
     const calme = image ? .6 : .2;       // les nuages mangent moins l'image que le nom : elle doit se reconnaître
-    c.font = (h - 1) + "px Consolas, Menlo, monospace";
-    c.textBaseline = "top";
     for (let y = 0; y < rangs; y++) for (let x = 0; x < cols; x++) {
       const k = y * cols + x, X = x * l, Y = y * h, plein = forme[k];
       const dx = X - sourisX, dy = Y - sourisY, pres = dx * dx + dy * dy;
@@ -142,11 +143,12 @@ const Fond = (() => {
       if (plein < .1 && lueur < .03) continue;
       const nuage = .5 + .25 * Math.sin(X * .006 + Math.sin(Y * .009 + temps) * 2 - temps * .6)
                        + .25 * Math.sin(Y * .013 - X * .004 + temps * .9);
-      const v = (plein * (calme + (1 - calme) * nuage) + lueur * (.18 + .5 * plein)) * place[k];
+      const v = (plein * (calme + (1 - calme) * nuage) + lueur * (.18 + .5 * plein)) * (1 - (1 - place[k]) * devant);
       if (v < .06) continue;
       const rang = Math.floor(v * 1.45 * SIGNES.length);
-      c.fillText(rang >= SIGNES.length ? lettres[(x + y * 3) % lettres.length] : SIGNES[rang], X, Y);
+      planche.poser(rang >= SIGNES.length ? lettres[(x + y * 3) % lettres.length] : SIGNES[rang], X, Y, opacite);
     }
+    planche.montrer(c);
   }
 
   function poser(texte) {
@@ -200,11 +202,11 @@ const Fond = (() => {
       document.documentElement.addEventListener("pointerleave", () => { sourisX = sourisY = -999; });
     }
     const images = petit.matches ? FOND.imagesTel : FOND.images;
-    setInterval(() => {
-      if (document.hidden) return;
-      temps += FOND.vitesse / images;
+    Lettres.rythmer(images, passe => {
+      temps += FOND.vitesse * passe;
+      if (!seul()) devant = Math.min(1, devant + passe / FOND.pose);
       dessiner();
-    }, 1000 / images);
+    });
   }
 
   return { nom, photo };
