@@ -5,7 +5,8 @@
 const SITE = "https://lagnaque.fr/";
 
 // la même que dans donnees.js : à changer aux deux endroits
-function slug(texte) {
+// (sert aussi à projet.js, à côté)
+export function slug(texte) {
   return String(texte ?? "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")

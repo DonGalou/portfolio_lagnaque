@@ -63,11 +63,11 @@ classique comme « mode classique ».
   téléphone (petit écran en haut, boutons ou projets en bas, vidéos dans YouTube, mot « mieux sur ordinateur »).
 
 - **Pages membre, projet et boutique, 24 décembre** (en ligne `4240088`, vérifié ; skill `musee-site`) : fond en petites
-  lettres (`fond.js`) : nom du membre, image du projet, « Bientôt ». Mentions inchangées. **Attend son avis** : vrai
-  téléphone, et fond qui bouge pendant une vidéo (à figer sur les pages projet si ça le gêne).
+  lettres (`fond.js`) : nom du membre, image du projet, « Bientôt ». Mentions inchangées. Vu par lui sur son
+  téléphone le 27 décembre (« pas mal »). Si le fond qui bouge pendant une vidéo le gêne un jour : le figer sur les pages projet.
 - **Musée en fenêtre étroite sur ordinateur, 24 décembre** : hall entier, télécommande réduite (en ligne `08780ec`, vérifié ; skill `musee-site`).
 - **Site classique sur téléphone, 24 décembre** (en ligne `491721e`, vérifié ; skill `musee-site`) : les photos arrivent écrites
-  en lettres (`photos.js`), nouvelle disposition des pages accueil, membre et projet. **Attend son avis** sur son vrai téléphone.
+  en lettres (`photos.js`), nouvelle disposition des pages accueil, membre et projet. Vu par lui sur son téléphone le 27 décembre : « pas mal ».
 - **Photos en noir et blanc, 24 décembre** (skill `musee-site`) : couleur au survol, ou au milieu de l'écran sur téléphone. Phrase d'accueil raccourcie à sa demande (« le faire avec la gnaque » : gênant). En ligne (`494c1a9`, vérifié).
 - **Photos tout en lettres sur ordinateur, 24 décembre** (skill `musee-site`) : lettres grises, la photo au survol ; portrait de Garl
   éclairci. En ligne.
@@ -89,7 +89,8 @@ classique comme « mode classique ».
 
 ## À faire
 
-0. **Accueil, noms dans le logo** (en ligne le 26 décembre) : à essayer par lui sur son vrai téléphone.
+0. **Aperçu de partage par projet** (27 décembre, `functions/projet.js`, skill `mise-en-ligne`) : fait et testé en local ; une fois en
+   ligne, vérifier les en-têtes de sécurité de `/projet` et l'essayer dans WhatsApp. Ensuite, le reste du point 8.
 1. **Textes** : 3 bios et 16 descriptions d'œuvres, à écrire **par les membres** dans le `/admin` (les
    textes provisoires sont masqués en ligne). Rôles et titre de la série photo de Vieille Branche à confirmer.
 2. **Boutique**, quand les t-shirts existeront : photos des deux couleurs, nom, prix, puis
@@ -103,9 +104,9 @@ classique comme « mode classique ».
    disciplines sous les cartes des membres.
 7. **Google Search Console** (facultatif, par lui) : type Domaine, TXT dans le DNS Cloudflare, puis déclarer le sitemap.
 8. Manques proposés le 23 décembre, **sans réponse de lui** : bloc « Travailler avec nous / nous rejoindre » ; champ
-   « Avec / merci à » pour les gens hors collectif ; aperçu de partage propre à chaque projet ; police Perfect DOS à citer dans les mentions.
-9. **Tester le site sous Firefox** (162 est installé ; demandé le 24 décembre, arrêté avant de commencer), puis Safari sur un
-   Mac d'un membre : le boîtier du CD-ROM y aura peut-être un fond noir.
+   « Avec / merci à » pour les gens hors collectif ; police Perfect DOS à citer dans les mentions.
+9. **Tester sous Safari**, sur un Mac d'un membre : le boîtier du CD-ROM y aura peut-être un fond noir. Firefox 162 : testé le
+   27 décembre, tout marche ; seul le ciel des salles du musée y est moins fluide (mesuré en mode invisible, à confirmer à l'œil).
 
 Questions ouvertes : esthétique de la fenêtre du pupitre, texte de présentation (skill `musee-site`).
 Détail et raisons des décisions passées : `.claude/skills/carnet/historique.md` (à ouvrir si besoin seulement).

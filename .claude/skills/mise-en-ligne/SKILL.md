@@ -42,6 +42,14 @@ description: Git, branches et mise en ligne du site La Gnaque — commits, fusio
   classique : l'ajouter à `pages`.
 - Le serveur local ne lance pas les fonctions : vérifier en ligne. `_headers` ne s'applique pas à leurs réponses.
 
+## Aperçu de partage par projet (27 décembre 2026)
+
+- `functions/projet.js` : écrit titre, description et image du projet dans `projet.html` avant l'envoi (WhatsApp ne lance pas
+  le JavaScript) ; suit le `/admin`. En cas de souci, la page part telle quelle. Reprend `slug` de `sitemap.xml.js`.
+- Il répète les consignes de sécurité de `_headers` et le texte d'attente « Courte description du projet. » : à changer ensemble.
+- Images en WebP : si une appli ne montre pas l'image, prévoir une copie en JPG. WhatsApp garde un ancien aperçu en mémoire.
+- Le musée (`/musee/#garl`) garde l'aperçu général : ce qui suit le `#` n'arrive jamais au serveur.
+
 ## État
 
 **19 décembre 2026 : le musée est en ligne.** `essais/planche-style` fusionnée dans `main` par
