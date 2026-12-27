@@ -46,9 +46,18 @@ description: Git, branches et mise en ligne du site La Gnaque — commits, fusio
 
 - `functions/projet.js` : écrit titre, description et image du projet dans `projet.html` avant l'envoi (WhatsApp ne lance pas
   le JavaScript) ; suit le `/admin`. En cas de souci, la page part telle quelle. Reprend `slug` de `sitemap.xml.js`.
-- Il répète les consignes de sécurité de `_headers` et le texte d'attente « Courte description du projet. » : à changer ensemble.
+- Outils communs dans `functions/_page.js` : il répète les consignes de sécurité de `_headers` et les textes d'attente de `donnees.js`,
+  à changer ensemble.
 - Images en WebP : si une appli ne montre pas l'image, prévoir une copie en JPG. WhatsApp garde un ancien aperçu en mémoire.
 - Le musée (`/musee/#garl`) garde l'aperçu général : ce qui suit le `#` n'arrive jamais au serveur.
+
+## Référencement Google (27 décembre 2026)
+
+- `functions/membre.js` et `projet.js` écrivent aussi titre, description, grand titre et **adresse officielle** (`canonical`) dans la page ;
+  la même adresse que dans le plan du site : changer les deux ensemble. Un projet s'ouvre à plusieurs adresses (`membre=`), une seule compte.
+- Pages fixes (accueil, musée, boutique, mentions) : `canonical` écrit à la main. Accueil : titre « La Gnaque, collectif d'artistes à
+  Toulouse » et carte d'identité (`ld+json`), à compléter si le collectif ouvre d'autres réseaux.
+- Ce qui manque surtout : Search Console, de vrais textes, et des liens vers lagnaque.fr (bios Instagram, descriptions YouTube).
 
 ## État
 
