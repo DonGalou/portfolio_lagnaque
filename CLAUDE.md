@@ -36,7 +36,7 @@ classique comme « mode classique ».
 - **Les membres écrivent directement sur `main`** par le `/admin` : `git fetch` + avance rapide avant
   de travailler et avant chaque fusion. Jamais de force ; retour en arrière = `git revert`
   (repères : tags `site-simple` et `avant-musee`).
-- À chaque retouche d'un `.css` ou `.js`, changer le numéro `?v=AAAAMMJJ` **partout** (actuel : `20270111`).
+- À chaque retouche d'un `.css` ou `.js`, changer le numéro `?v=AAAAMMJJ` **partout** (actuel : `20270112`).
 - Le dépôt est public : aucun mot de passe, clé ou e-mail dans les fichiers.
 - `outils/blender/salle_modele.py` **efface toute la scène** : jamais dans une salle aménagée.
 
@@ -73,11 +73,12 @@ classique comme « mode classique ».
   éclairci. En ligne.
 
 - **Noms des membres dans le logo, 26 décembre** (en ligne ; skill `musee-site`) :
-  les noms sous le logo, façon terminal, plus de photos des membres, « LA GNAQUE » devient le nom tout seul ou au survol, et se clique. **Attend son avis.**
+  les noms sous le logo, façon terminal, plus de photos des membres, « LA GNAQUE » devient le nom au survol (« c'est bien »).
 
 ## Choix faits : ne pas les reproposer
 
 - Accueil classique : pas de liste numérotée des projets (carrousel gardé), **pas de photos des membres**, leurs noms sous le logo (26 décembre).
+- Accueil : LA GNAQUE reste affichée, un nom seulement au survol ; **pas de défilement automatique des noms** (26 décembre).
 - Grain animé : sans. Komet : images fixes, pas d'extraits vidéo. Fenêtre YouTube en grand : gardée.
 - Écran pixellisé de la borne : gardé. Tableaux du hall : pas cliquables. Tri « Sélection » : retiré.
 - Par-dessus la scène, seulement « ◀ Retour » et le cartel. Télécommande toujours à l'écran, sauf sur téléphone (24 décembre).

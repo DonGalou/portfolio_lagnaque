@@ -315,7 +315,7 @@ description: Code et données du site La Gnaque — musée en point and click (m
 ## Le nom du membre dans le logo (26 décembre 2026, branche `accueil/noms-logo`)
 
 - Son idée du 24 décembre. **Ses choix** : photos en petit sous le logo (remplacées par les noms), logo visible en entier ; ordinateur = survol
-  (le nom s'écrit), clic = page du membre avec la vague ; téléphone = les noms défilent **tout seuls**, un seul appui ouvre.
+  (le nom s'écrit), clic = page du membre avec la vague ; un seul appui sur téléphone.
 - **Page** : `.vitrine` = premier écran (texte, `#gueule` vide, membres). `accueil.js` cale le logo dans `#gueule` (`mesurer`) ;
   sur téléphone les lettres prennent la largeur, des dents dépassent. Le logo reste fixe et pâlit en descendant (`forceBas`).
 - **Police du logo = Skribblugh** (Tom Chalky, 2021 ; installée sur son PC), retrouvée par comparaison, puis penchée et hérissée
@@ -323,8 +323,8 @@ description: Code et données du site La Gnaque — musée en point and click (m
   vérifier la licence du logo avant les t-shirts.
 - **`noms-formes.js`** : les noms des membres convertis en formes par `outils/noms_logo.ps1` (y ajouter tout nouveau membre, relancer).
   **`noms-logo.js`** les pose sur la pente entre les dents ; nom pas converti = alphabet de secours tracé au trait.
-- « On sait pas qu'il faut cliquer » : noms qui défilent aussi sur ordinateur (`TOUR`), grand nom du logo cliquable
-  (`.gueule.cliquable`). Style des noms : **terminal** (« c'est carré »), un bloc clair balaie le nom et ses lettres se mélangent
+- **LA GNAQUE reste affichée**, un nom ne s'écrit qu'au survol et s'en va dès qu'on le quitte (`RETOUR`). Essayés puis retirés à sa
+  demande : noms qui défilent tout seuls (en boucle, puis une fois à l'entrée), grand nom cliquable. Style des noms : **terminal** (« c'est carré »), un bloc clair balaie le nom et ses lettres se mélangent
   (`melanger`) ; inspiré de *Hover Animations for Terminal-like Typography* (Codrops). Écartés : simple soulignement doré,
   générique de film, crochets qui se referment, contours dans la police du logo.
 - `Logo.ecrire(nom)` (`""` = LA GNAQUE), `Logo.brancher(cartes)` ; **aucun gris derrière les lettres** (refusé deux fois),

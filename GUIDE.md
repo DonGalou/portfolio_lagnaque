@@ -199,7 +199,7 @@ L'ouverture ne se joue qu'une fois par visite : pour la revoir, ouvre le site da
 Le nom des membres s'écrit dans le logo : leur place se règle en haut de `noms-logo.js`, dans `NOM`.
 Nouveau membre : son nom s'écrit tout seul avec des lettres de secours ; pour avoir l'écriture du logo, l'ajouter dans
 `outils/noms_logo.ps1` et lancer ce script (ou me le demander).
-Les noms défilent tout seuls : la durée de chacun est `TOUR`, en bas de `accueil.js`.
+« LA GNAQUE » reste affichée ; un nom ne s'écrit dans le logo que quand la souris est dessus.
 
 Au clic sur un nom, les lettres avalent l'écran : réglages en haut de `vague.js`, dans `VAGUE`
 (`aller` et `retour` = les durées en millisecondes, `bord` = la largeur du bord effiloché).

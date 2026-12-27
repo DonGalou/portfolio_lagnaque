@@ -226,7 +226,6 @@ header:not(.header-accueil) .logo {
   margin: 12px 20px;
 }
 
-.gueule.cliquable { cursor: pointer; }   /* un nom est écrit dans le logo : il ouvre la page du membre */
 
 /* les membres : leur nom, qui s'écrit aussi en grand dans le logo (accueil.js) */
 .membres {
@@ -268,13 +267,14 @@ header:not(.header-accueil) .logo {
   margin: 0;
 }
 
-.carte-nom[data-melange] { color: transparent; }
+/* le vrai nom est caché sans toucher à sa couleur : le mélange la reprend, claire ou noire selon le bloc */
+.carte-nom[data-melange] { -webkit-text-fill-color: transparent; }
 .carte-nom[data-melange]::after {
   content: attr(data-melange);
   content: attr(data-melange) / "";
   position: absolute;
   inset: 0;
-  color: #000;
+  -webkit-text-fill-color: currentColor;
 }
 
 /* texte de présentation, tout en haut */

@@ -262,7 +262,7 @@ const Logo = (() => {
   }
 
   // ---- LES MEMBRES : leur nom dans le logo ----
-  const TOUR = 2800;                     // durée de chaque nom en ms, quand ils défilent tout seuls
+  const RETOUR = 120;                    // quand on quitte un nom, LA GNAQUE revient ; juste de quoi passer d'un nom à l'autre sans clignoter
   // les lettres du nom se mélangent, puis se remettent en place de gauche à droite ; le vrai texte ne bouge pas,
   // le mélange est dessiné par-dessus (data-melange, style.css)
   function melanger(e) {
@@ -280,37 +280,26 @@ const Logo = (() => {
 
   function brancher(cartes) {
     cartes = [...cartes];
-    let rang = -1, pause = false, minuteur = 0;
+    let rang = -1, minuteur = 0;
     // écrit le nom d'un membre dans le logo et allume celui du dessous (.choisie, style.css) ; -1 = LA GNAQUE
     function choisir(i) {
+      clearTimeout(minuteur);
       if (i >= 0 && i !== rang) melanger(cartes[i].querySelector(".carte-nom"));
       rang = i;
       ecrire(i < 0 ? "" : cartes[i].textContent.trim());
       cartes.forEach((k, j) => k.classList.toggle("choisie", j === i));
-      gueule.classList.toggle("cliquable", i >= 0);
-      relancer();
     }
-    // sans rien toucher, le logo fait le tour des membres ; il attend quand la souris est dessus
-    function relancer() {
-      clearTimeout(minuteur);
-      if (!immobile) minuteur = setTimeout(() => {
-        if (pause || document.hidden || scrollY > innerHeight * .6 || racine.classList.contains("ouverture")) return relancer();
-        choisir(rang + 1 < cartes.length ? rang + 1 : -1);
-      }, TOUR);
-    }
+    // LA GNAQUE reste affichée, sauf quand on est sur un nom
+    function lacher() { clearTimeout(minuteur); minuteur = setTimeout(choisir, RETOUR, -1); }
     const souris = matchMedia("(hover: hover) and (pointer: fine)");
     cartes.forEach((carte, i) => {
-      carte.addEventListener("mouseenter", () => { if (souris.matches) { pause = true; choisir(i); } });
-      carte.addEventListener("mouseleave", () => { pause = false; relancer(); });
-      carte.addEventListener("focus", () => { if (carte.matches(":focus-visible")) { pause = true; choisir(i); } });
-      carte.addEventListener("blur", () => { pause = false; relancer(); });
-      carte.addEventListener("click", () => { pause = true; choisir(i); });
+      carte.addEventListener("mouseenter", () => { if (souris.matches) choisir(i); });
+      carte.addEventListener("mouseleave", lacher);
+      carte.addEventListener("focus", () => { if (carte.matches(":focus-visible")) choisir(i); });
+      carte.addEventListener("blur", lacher);
+      carte.addEventListener("click", () => choisir(i));
     });
-    // le grand nom se clique aussi (au clavier, les liens du dessous suffisent)
-    gueule.addEventListener("mouseenter", () => { if (souris.matches) pause = true; });
-    gueule.addEventListener("mouseleave", () => { pause = false; relancer(); });
-    gueule.addEventListener("click", () => { if (rang >= 0) cartes[rang].click(); });
-    addEventListener("pageshow", () => { pause = false; relancer(); });
+    addEventListener("pageshow", ev => { if (ev.persisted) choisir(-1); });   // revenu par le bouton retour
   }
   return { ecrire, brancher };
 })();
