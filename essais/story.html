@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<!-- La story Instagram (1080 × 1920) : une seule ligne de symboles, qui devient l'adresse du site.
+     À voir avec le serveur local : http://localhost:5500/essais/story.html (clic = rejouer).
+     La vidéo en est tirée par outils/story_video.js, qui demande les images une à une (Story.image). -->
+<head>
+<meta charset="UTF-8">
+<title>Story La Gnaque</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #222; }
+  canvas { display: block; margin: 0 auto; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="story" width="1080" height="1920"></canvas>
+<script>
+const Story = (() => {
+  // ---- RÉGLAGES (temps en secondes, tailles en px de la vidéo) ----
+  const W = 1080, H = 1920, IPS = 30;
+  const ADRESSE = "www.lagnaque.fr", SIGNES = ".,:;-=+*";
+  const CASE = 54, POLICE = "bold 98px Consolas, Menlo, monospace", Y = 900;
+  const TEMPS = {
+    ecrire: 1.3, lettre: .12,   // la première lettre se pose, puis une toutes les .12 s
+    melange: .3,                // avant de se poser, une lettre se cherche
+    fin: 7
+  };
+  const RYTHME = 12;            // changements de signes par seconde
+
+  const c = document.getElementById("story").getContext("2d");
+  const nombre = 21, avant = (nombre - ADRESSE.length) / 2;   // la ligne dépasse un peu de l'écran
+  // un hasard toujours pareil : chaque export donne la même vidéo
+  const alea = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
+
+  function image(t) {
+    c.fillStyle = "#000"; c.fillRect(0, 0, W, H);
+    c.font = POLICE; c.textAlign = "center"; c.textBaseline = "alphabetic";
+    const pas = Math.floor(t * RYTHME);
+    for (let i = 0; i < nombre; i++) {
+      const k = i - avant, pose = TEMPS.ecrire + k * TEMPS.lettre, lettre = ADRESSE[k];
+      let signe, gris;
+      if (lettre && t >= pose) { signe = lettre; gris = 255; }
+      else if (lettre && t >= pose - TEMPS.melange) { signe = ADRESSE[Math.floor(alea(i, pas + 500) * ADRESSE.length)]; gris = 190; }
+      else {                    // une vague passe dans la ligne : du point à l'étoile
+        const v = .5 + .3 * Math.sin(i * .55 - t * 3.2) + .2 * Math.sin(i * 1.7 + t * 2.1) + (alea(i, pas) - .5) * .25;
+        const n = Math.max(0, Math.min(.999, v));
+        signe = SIGNES[Math.floor(n * SIGNES.length)]; gris = Math.round(90 + 100 * n);
+      }
+      c.fillStyle = `rgb(${gris},${gris},${gris})`;
+      c.fillText(signe, W / 2 + (i - (nombre - 1) / 2) * CASE, Y);
+    }
+  }
+
+  const pret = Promise.resolve();
+  if (location.search !== "?export") {
+    let debut = performance.now();
+    addEventListener("click", () => debut = performance.now());
+    (function suite() { image(Math.min((performance.now() - debut) / 1000, TEMPS.fin)); requestAnimationFrame(suite); })();
+  }
+  return { pret, image, duree: TEMPS.fin, ips: IPS };
+})();
+</script>
+</body>
+</html>

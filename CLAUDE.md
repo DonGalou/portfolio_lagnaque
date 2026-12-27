@@ -79,6 +79,8 @@ classique comme « mode classique ».
 - **Google et partage, 27 décembre** : Search Console validé par lui, sitemap lu (24 pages) ; les 24 pages vérifiées en ligne (titre,
   description, adresse officielle) ; aperçu WhatsApp d'un projet vu par lui, « c bon » (skill `mise-en-ligne`).
 - **Relais de connexion du `/admin`, 27 décembre** : passé en 1.5.0, en service ; connexion confirmée par lui.
+- **Story Instagram, 27 décembre** (validée par lui) : une seule ligne de symboles qui devient `www.lagnaque.fr`, 7 s, sans son. Vidéo `..\teaser\story-ligne.mp4`,
+  page `essais/story.html`, export `node outils/story_video.js ../teaser/nom.mp4`. Refusés : mâchoire et photos du site, adresse géante en symboles : il veut **simple**.
 
 ## Choix faits : ne pas les reproposer
 
