@@ -312,7 +312,7 @@ function construireZones(zones, actions) {
     const bouton = document.createElement("button");
     bouton.className = "zone-bouton";
     bouton.setAttribute("aria-label", a.oeuvre ? `${a.etiquette} : ${a.oeuvre.titre}` : a.etiquette);
-    bouton.innerHTML = `<span class="etiquette">${echapper(a.etiquette)}</span>`;
+    bouton.innerHTML = a.muette ? "" : `<span class="etiquette">${echapper(a.etiquette)}</span>`;
     bouton.addEventListener("click", a.faire);
     div.append(bouton);
 
@@ -1055,7 +1055,8 @@ function lieuAccueil() {
       zone: !TABLEAUX_CLIQUABLES && c.zone?.startsWith("Tableau") ? null : c.zone })),
     cadrage: CADRAGE_HALL,
     actions: {
-      Accueil: { etiquette: "Qui sommes-nous ?", faire: ouvrirPresentation },
+      // muette : pas de mot affiché au survol de la cabine (sa demande, 27 décembre), le nom reste pour les lecteurs d'écran
+      Accueil: { etiquette: "Qui sommes-nous ?", muette: true, faire: ouvrirPresentation },
       Boutique: { etiquette: "La boutique", faire: ouvrirBoutique },
       // (l'ancienne fenêtre « Choisir une salle » est retirée le 23 novembre : le plan la remplace)
       Pupitre: { etiquette: "Plan du musée", faire: ouvrirPlan },

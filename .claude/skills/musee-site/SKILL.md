@@ -57,7 +57,7 @@ description: Code et données du site La Gnaque — musée en point and click (m
 - **Zones du hall écrites à la main** (`data/musee/zones-salle-hall.json`, d'après les contours
   opaques des PNG) : `mesurer_zones.py` dans Blender les **écraserait** (et la salle Blender est
   en 2880 de large) ; recalculer d'après les PNG si un calque change. `Boutique` ouvre la
-  boutique (`ouvrirBoutique`, voir plus bas), `Accueil` (la cabine) ouvre « Qui sommes-nous ? », `Plan` ouvre le plan.
+  boutique (`ouvrirBoutique`, voir plus bas), `Accueil` (la cabine) ouvre « Qui sommes-nous ? » (sans mot au survol, `muette`, sa demande du 27 décembre), `Plan` ouvre le plan.
 - **Tableaux du hall** (23 novembre) : vrais cadres photo (Rijksmuseum CC0 + Empty-frame) et
   peintures du domaine public (Goya : *El aquelarre*, *La lampe du diable* ; Böcklin : *L'Île des
   morts*), crédits dans `travail/sources/tableaux/credits.txt`. Montage
