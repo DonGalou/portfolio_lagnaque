@@ -2,7 +2,7 @@
 
 Ce carnet remplace l'historique des discussions précédentes. Il est volontairement court : le
 détail est dans les **skills** (`.claude/skills/`), à charger selon le sujet (liste en bas).
-État au **26 décembre 2026**.
+État au **27 décembre 2026**.
 
 ## Le projet
 
@@ -76,6 +76,8 @@ classique comme « mode classique ».
   les noms sous le logo, façon terminal, plus de photos des membres, « LA GNAQUE » devient le nom au survol (« c'est bien »).
 
 - **Fluidité, 27 décembre** (en ligne ; skill `musee-site`) : lettres des fonds recopiées en pixels (`lettres.js`) ; arrivée sur un membre : son grand nom seul, puis les photos une fois chargées.
+- **Google et partage, 27 décembre** : Search Console validé par lui, sitemap lu (24 pages) ; les 24 pages vérifiées en ligne (titre,
+  description, adresse officielle) ; aperçu WhatsApp d'un projet vu par lui, « c bon » (skill `mise-en-ligne`).
 
 ## Choix faits : ne pas les reproposer
 
@@ -91,9 +93,6 @@ classique comme « mode classique ».
 
 ## À faire
 
-0. **Aperçu de partage par projet** (en ligne le 27 décembre `2f7bd49`, 18 projets vérifiés) : à essayer par lui dans WhatsApp.
-   **Référencement Google** (27 décembre, sa demande, skill `mise-en-ligne`) : après la mise en ligne, vérifier `/membre` et `/projet`,
-   puis le point 7. Ensuite, le reste du point 8.
 1. **Textes** : 3 bios et 16 descriptions d'œuvres, à écrire **par les membres** dans le `/admin` (les
    textes provisoires sont masqués en ligne). Rôles et titre de la série photo de Vieille Branche à confirmer.
 2. **Boutique**, quand les t-shirts existeront : photos des deux couleurs, nom, prix, puis
@@ -105,7 +104,7 @@ classique comme « mode classique ».
    `outils/alleger_images.ps1` puis changer leur chemin dans `data/projets.json`.
 6. Plus tard : porte gothique (après la balade photo), poussières de la jaquette, textes du rond du CD,
    disciplines sous les cartes des membres.
-7. **Google Search Console** (par lui, le plus utile pour être trouvé sur Google) : type Domaine, TXT dans le DNS Cloudflare, puis déclarer le sitemap.
+7. **Search Console** : regarder avec lui « Indexation → Pages » vers le 3 janvier 2027. Lien lagnaque.fr à mettre dans les bios Instagram et YouTube.
 8. Manques proposés le 23 décembre, **sans réponse de lui** : bloc « Travailler avec nous / nous rejoindre » ; champ
    « Avec / merci à » pour les gens hors collectif ; police Perfect DOS à citer dans les mentions.
 9. **Tester sous Safari**, sur un Mac d'un membre : le boîtier du CD-ROM y aura peut-être un fond noir. Firefox 162 : testé le

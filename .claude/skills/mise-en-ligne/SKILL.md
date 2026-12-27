@@ -57,7 +57,12 @@ description: Git, branches et mise en ligne du site La Gnaque — commits, fusio
   la même adresse que dans le plan du site : changer les deux ensemble. Un projet s'ouvre à plusieurs adresses (`membre=`), une seule compte.
 - Pages fixes (accueil, musée, boutique, mentions) : `canonical` écrit à la main. Accueil : titre « La Gnaque, collectif d'artistes à
   Toulouse » et carte d'identité (`ld+json`), à compléter si le collectif ouvre d'autres réseaux.
-- Ce qui manque surtout : Search Console, de vrais textes, et des liens vers lagnaque.fr (bios Instagram, descriptions YouTube).
+- **Search Console** : propriété `lagnaque.fr` validée, sitemap envoyé et lu le 27 décembre (« Opération effectuée », 24 pages). « 0 vidéos
+  découvertes » est normal (aucune vidéo déclarée dans le sitemap). Rien à renvoyer quand un projet s'ajoute.
+- **Aperçu WhatsApp** : `lagnaque.fr` tapé seul est parti sans aperçu ; avec `https://` collé et quelques secondes d'attente avant l'envoi,
+  il s'affiche. Le site répondait bien dans les deux cas.
+- Une adresse de projet ou de membre qui n'existe pas répond 200 avec le titre « La Gnaque » (vu le 27 décembre, pas corrigé, sans gravité).
+- Ce qui manque surtout : de vrais textes, et des liens vers lagnaque.fr (bios Instagram, descriptions YouTube).
 
 ## État
 
