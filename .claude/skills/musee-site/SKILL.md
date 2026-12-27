@@ -344,6 +344,12 @@ description: Code et données du site La Gnaque — musée en point and click (m
   pour `mouseover`. Le clavier (`:focus-visible`) reste hors de ce bloc. Pas de Safari ici : à confirmer par lui.
 - Après un glisser dans une salle, les appuis ne sont ignorés que 80 ms (400 avant).
 
+## iPhone : « Entrez dans le musée » ne marchait pas (27 décembre 2026)
+
+- Signalé par une collègue. L'entrée attendait la fin d'une vidéo ; mise en pause ou refusée par l'iPhone (économie d'énergie),
+  elle ne finit jamais et le lien restait bloqué. `intro.js` a des secours : refusée = on entre aussitôt, figée = après `INTRO.patience`.
+- Règle : ne jamais faire dépendre un lien d'une vidéo sans minuterie. Panne simulée dans Chrome, **à confirmer sur un iPhone**.
+
 ## Musée sur téléphone : petit écran en haut (24 décembre 2026, en ligne)
 
 - Son avis : « horrible à utiliser » tenu droit (un quart de la salle visible). Remplace le glisser du 17 novembre.
