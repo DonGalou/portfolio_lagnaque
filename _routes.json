@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "include": [
+    "/", "/index", "/index.html",
+    "/membre", "/membre.html", "/projet", "/projet.html",
+    "/boutique", "/boutique.html",
+    "/musee", "/musee/", "/musee/index", "/musee/index.html",
+    "/sitemap.xml"
+  ],
+  "exclude": []
+}

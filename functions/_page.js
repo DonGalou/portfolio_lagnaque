@@ -13,7 +13,7 @@ export function sansProvisoire(texte) {
 }
 
 // les mêmes consignes que dans _headers, si Cloudflare ne les met pas sur cette réponse
-const SECURITE = {
+export const SECURITE = {
   "Strict-Transport-Security": "max-age=31536000",
   "Content-Security-Policy": "frame-ancestors 'self'; object-src 'none'; base-uri 'self'",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
